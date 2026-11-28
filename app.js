@@ -4954,16 +4954,64 @@ function initBrandNavPopup() {
 
   if (!trigger || !popup) return;
 
-  function togglePopup(open) {
+  let holdTimer = null;
+  let holdTriggered = false;
+  let startX = 0;
+  let startY = 0;
+
+  function togglePopup(open, showScheduler = false) {
     const willOpen = open !== undefined ? open : !popup.classList.contains('is-open');
+    if (willOpen) {
+      popup.classList.toggle('show-scheduler', !!showScheduler);
+    } else {
+      popup.classList.remove('show-scheduler');
+    }
     popup.classList.toggle('is-open', willOpen);
     popup.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
     trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
   }
 
+  function clearHoldTimer() {
+    if (holdTimer) {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+    }
+  }
+
+  trigger.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    clearHoldTimer();
+    holdTriggered = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    holdTimer = setTimeout(() => {
+      holdTimer = null;
+      holdTriggered = true;
+      togglePopup(true, true);
+    }, 450);
+  });
+
+  trigger.addEventListener('pointermove', (e) => {
+    if (!holdTimer) return;
+    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) {
+      clearHoldTimer();
+    }
+  });
+
+  trigger.addEventListener('pointerup', clearHoldTimer);
+  trigger.addEventListener('pointercancel', clearHoldTimer);
+  trigger.addEventListener('pointerleave', clearHoldTimer);
+  trigger.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+  });
+
   trigger.addEventListener('click', (e) => {
     e.stopPropagation();
-    togglePopup();
+    if (holdTriggered) {
+      holdTriggered = false;
+      return;
+    }
+    togglePopup(undefined, false);
   });
 
   if (revItem) {
