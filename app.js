@@ -1012,12 +1012,28 @@ function promptPoolFilterSelection() {
   });
 }
 
+/* Subject Visibility Persistence Helpers */
+function getHiddenSubjects() {
+  try {
+    const raw = localStorage.getItem('jt_hidden_subjects');
+    const parsed = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(parsed) ? parsed : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function saveHiddenSubjects(hiddenSet) {
+  try {
+    localStorage.setItem('jt_hidden_subjects', JSON.stringify(Array.from(hiddenSet)));
+  } catch (e) {}
+}
+
 /* Glassmorphic Subject Selector Modal */
 function promptSubjectSelection() {
   const modal = document.getElementById('app-confirm-modal');
   if (!modal) return;
 
-  const currentSubject = state.currentSubject;
   const iconEl = document.getElementById('app-confirm-modal-icon');
   const titleEl = document.getElementById('app-confirm-modal-title');
   const subtitleEl = document.getElementById('app-confirm-modal-subtitle');
@@ -1030,12 +1046,12 @@ function promptSubjectSelection() {
     iconEl.style.background = 'rgba(249, 115, 22, 0.15)';
     iconEl.style.color = 'var(--accent-primary)';
     iconEl.innerHTML = '<i class="fa-solid fa-graduation-cap" style="font-size: 1.15rem;"></i>';
+    iconEl.classList.add('subject-visibility-icon-hold');
   }
 
-  if (titleEl) titleEl.textContent = 'Select Subject';
   if (subtitleEl) {
-    subtitleEl.textContent = 'Choose an Engineering Reviewer';
-    subtitleEl.style.display = 'block';
+    subtitleEl.textContent = '';
+    subtitleEl.style.display = 'none';
   }
 
   const subjects = [
@@ -1047,9 +1063,25 @@ function promptSubjectSelection() {
   ];
 
   let isDone = false;
+  let isVisibilityMode = false;
+  let holdTimer = null;
+  const hiddenSubjects = getHiddenSubjects();
+
+  function syncActiveToVisible() {
+    if (!hiddenSubjects.has(state.currentSubject)) return;
+    const firstVisible = subjects.find(s => !hiddenSubjects.has(s.key));
+    if (!firstVisible) return;
+    const select = document.getElementById('subject-selector');
+    if (select) select.value = firstVisible.key;
+    const cardSelect = document.getElementById('card-subject-selector');
+    if (cardSelect) cardSelect.value = firstVisible.key;
+    switchSubject(firstVisible.key);
+  }
+
   function finish() {
     if (isDone) return;
     isDone = true;
+    syncActiveToVisible();
     modal.classList.remove('open');
     setTimeout(() => {
       modal.style.display = 'none';
@@ -1069,38 +1101,116 @@ function promptSubjectSelection() {
     switchSubject(key);
   }
 
+  function renderSubjectList() {
+    if (titleEl) {
+      titleEl.textContent = isVisibilityMode ? 'Visible Subjects' : 'Select Subject';
+    }
+    if (cancelBtn) {
+      cancelBtn.textContent = isVisibilityMode ? 'Done' : 'Close';
+      cancelBtn.style.display = 'inline-flex';
+    }
+    if (iconEl) {
+      iconEl.classList.toggle('editing', isVisibilityMode);
+    }
+
+    let listHtml = '<div class="pool-modal-list">';
+    if (isVisibilityMode) {
+      subjects.forEach(sub => {
+        const isVisible = !hiddenSubjects.has(sub.key);
+        listHtml += `
+          <button type="button" class="pool-modal-option ${isVisible ? '' : 'subject-hidden'}" onclick="window._onSelectSubjectOption('${sub.key}')">
+            <div class="pool-modal-option-left">
+              <span class="pool-modal-option-emoji">${sub.icon}</span>
+              <span class="pool-modal-option-title">${sub.title}</span>
+            </div>
+            <div class="pool-modal-option-right">
+              <span class="pool-modal-count-pill">${sub.count} Qs</span>
+              <span class="subject-vis-check ${isVisible ? 'checked' : ''}"><i class="fa-solid fa-check"></i></span>
+            </div>
+          </button>
+        `;
+      });
+    } else {
+      const visibleSubjects = subjects.filter(sub => !hiddenSubjects.has(sub.key));
+      const displaySubjects = visibleSubjects.length > 0 ? visibleSubjects : subjects;
+      displaySubjects.forEach(sub => {
+        const isActive = sub.key === state.currentSubject;
+        listHtml += `
+          <button type="button" class="pool-modal-option ${isActive ? 'active' : ''}" onclick="window._onSelectSubjectOption('${sub.key}')">
+            <div class="pool-modal-option-left">
+              <span class="pool-modal-option-emoji">${sub.icon}</span>
+              <span class="pool-modal-option-title">${sub.title}</span>
+            </div>
+            <div class="pool-modal-option-right">
+              <span class="pool-modal-count-pill">${sub.count} Qs</span>
+              ${isActive ? '<i class="fa-solid fa-check pool-modal-check"></i>' : ''}
+            </div>
+          </button>
+        `;
+      });
+    }
+    listHtml += '</div>';
+
+    if (contentEl) {
+      contentEl.innerHTML = listHtml;
+    }
+  }
+
   window._onSelectSubjectOption = function(key) {
+    if (isVisibilityMode) {
+      if (hiddenSubjects.has(key)) {
+        hiddenSubjects.delete(key);
+      } else {
+        const visibleCount = subjects.filter(s => !hiddenSubjects.has(s.key)).length;
+        if (visibleCount <= 1) return;
+        hiddenSubjects.add(key);
+      }
+      saveHiddenSubjects(hiddenSubjects);
+      renderSubjectList();
+      return;
+    }
     pickSubject(key);
   };
 
-  let listHtml = '<div class="pool-modal-list">';
-  subjects.forEach(sub => {
-    const isActive = sub.key === currentSubject;
-    listHtml += `
-      <button type="button" class="pool-modal-option ${isActive ? 'active' : ''}" onclick="window._onSelectSubjectOption('${sub.key}')">
-        <div class="pool-modal-option-left">
-          <span class="pool-modal-option-emoji">${sub.icon}</span>
-          <span class="pool-modal-option-title">${sub.title}</span>
-        </div>
-        <div class="pool-modal-option-right">
-          <span class="pool-modal-count-pill">${sub.count} Qs</span>
-          ${isActive ? '<i class="fa-solid fa-check pool-modal-check"></i>' : ''}
-        </div>
-      </button>
-    `;
-  });
-  listHtml += '</div>';
-
-  if (contentEl) {
-    contentEl.innerHTML = listHtml;
-  }
+  renderSubjectList();
 
   if (confirmBtn) {
     confirmBtn.style.display = 'none';
   }
-  if (cancelBtn) {
-    cancelBtn.textContent = 'Close';
-    cancelBtn.style.display = 'inline-flex';
+
+  function onCancelClick() {
+    if (isVisibilityMode) {
+      isVisibilityMode = false;
+      syncActiveToVisible();
+      renderSubjectList();
+      return;
+    }
+    finish();
+  }
+
+  function clearHoldTimer() {
+    if (holdTimer) {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+    }
+    if (iconEl) iconEl.classList.remove('holding');
+  }
+
+  function onIconPointerDown(e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    clearHoldTimer();
+    if (iconEl) iconEl.classList.add('holding');
+    holdTimer = setTimeout(() => {
+      holdTimer = null;
+      if (iconEl) iconEl.classList.remove('holding');
+      isVisibilityMode = !isVisibilityMode;
+      if (!isVisibilityMode) syncActiveToVisible();
+      renderSubjectList();
+    }, 450);
+  }
+
+  function onIconContextMenu(e) {
+    e.preventDefault();
   }
 
   function onKeyDown(e) {
@@ -1115,14 +1225,30 @@ function promptSubjectSelection() {
   }
 
   function cleanup() {
-    if (cancelBtn) cancelBtn.removeEventListener('click', finish);
+    clearHoldTimer();
+    if (iconEl) {
+      iconEl.classList.remove('subject-visibility-icon-hold', 'editing', 'holding');
+      iconEl.removeEventListener('pointerdown', onIconPointerDown);
+      iconEl.removeEventListener('pointerup', clearHoldTimer);
+      iconEl.removeEventListener('pointerleave', clearHoldTimer);
+      iconEl.removeEventListener('pointercancel', clearHoldTimer);
+      iconEl.removeEventListener('contextmenu', onIconContextMenu);
+    }
+    if (cancelBtn) cancelBtn.removeEventListener('click', onCancelClick);
     if (closeBtn) closeBtn.removeEventListener('click', finish);
     if (modal) modal.removeEventListener('click', onOverlayClick);
     document.removeEventListener('keydown', onKeyDown);
     delete window._onSelectSubjectOption;
   }
 
-  if (cancelBtn) cancelBtn.addEventListener('click', finish);
+  if (iconEl) {
+    iconEl.addEventListener('pointerdown', onIconPointerDown);
+    iconEl.addEventListener('pointerup', clearHoldTimer);
+    iconEl.addEventListener('pointerleave', clearHoldTimer);
+    iconEl.addEventListener('pointercancel', clearHoldTimer);
+    iconEl.addEventListener('contextmenu', onIconContextMenu);
+  }
+  if (cancelBtn) cancelBtn.addEventListener('click', onCancelClick);
   if (closeBtn) closeBtn.addEventListener('click', finish);
   if (modal) modal.addEventListener('click', onOverlayClick);
   document.addEventListener('keydown', onKeyDown);
