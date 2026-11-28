@@ -1132,22 +1132,25 @@ function promptSubjectSelection() {
       });
     } else {
       const visibleSubjects = subjects.filter(sub => !hiddenSubjects.has(sub.key));
-      const displaySubjects = visibleSubjects.length > 0 ? visibleSubjects : subjects;
-      displaySubjects.forEach(sub => {
-        const isActive = sub.key === state.currentSubject;
-        listHtml += `
-          <button type="button" class="pool-modal-option ${isActive ? 'active' : ''}" onclick="window._onSelectSubjectOption('${sub.key}')">
-            <div class="pool-modal-option-left">
-              <span class="pool-modal-option-emoji">${sub.icon}</span>
-              <span class="pool-modal-option-title">${sub.title}</span>
-            </div>
-            <div class="pool-modal-option-right">
-              <span class="pool-modal-count-pill">${sub.count} Qs</span>
-              ${isActive ? '<i class="fa-solid fa-check pool-modal-check"></i>' : ''}
-            </div>
-          </button>
-        `;
-      });
+      if (visibleSubjects.length === 0) {
+        listHtml += `<div style="text-align: center; padding: 1.5rem 0.75rem; color: var(--text-secondary, #a8a29e); font-size: 0.85rem;">No visible subjects</div>`;
+      } else {
+        visibleSubjects.forEach(sub => {
+          const isActive = sub.key === state.currentSubject;
+          listHtml += `
+            <button type="button" class="pool-modal-option ${isActive ? 'active' : ''}" onclick="window._onSelectSubjectOption('${sub.key}')">
+              <div class="pool-modal-option-left">
+                <span class="pool-modal-option-emoji">${sub.icon}</span>
+                <span class="pool-modal-option-title">${sub.title}</span>
+              </div>
+              <div class="pool-modal-option-right">
+                <span class="pool-modal-count-pill">${sub.count} Qs</span>
+                ${isActive ? '<i class="fa-solid fa-check pool-modal-check"></i>' : ''}
+              </div>
+            </button>
+          `;
+        });
+      }
     }
     listHtml += '</div>';
 
@@ -1161,8 +1164,6 @@ function promptSubjectSelection() {
       if (hiddenSubjects.has(key)) {
         hiddenSubjects.delete(key);
       } else {
-        const visibleCount = subjects.filter(s => !hiddenSubjects.has(s.key)).length;
-        if (visibleCount <= 1) return;
         hiddenSubjects.add(key);
       }
       saveHiddenSubjects(hiddenSubjects);
