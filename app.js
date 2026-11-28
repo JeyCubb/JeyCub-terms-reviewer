@@ -5253,3 +5253,50 @@ function initRibbonAutoHide() {
 
   // 8. Outside Double-Click / Double-Tap listener removed per user request
 }
+
+/* Format copied question + options cleanly as "A.) ..." with blank lines */
+document.addEventListener('copy', (e) => {
+  if (!e.clipboardData) return;
+  const activeEl = document.activeElement;
+  if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.isContentEditable)) {
+    return;
+  }
+
+  const selection = window.getSelection();
+  if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+
+  const optionsContainer = document.getElementById('q-options-container');
+  if (!optionsContainer) return;
+
+  const optionBtns = Array.from(optionsContainer.querySelectorAll('.option-btn'));
+  if (!optionBtns.some(btn => selection.containsNode(btn, true))) return;
+
+  const parts = [];
+  const qText = document.getElementById('q-text');
+  if (qText && selection.containsNode(qText, true)) {
+    const range = selection.getRangeAt(0);
+    const qSelRange = document.createRange();
+    qSelRange.selectNodeContents(qText);
+    if (range.compareBoundaryPoints(Range.START_TO_START, qSelRange) > 0) {
+      qSelRange.setStart(range.startContainer, range.startOffset);
+    }
+    if (range.compareBoundaryPoints(Range.END_TO_END, qSelRange) < 0) {
+      qSelRange.setEnd(range.endContainer, range.endOffset);
+    }
+    const qPart = qSelRange.toString().trim();
+    if (qPart) parts.push(qPart);
+  }
+
+  optionBtns.forEach((btn, idx) => {
+    if (!selection.containsNode(btn, true)) return;
+    const letter = String.fromCharCode(65 + idx);
+    const optTextEl = btn.querySelector('.option-text');
+    const optText = optTextEl ? optTextEl.innerText.trim() : '';
+    if (optText) parts.push(`${letter}.) ${optText}`);
+  });
+
+  if (parts.length > 0) {
+    e.preventDefault();
+    e.clipboardData.setData('text/plain', parts.join('\n\n'));
+  }
+});
