@@ -838,11 +838,11 @@ button.brand-nav-btn.brand-nav-trigger[aria-expanded="true"] {
 }
 
 .brand-nav-popup #btn-header-sched {
-  display: none;
+  display: none !important;
 }
 
 .brand-nav-popup.show-scheduler #btn-header-sched {
-  display: inline-flex;
+  display: inline-flex !important;
 }
 
 [data-theme="light"] .brand-nav-popup {
