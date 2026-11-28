@@ -1124,7 +1124,6 @@ function promptSubjectSelection() {
               <span class="pool-modal-option-title">${sub.title}</span>
             </div>
             <div class="pool-modal-option-right">
-              <span class="pool-modal-count-pill">${sub.count} Qs</span>
               <span class="subject-vis-check ${isVisible ? 'checked' : ''}"><i class="fa-solid fa-check"></i></span>
             </div>
           </button>
