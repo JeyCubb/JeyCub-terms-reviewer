@@ -5094,24 +5094,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_hyd_01.png",
                   "options": [
                         "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent",
-                        "Suction Filter"
+                        "Air Tanks / Air Reservoirs",
+                        "Air Station",
+                        "Control Air Distribution Manifold"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "High-Pressure Distribution Manifold",
+                        "Hydraulic Manifold"
                   ],
                   "explanation": "• Oil Tank / Reservoir: Stores the hydraulic oil supply for the power pack, allows entrained air to separate, and dissipates heat from returning fluid."
             },
@@ -5121,24 +5111,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_hyd_02.png",
                   "options": [
                         "Sight Glass",
-                        "Oil Tank / Reservoir",
                         "Air Vent",
-                        "Suction Filter"
+                        "Oil Level Indicator",
+                        "Breather Cap"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Thermometer",
+                        "Drain Plug"
                   ],
                   "explanation": "• Sight Glass: Allows operators to visually check the oil level (and sometimes oil condition) inside the hydraulic reservoir."
             },
@@ -5148,24 +5128,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_hyd_03.png",
                   "options": [
                         "Air Vent",
-                        "Oil Tank / Reservoir",
                         "Sight Glass",
-                        "Suction Filter"
+                        "Oil Level Indicator",
+                        "Breather Cap"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Thermometer",
+                        "Drain Plug"
                   ],
                   "explanation": "• Air Vent (Breather): Equalizes internal reservoir pressure with the atmosphere as the oil level rises and falls during system operation."
             },
@@ -5197,24 +5167,15 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_hyd_05.png",
                   "options": [
                         "Suction Filter",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Air Filter",
+                        "Filter Drier",
+                        "Air Cooler"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Oil Cooler",
+                        "Aftercooler",
+                        "Intercooler"
                   ],
                   "explanation": "• Suction Filter (Strainer): Traps coarse contaminants and debris inside the reservoir before hydraulic oil enters the pump suction line."
             },
@@ -5263,24 +5224,15 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_hyd_08.png",
                   "options": [
                         "Motor (M)",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Hydraulic Pump",
+                        "Multi-Stage Air Compressor",
+                        "Compressor (C) & Motor (M)"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Hydraulic Pump",
                         "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Single-Stage Air Compressor",
+                        "Rotary Actuator"
                   ],
                   "explanation": "• Motor (M): Provides the mechanical shaft power (torque and rotation) to drive the hydraulic pump."
             },
@@ -5290,24 +5242,15 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_hyd_09.png",
                   "options": [
                         "Hydraulic Pump",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Motor (M)",
+                        "Multi-Stage Air Compressor",
+                        "Compressor (C) & Motor (M)"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Motor (M)",
                         "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Single-Stage Air Compressor",
+                        "Rotary Actuator"
                   ],
                   "explanation": "• Hydraulic Pump: Draws oil from the reservoir and converts mechanical energy from the motor into hydraulic flow/pressure."
             },
@@ -5378,24 +5321,15 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_hyd_13.png",
                   "options": [
                         "Linear Actuator (Hydraulic Jack)",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Motor (M)",
+                        "Hydraulic Pump",
+                        "Multi-Stage Air Compressor"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
                         "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Single-Stage Air Compressor",
+                        "Rotary Actuator"
                   ],
                   "explanation": "• Linear Actuator (Hydraulic Jack): Converts hydraulic fluid pressure and flow into straight-line mechanical force and motion."
             },
@@ -5449,24 +5383,15 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_saf_03.png",
                   "options": [
                         "Multi-Stage Air Compressor",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Motor (M)",
+                        "Hydraulic Pump",
+                        "Compressor (C) & Motor (M)"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Motor (M)",
-                        "Hydraulic Pump",
                         "Linear Actuator (Hydraulic Jack)",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Single-Stage Air Compressor",
+                        "Rotary Actuator"
                   ],
                   "explanation": "• Multi-Stage Air Compressor: Compresses air in successive stages (larger low-pressure cylinder followed by smaller high-pressure cylinder) with finned intercooling/aftercooling between stages, driven by motor M."
             },
@@ -5476,24 +5401,15 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_pneu_01.png",
                   "options": [
                         "Air Filter",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Suction Filter",
+                        "Filter Drier",
+                        "Air Cooler"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Oil Cooler",
+                        "Aftercooler",
+                        "Intercooler"
                   ],
                   "explanation": "• Air Filter: Cleans incoming atmospheric air of dust and solid particles before it enters the compressor."
             },
@@ -5520,24 +5436,15 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_pneu_03.png",
                   "options": [
                         "Compressor (C) & Motor (M)",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Motor (M)",
+                        "Hydraulic Pump",
+                        "Multi-Stage Air Compressor"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Motor (M)",
-                        "Hydraulic Pump",
                         "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Single-Stage Air Compressor",
+                        "Rotary Actuator"
                   ],
                   "explanation": "• Compressor (C) & Motor (M): The electric motor (M) drives the compressor (C) to raise air pressure for storage in the air reservoirs."
             },
@@ -5586,24 +5493,15 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_pneu_06.png",
                   "options": [
                         "Filter Drier",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Suction Filter",
+                        "Air Filter",
+                        "Air Cooler"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Oil Cooler",
+                        "Aftercooler",
+                        "Intercooler"
                   ],
                   "explanation": "• Filter Drier: Removes moisture and oil/particulate impurities from compressed air using desiccants such as Silica Gel, Activated Alumina, or Calcium Carbonate."
             },
@@ -5613,24 +5511,15 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_pneu_07.png",
                   "options": [
                         "Air Cooler",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Suction Filter",
+                        "Air Filter",
+                        "Filter Drier"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Oil Cooler",
+                        "Aftercooler",
+                        "Intercooler"
                   ],
                   "explanation": "• Air Cooler: Cools the hot compressed air before it is stored in the air tanks/reservoirs, aiding moisture condensation."
             },
@@ -5663,23 +5552,13 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "options": [
                         "Air Tanks / Air Reservoirs",
                         "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Air Station",
+                        "Control Air Distribution Manifold"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "High-Pressure Distribution Manifold",
+                        "Hydraulic Manifold"
                   ],
                   "explanation": "• Air Tanks / Air Reservoirs (1 & 2): Store compressed air at high pressure (25–30 Bar) and dampen pressure pulsations from the compressor."
             },
@@ -5773,23 +5652,13 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "options": [
                         "Air Station",
                         "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Air Tanks / Air Reservoirs",
+                        "Control Air Distribution Manifold"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "High-Pressure Distribution Manifold",
+                        "Hydraulic Manifold"
                   ],
                   "explanation": "• Air Station: Houses the pressure-reducing regulation and gauges that condition air for the low-pressure control air line."
             },
@@ -5822,23 +5691,13 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "options": [
                         "Control Air Distribution Manifold",
                         "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Air Tanks / Air Reservoirs",
+                        "Air Station"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "High-Pressure Distribution Manifold"
+                        "High-Pressure Distribution Manifold",
+                        "Hydraulic Manifold"
                   ],
                   "explanation": "• Control Air Distribution Manifold (0.4–1.0 Bar): Distributes regulated low-pressure control air to pneumatic instruments and control valves."
             },
@@ -5849,23 +5708,13 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "options": [
                         "High-Pressure Distribution Manifold",
                         "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Air Tanks / Air Reservoirs",
+                        "Air Station"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold"
+                        "Control Air Distribution Manifold",
+                        "Hydraulic Manifold"
                   ],
                   "explanation": "• High-Pressure Distribution Manifold (25–30 Bar): Distributes full-pressure air directly from the reservoirs for high-pressure services (such as starting air)."
             },
