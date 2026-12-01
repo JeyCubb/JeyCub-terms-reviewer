@@ -3538,13 +3538,16 @@ function renderCurrentPracticeQuestion() {
 
   // Question Image (Diagram)
   const imgContainer = document.getElementById('q-image-container');
+  const bodyLayout = document.getElementById('q-body-layout');
   if (imgContainer) {
     if (q.image) {
       imgContainer.innerHTML = `<img src="${escapeHTML(q.image)}" alt="Quiz Diagram" class="quiz-question-img">`;
       imgContainer.style.display = 'flex';
+      if (bodyLayout) bodyLayout.classList.add('has-image');
     } else {
       imgContainer.innerHTML = '';
       imgContainer.style.display = 'none';
+      if (bodyLayout) bodyLayout.classList.remove('has-image');
     }
   }
 
