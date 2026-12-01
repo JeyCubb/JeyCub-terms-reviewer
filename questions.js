@@ -5090,7 +5090,7 @@ var SUBJECT_DATA = {  basic_electronics: {
       "questions": [
             {
                   "id": 1,
-                  "question": "Identify the encircled component in the Basic Hydraulic System (Power Pack) diagram.",
+                  "question": "",
                   "image": "images/control_hyd_01.png",
                   "options": [
                         "Oil Tank / Reservoir",
@@ -5131,7 +5131,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 2,
-                  "question": "Identify the encircled component mounted on the side of the reservoir in the Basic Hydraulic System diagram.",
+                  "question": "",
                   "image": "images/control_hyd_02.png",
                   "options": [
                         "Sight Glass",
@@ -5172,7 +5172,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 3,
-                  "question": "Identify the encircled component at the top of the reservoir in the Basic Hydraulic System diagram.",
+                  "question": "",
                   "image": "images/control_hyd_03.png",
                   "options": [
                         "Air Vent",
@@ -5213,7 +5213,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 4,
-                  "question": "Identify the encircled component at the bottom of the sloped reservoir in the Basic Hydraulic System diagram.",
+                  "question": "",
                   "image": "images/control_hyd_04.png",
                   "options": [
                         "Drain Valve",
@@ -5254,7 +5254,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 5,
-                  "question": "Identify the encircled component inside the oil tank at the inlet of the suction pipe.",
+                  "question": "",
                   "image": "images/control_hyd_05.png",
                   "options": [
                         "Suction Filter",
@@ -5295,7 +5295,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 6,
-                  "question": "Identify the encircled valve on the vertical suction line between the oil tank and the pump.",
+                  "question": "",
                   "image": "images/control_hyd_06.png",
                   "options": [
                         "Suction Valve",
@@ -5336,7 +5336,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 7,
-                  "question": "Identify the encircled instrument on the pump inlet line in the Basic Hydraulic System diagram.",
+                  "question": "",
                   "image": "images/control_hyd_07.png",
                   "options": [
                         "Suction Pressure Gauge",
@@ -5377,7 +5377,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 8,
-                  "question": "Identify the encircled component coupled to the pump in the Basic Hydraulic System diagram.",
+                  "question": "",
                   "image": "images/control_hyd_08.png",
                   "options": [
                         "Motor (M)",
@@ -5418,7 +5418,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 9,
-                  "question": "Identify the encircled component in the Basic Hydraulic System (Power Pack) diagram.",
+                  "question": "",
                   "image": "images/control_hyd_09.png",
                   "options": [
                         "Hydraulic Pump",
@@ -5459,7 +5459,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 10,
-                  "question": "Identify the encircled instrument on the discharge line below the pump.",
+                  "question": "",
                   "image": "images/control_hyd_10.png",
                   "options": [
                         "Delivery Pressure Gauge",
@@ -5500,7 +5500,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 11,
-                  "question": "Identify the encircled valve connected between the pump delivery line and the return line to the oil tank.",
+                  "question": "",
                   "image": "images/control_hyd_11.png",
                   "options": [
                         "Pressure Relief Valve",
@@ -5541,7 +5541,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 12,
-                  "question": "Identify the encircled two-position valve controlling fluid flow to the hydraulic cylinder.",
+                  "question": "",
                   "image": "images/control_hyd_12.png",
                   "options": [
                         "Directional Control Valve (DCV)",
@@ -5582,7 +5582,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 13,
-                  "question": "Identify the encircled component at the top right of the Basic Hydraulic System diagram.",
+                  "question": "",
                   "image": "images/control_hyd_13.png",
                   "options": [
                         "Linear Actuator (Hydraulic Jack)",
@@ -5623,7 +5623,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 14,
-                  "question": "Identify the encircled device shown in cutaway on the left side of the diagram.",
+                  "question": "",
                   "image": "images/control_saf_01.png",
                   "options": [
                         "Spring-Loaded Safety Valve",
@@ -5664,7 +5664,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 15,
-                  "question": "Identify the encircled component at the top center of the diagram.",
+                  "question": "",
                   "image": "images/control_saf_02.png",
                   "options": [
                         "Reed Valve / Plate Valve",
@@ -5705,7 +5705,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 16,
-                  "question": "Identify the encircled machine on the right side of the diagram.",
+                  "question": "",
                   "image": "images/control_saf_03.png",
                   "options": [
                         "Multi-Stage Air Compressor",
@@ -5746,7 +5746,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 17,
-                  "question": "Identify the encircled component at the air intake of the Basic Pneumatic System.",
+                  "question": "",
                   "image": "images/control_pneu_01.png",
                   "options": [
                         "Air Filter",
@@ -5787,7 +5787,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 18,
-                  "question": "Identify the encircled gauge between the air filter and the compressor in the Basic Pneumatic System.",
+                  "question": "",
                   "image": "images/control_pneu_02.png",
                   "options": [
                         "Suction Pressure Gauge",
@@ -5828,7 +5828,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 19,
-                  "question": "Identify the encircled motor-driven unit in the Basic Pneumatic System diagram.",
+                  "question": "",
                   "image": "images/control_pneu_03.png",
                   "options": [
                         "Compressor (C) & Motor (M)",
@@ -5869,7 +5869,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 20,
-                  "question": "Identify the encircled valve mounted on the compressor discharge line in the Basic Pneumatic System.",
+                  "question": "",
                   "image": "images/control_pneu_04.png",
                   "options": [
                         "Safety Valve",
@@ -5910,7 +5910,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 21,
-                  "question": "Identify the encircled gauge on the compressor discharge line in the Basic Pneumatic System.",
+                  "question": "",
                   "image": "images/control_pneu_05.png",
                   "options": [
                         "Delivery Pressure Gauge",
@@ -5951,7 +5951,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 22,
-                  "question": "Identify the encircled component after the compressor discharge in the Basic Pneumatic System (which uses desiccants like Silica Gel, Activated Alumina, or Calcium Carbonate).",
+                  "question": "",
                   "image": "images/control_pneu_06.png",
                   "options": [
                         "Filter Drier",
@@ -5992,7 +5992,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 23,
-                  "question": "Identify the encircled component immediately downstream of the filter drier in the Basic Pneumatic System.",
+                  "question": "",
                   "image": "images/control_pneu_07.png",
                   "options": [
                         "Air Cooler",
@@ -6033,7 +6033,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 24,
-                  "question": "Identify the encircled valve controlling compressed air flow into the air reservoirs.",
+                  "question": "",
                   "image": "images/control_pneu_08.png",
                   "options": [
                         "Charging Valve",
@@ -6074,7 +6074,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 25,
-                  "question": "Identify the encircled vessels labeled 1 and 2 in the Basic Pneumatic System diagram.",
+                  "question": "",
                   "image": "images/control_pneu_09.png",
                   "options": [
                         "Air Tanks / Air Reservoirs",
@@ -6115,7 +6115,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 26,
-                  "question": "Identify the encircled gauge mounted on the side of the air reservoir.",
+                  "question": "",
                   "image": "images/control_pneu_10.png",
                   "options": [
                         "Air Pressure Gauge",
@@ -6156,7 +6156,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 27,
-                  "question": "Identify the encircled valve at the bottom of the air reservoir in the Basic Pneumatic System.",
+                  "question": "",
                   "image": "images/control_pneu_11.png",
                   "options": [
                         "Drain Valve",
@@ -6197,7 +6197,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 28,
-                  "question": "Identify the encircled shut-off valve on the outlet line leaving Air Tank 2.",
+                  "question": "",
                   "image": "images/control_pneu_12.png",
                   "options": [
                         "Supply Valve",
@@ -6238,7 +6238,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 29,
-                  "question": "Identify the encircled one-way valve just below the supply valve in the Basic Pneumatic System.",
+                  "question": "",
                   "image": "images/control_pneu_13.png",
                   "options": [
                         "Check Valve / Non-Return Valve (NRV)",
@@ -6279,7 +6279,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 30,
-                  "question": "Identify the encircled chamber in the lower-right control air branch of the Basic Pneumatic System.",
+                  "question": "",
                   "image": "images/control_pneu_14.png",
                   "options": [
                         "Air Station",
@@ -6320,7 +6320,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 31,
-                  "question": "Identify the encircled component mounted on top of the Air Station that steps pressure down to 0.4–1.0 Bar.",
+                  "question": "",
                   "image": "images/control_pneu_15.png",
                   "options": [
                         "Pressure Reducing Valve (PRV)",
@@ -6361,7 +6361,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 32,
-                  "question": "Identify the encircled manifold at the far right of the Air Station branch (0.4–1.0 Bar).",
+                  "question": "",
                   "image": "images/control_pneu_16.png",
                   "options": [
                         "Control Air Distribution Manifold (0.4–1.0 Bar)",
@@ -6402,7 +6402,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 33,
-                  "question": "Identify the encircled manifold on the lower branch operating at 25–30 Bar.",
+                  "question": "",
                   "image": "images/control_pneu_17.png",
                   "options": [
                         "High-Pressure Distribution Manifold (25–30 Bar)",

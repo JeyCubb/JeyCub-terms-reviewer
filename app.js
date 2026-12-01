@@ -3534,7 +3534,16 @@ function renderCurrentPracticeQuestion() {
 
 
   // Question Text
-  if (qText) qText.innerHTML = formatMathTypography(escapeHTML(`${q.id}.) ${q.question || ''}`));
+  if (qText) {
+    const qStr = (q.question || '').trim();
+    if (qStr) {
+      qText.innerHTML = formatMathTypography(escapeHTML(`${q.id}.) ${qStr}`));
+      qText.style.display = '';
+    } else {
+      qText.innerHTML = '';
+      qText.style.display = 'none';
+    }
+  }
 
   // Question Image (Diagram)
   const imgContainer = document.getElementById('q-image-container');
