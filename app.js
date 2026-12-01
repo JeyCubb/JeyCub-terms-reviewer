@@ -39,7 +39,7 @@ let state = {
   currentMode: 'practice', // 'practice', 'all'
   practiceFilter: 'all', // 'all', 'weak', 'bookmarked'
   currentIndex: 0,
-  randomMode: false,
+  randomMode: true,
   randomSequence: [], // Array of question indices in randomized alignment order
   randomSequencePos: 0, // Current position in the randomSequence alignment
   shuffledOptionsMap: {}, // Cache jumbled options per question key
