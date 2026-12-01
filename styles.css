@@ -1249,8 +1249,22 @@ button.brand-nav-btn.brand-nav-trigger[aria-expanded="true"] {
     gap: 1rem;
   }
 
-  .question-body-layout.has-image .question-image-container {
+  .question-body-layout.has-image .question-main-col {
+    display: contents;
+  }
+
+  .question-body-layout.has-image #q-text {
+    order: 1;
     margin-bottom: 0;
+  }
+
+  .question-body-layout.has-image .question-image-container {
+    order: 2;
+    margin-bottom: 0;
+  }
+
+  .question-body-layout.has-image #q-options-container {
+    order: 3;
   }
 }
 
