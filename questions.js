@@ -5100,10 +5100,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
@@ -5111,7 +5109,6 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Filter Drier",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
@@ -5130,10 +5127,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
@@ -5141,7 +5136,6 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Filter Drier",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
@@ -5160,10 +5154,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
@@ -5171,7 +5163,6 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Filter Drier",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
@@ -5212,10 +5203,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
@@ -5223,7 +5212,6 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Filter Drier",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
@@ -5258,27 +5246,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_hyd_07.png",
                   "options": [
                         "Suction Pressure Gauge",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Delivery Pressure Gauge",
+                        "Air Pressure Gauge",
+                        "Differential Pressure Gauge"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Manifold Pressure Gauge",
+                        "Control Air Pressure Gauge"
                   ],
                   "explanation": "• Suction Pressure Gauge: Measures the pressure (or vacuum) at the pump suction inlet to detect clogged suction filters or cavitation."
             },
@@ -5295,9 +5270,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Suction Filter",
-                        "Suction Pressure Gauge",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
@@ -5305,7 +5278,6 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Filter Drier",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
@@ -5325,9 +5297,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Suction Filter",
-                        "Suction Pressure Gauge",
                         "Motor (M)",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
@@ -5335,7 +5305,6 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Filter Drier",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
@@ -5348,27 +5317,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_hyd_10.png",
                   "options": [
                         "Delivery Pressure Gauge",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Suction Pressure Gauge",
+                        "Air Pressure Gauge",
+                        "Differential Pressure Gauge"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Suction Pressure Gauge",
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Manifold Pressure Gauge",
+                        "Control Air Pressure Gauge"
                   ],
                   "explanation": "• Delivery Pressure Gauge: Measures the high-pressure discharge output of the hydraulic pump."
             },
@@ -5429,17 +5385,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Suction Filter",
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
                         "Compressor (C) & Motor (M)",
                         "Filter Drier",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
@@ -5503,17 +5456,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Suction Filter",
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Air Filter",
                         "Compressor (C) & Motor (M)",
                         "Filter Drier",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
@@ -5533,17 +5483,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Suction Filter",
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Compressor (C) & Motor (M)",
                         "Filter Drier",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
@@ -5556,27 +5503,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_pneu_02.png",
                   "options": [
                         "Suction Pressure Gauge",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Delivery Pressure Gauge",
+                        "Air Pressure Gauge",
+                        "Differential Pressure Gauge"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Manifold Pressure Gauge",
+                        "Control Air Pressure Gauge"
                   ],
                   "explanation": "• Suction Pressure Gauge: Monitors the air pressure at the suction inlet of the pneumatic compressor."
             },
@@ -5593,17 +5527,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Suction Filter",
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
                         "Filter Drier",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
@@ -5638,27 +5569,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_pneu_05.png",
                   "options": [
                         "Delivery Pressure Gauge",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Suction Pressure Gauge",
+                        "Air Pressure Gauge",
+                        "Differential Pressure Gauge"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Suction Pressure Gauge",
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Manifold Pressure Gauge",
+                        "Control Air Pressure Gauge"
                   ],
                   "explanation": "• Delivery Pressure Gauge: Measures the discharge pressure of compressed air leaving the compressor."
             },
@@ -5675,17 +5593,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Suction Filter",
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
                         "Compressor (C) & Motor (M)",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
@@ -5705,17 +5620,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Suction Filter",
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
                         "Compressor (C) & Motor (M)",
                         "Filter Drier",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
@@ -5757,17 +5669,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Suction Filter",
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
                         "Compressor (C) & Motor (M)",
                         "Filter Drier",
                         "Air Cooler",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
@@ -5780,27 +5689,14 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "image": "images/control_pneu_10.png",
                   "options": [
                         "Air Pressure Gauge",
-                        "Oil Tank / Reservoir",
-                        "Sight Glass",
-                        "Air Vent"
+                        "Suction Pressure Gauge",
+                        "Delivery Pressure Gauge",
+                        "Differential Pressure Gauge"
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Suction Filter",
-                        "Suction Pressure Gauge",
-                        "Motor (M)",
-                        "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
-                        "Linear Actuator (Hydraulic Jack)",
-                        "Multi-Stage Air Compressor",
-                        "Air Filter",
-                        "Compressor (C) & Motor (M)",
-                        "Filter Drier",
-                        "Air Cooler",
-                        "Air Tanks / Air Reservoirs",
-                        "Air Station",
-                        "Control Air Distribution Manifold",
-                        "High-Pressure Distribution Manifold"
+                        "Manifold Pressure Gauge",
+                        "Control Air Pressure Gauge"
                   ],
                   "explanation": "• Air Pressure Gauge: Displays the stored air pressure inside the air tank/reservoir."
             },
@@ -5883,10 +5779,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Suction Filter",
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
@@ -5894,7 +5788,6 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Filter Drier",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Control Air Distribution Manifold",
                         "High-Pressure Distribution Manifold"
                   ],
@@ -5935,10 +5828,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Suction Filter",
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
@@ -5946,7 +5837,6 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Filter Drier",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "High-Pressure Distribution Manifold"
                   ],
@@ -5965,10 +5855,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Suction Filter",
-                        "Suction Pressure Gauge",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Delivery Pressure Gauge",
                         "Linear Actuator (Hydraulic Jack)",
                         "Multi-Stage Air Compressor",
                         "Air Filter",
@@ -5976,7 +5864,6 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Filter Drier",
                         "Air Cooler",
                         "Air Tanks / Air Reservoirs",
-                        "Air Pressure Gauge",
                         "Air Station",
                         "Control Air Distribution Manifold"
                   ],
