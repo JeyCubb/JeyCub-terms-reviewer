@@ -4987,8 +4987,11 @@ function initBrandNavPopup() {
 
   if (!trigger || !popup) return;
 
+  const HOLD_DELAY_MS = 450;
   let holdTimer = null;
   let holdTriggered = false;
+  let isPressed = false;
+  let suppressNextClick = false;
   let startX = 0;
   let startY = 0;
 
@@ -5011,37 +5014,76 @@ function initBrandNavPopup() {
     }
   }
 
+  function resetPressState() {
+    clearHoldTimer();
+    isPressed = false;
+  }
+
+  // Prevent native long-press text selection, magnifier, and callout on touch/mouse
+  trigger.addEventListener('touchstart', (e) => {
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+
+  trigger.addEventListener('selectstart', (e) => {
+    e.preventDefault();
+  });
+
+  trigger.addEventListener('dragstart', (e) => {
+    e.preventDefault();
+  });
+
+  trigger.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+  });
+
   trigger.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.pointerType === 'mouse') {
+      e.preventDefault();
+    }
     clearHoldTimer();
+    isPressed = true;
     holdTriggered = false;
     startX = e.clientX;
     startY = e.clientY;
     holdTimer = setTimeout(() => {
       holdTimer = null;
+      isPressed = false;
       holdTriggered = true;
       togglePopup(true, true);
-    }, 450);
+    }, HOLD_DELAY_MS);
   });
 
   trigger.addEventListener('pointermove', (e) => {
-    if (!holdTimer) return;
-    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) {
-      clearHoldTimer();
+    if (!isPressed || !holdTimer) return;
+    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 12) {
+      resetPressState();
     }
   });
 
-  trigger.addEventListener('pointerup', clearHoldTimer);
-  trigger.addEventListener('pointercancel', clearHoldTimer);
-  trigger.addEventListener('pointerleave', clearHoldTimer);
-  trigger.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
+  trigger.addEventListener('pointerup', (e) => {
+    if (!isPressed) return;
+    const wasHold = holdTriggered;
+    resetPressState();
+    if (!wasHold && e.pointerType !== 'mouse') {
+      suppressNextClick = true;
+      setTimeout(() => { suppressNextClick = false; }, 400);
+      togglePopup(undefined, false);
+    }
+  });
+
+  trigger.addEventListener('pointercancel', resetPressState);
+  trigger.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse') {
+      resetPressState();
+    }
   });
 
   trigger.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (holdTriggered) {
+    if (holdTriggered || suppressNextClick) {
       holdTriggered = false;
+      suppressNextClick = false;
       return;
     }
     togglePopup(undefined, false);
