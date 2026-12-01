@@ -35,7 +35,7 @@ if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
 
 // Global State
 let state = {
-  currentSubject: 'basic_electronics', // 'basic_electronics', 'fluid_mechanics', 'deformable_bodies', 'heat_transfer'
+  currentSubject: 'control_engineering', // 'control_engineering', 'basic_electronics', 'fluid_mechanics', 'deformable_bodies', 'heat_transfer', 'ac_dc_machinery'
   currentMode: 'practice', // 'practice', 'all'
   practiceFilter: 'all', // 'all', 'weak', 'bookmarked'
   currentIndex: 0,
@@ -1016,13 +1016,24 @@ function promptPoolFilterSelection() {
 }
 
 /* Subject Visibility Persistence Helpers */
+const DEFAULT_HIDDEN_SUBJECTS = [
+  'basic_electronics',
+  'deformable_bodies',
+  'fluid_mechanics',
+  'heat_transfer',
+  'ac_dc_machinery'
+];
+
 function getHiddenSubjects() {
   try {
     const raw = localStorage.getItem('jt_hidden_subjects');
-    const parsed = raw ? JSON.parse(raw) : [];
-    return new Set(Array.isArray(parsed) ? parsed : []);
+    if (raw === null) {
+      return new Set(DEFAULT_HIDDEN_SUBJECTS);
+    }
+    const parsed = JSON.parse(raw);
+    return new Set(Array.isArray(parsed) ? parsed : DEFAULT_HIDDEN_SUBJECTS);
   } catch (e) {
-    return new Set();
+    return new Set(DEFAULT_HIDDEN_SUBJECTS);
   }
 }
 
@@ -1058,12 +1069,12 @@ function promptSubjectSelection() {
   }
 
   const subjects = [
+    { key: 'control_engineering', title: 'Control Engineering', icon: '🎛️', count: 33 },
     { key: 'basic_electronics', title: 'Basic Electronics', icon: '⚡', count: 201 },
     { key: 'deformable_bodies', title: 'Mechanics of Deformable Bodies', icon: '⚓', count: 245 },
     { key: 'fluid_mechanics', title: 'Fluid Mechanics', icon: '⚙️', count: 215 },
     { key: 'heat_transfer', title: 'Heat Transfer', icon: '🔥', count: 310 },
-    { key: 'ac_dc_machinery', title: 'AC / DC Machinery', icon: '🔌', count: 93 },
-    { key: 'control_engineering', title: 'Control Engineering', icon: '🎛️', count: 33 }
+    { key: 'ac_dc_machinery', title: 'AC / DC Machinery', icon: '🔌', count: 93 }
   ];
 
   let isDone = false;
@@ -2077,11 +2088,14 @@ function loadStoredData() {
 
   try {
     const data = getSubjectData();
+    const hiddenSubjects = getHiddenSubjects();
     const savedSubject = localStorage.getItem('jt_subject');
-    if (savedSubject && data[savedSubject]) {
+    if (savedSubject && data[savedSubject] && !hiddenSubjects.has(savedSubject)) {
       state.currentSubject = savedSubject;
     } else {
-      state.currentSubject = 'basic_electronics';
+      const subjectOrder = ['control_engineering', 'basic_electronics', 'deformable_bodies', 'fluid_mechanics', 'heat_transfer', 'ac_dc_machinery'];
+      const firstVisible = subjectOrder.find(k => data[k] && !hiddenSubjects.has(k));
+      state.currentSubject = firstVisible || 'control_engineering';
     }
 
     const savedIndex = localStorage.getItem(`jt_index_${state.currentSubject}`);
