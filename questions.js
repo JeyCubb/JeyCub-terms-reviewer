@@ -5083,7 +5083,442 @@ var SUBJECT_DATA = {  basic_electronics: {
               "explanation": "• $\\cos\\phi = 0.9657 \\approx 0.97\\text{ lagging}$.\n• Input power: $P_{\\text{in}} = 669.2\\text{ kW} \\approx 669\\text{ kW}$.\n• Developed torque: $T = 4259.3\\text{ N}\\cdot\\text{m} \\approx 4259\\text{ N}\\cdot\\text{m}$."
           }
       ]
-  }
+  },
+  control_engineering: {
+      "title": "Control Engineering",
+      "chapter": "Hydraulic & Pneumatic System - Component Identification",
+      "questions": [
+            {
+                  "id": 1,
+                  "question": "Identify the encircled component in the Basic Hydraulic System (Power Pack) diagram.",
+                  "image": "images/control_hyd_01.png",
+                  "options": [
+                        "Oil Tank / Reservoir",
+                        "Linear Actuator (Hydraulic Jack)",
+                        "Directional Control Valve (DCV)",
+                        "Air Cooler"
+                  ],
+                  "answer": 0,
+                  "explanation": "• Oil Tank / Reservoir: Stores the hydraulic oil supply for the power pack, allows entrained air to separate, and dissipates heat from returning fluid."
+            },
+            {
+                  "id": 2,
+                  "question": "Identify the encircled component mounted on the side of the reservoir in the Basic Hydraulic System diagram.",
+                  "image": "images/control_hyd_02.png",
+                  "options": [
+                        "Suction Filter",
+                        "Sight Glass",
+                        "Air Vent",
+                        "Delivery Pressure Gauge"
+                  ],
+                  "answer": 1,
+                  "explanation": "• Sight Glass: Allows operators to visually check the oil level (and sometimes oil condition) inside the hydraulic reservoir."
+            },
+            {
+                  "id": 3,
+                  "question": "Identify the encircled component at the top of the reservoir in the Basic Hydraulic System diagram.",
+                  "image": "images/control_hyd_03.png",
+                  "options": [
+                        "Drain Valve",
+                        "Pressure Relief Valve",
+                        "Air Vent",
+                        "Suction Valve"
+                  ],
+                  "answer": 2,
+                  "explanation": "• Air Vent (Breather): Equalizes internal reservoir pressure with the atmosphere as the oil level rises and falls during system operation."
+            },
+            {
+                  "id": 4,
+                  "question": "Identify the encircled component at the bottom of the sloped reservoir in the Basic Hydraulic System diagram.",
+                  "image": "images/control_hyd_04.png",
+                  "options": [
+                        "Suction Valve",
+                        "Check Valve (NRV)",
+                        "Pressure Reducing Valve (PRV)",
+                        "Drain Valve"
+                  ],
+                  "answer": 3,
+                  "explanation": "• Drain Valve: Located at the lowest point of the sloped oil tank to drain old hydraulic oil, water, and settled sediment during maintenance."
+            },
+            {
+                  "id": 5,
+                  "question": "Identify the encircled component inside the oil tank at the inlet of the suction pipe.",
+                  "image": "images/control_hyd_05.png",
+                  "options": [
+                        "Suction Filter",
+                        "Filter Drier",
+                        "Sight Glass",
+                        "Air Cooler"
+                  ],
+                  "answer": 0,
+                  "explanation": "• Suction Filter (Strainer): Traps coarse contaminants and debris inside the reservoir before hydraulic oil enters the pump suction line."
+            },
+            {
+                  "id": 6,
+                  "question": "Identify the encircled valve on the vertical suction line between the oil tank and the pump.",
+                  "image": "images/control_hyd_06.png",
+                  "options": [
+                        "Pressure Relief Valve",
+                        "Suction Valve",
+                        "Directional Control Valve (DCV)",
+                        "Drain Valve"
+                  ],
+                  "answer": 1,
+                  "explanation": "• Suction Valve: An isolation shut-off valve on the suction line used to isolate the pump from the oil reservoir during maintenance."
+            },
+            {
+                  "id": 7,
+                  "question": "Identify the encircled instrument on the pump inlet line in the Basic Hydraulic System diagram.",
+                  "image": "images/control_hyd_07.png",
+                  "options": [
+                        "Delivery Pressure Gauge",
+                        "Sight Glass",
+                        "Suction Pressure Gauge",
+                        "Air Pressure Gauge"
+                  ],
+                  "answer": 2,
+                  "explanation": "• Suction Pressure Gauge: Measures the pressure (or vacuum) at the pump suction inlet to detect clogged suction filters or cavitation."
+            },
+            {
+                  "id": 8,
+                  "question": "Identify the encircled component coupled to the pump in the Basic Hydraulic System diagram.",
+                  "image": "images/control_hyd_08.png",
+                  "options": [
+                        "Linear Actuator",
+                        "Directional Control Valve (DCV)",
+                        "Compressor",
+                        "Motor (M)"
+                  ],
+                  "answer": 3,
+                  "explanation": "• Motor (M): Provides the mechanical shaft power (torque and rotation) to drive the hydraulic pump."
+            },
+            {
+                  "id": 9,
+                  "question": "Identify the encircled component in the Basic Hydraulic System (Power Pack) diagram.",
+                  "image": "images/control_hyd_09.png",
+                  "options": [
+                        "Hydraulic Pump",
+                        "Motor (M)",
+                        "Pressure Relief Valve",
+                        "Suction Filter"
+                  ],
+                  "answer": 0,
+                  "explanation": "• Hydraulic Pump: Draws oil from the reservoir and converts mechanical energy from the motor into hydraulic flow/pressure."
+            },
+            {
+                  "id": 10,
+                  "question": "Identify the encircled instrument on the discharge line below the pump.",
+                  "image": "images/control_hyd_10.png",
+                  "options": [
+                        "Suction Pressure Gauge",
+                        "Delivery Pressure Gauge",
+                        "Air Vent",
+                        "Pressure Relief Valve"
+                  ],
+                  "answer": 1,
+                  "explanation": "• Delivery Pressure Gauge: Measures the high-pressure discharge output of the hydraulic pump."
+            },
+            {
+                  "id": 11,
+                  "question": "Identify the encircled valve connected between the pump delivery line and the return line to the oil tank.",
+                  "image": "images/control_hyd_11.png",
+                  "options": [
+                        "Suction Valve",
+                        "Directional Control Valve (DCV)",
+                        "Pressure Relief Valve",
+                        "Drain Valve"
+                  ],
+                  "answer": 2,
+                  "explanation": "• Pressure Relief Valve: Limits maximum system pressure by opening to release excess pressurized oil back to the oil tank/reservoir."
+            },
+            {
+                  "id": 12,
+                  "question": "Identify the encircled two-position valve controlling fluid flow to the hydraulic cylinder.",
+                  "image": "images/control_hyd_12.png",
+                  "options": [
+                        "Pressure Relief Valve",
+                        "Check Valve (NRV)",
+                        "Suction Valve",
+                        "Directional Control Valve (DCV)"
+                  ],
+                  "answer": 3,
+                  "explanation": "• Directional Control Valve (DCV): Directs pressurized oil to either side of the linear actuator to extend or retract it while routing exhaust oil back to the tank."
+            },
+            {
+                  "id": 13,
+                  "question": "Identify the encircled component at the top right of the Basic Hydraulic System diagram.",
+                  "image": "images/control_hyd_13.png",
+                  "options": [
+                        "Linear Actuator (Hydraulic Jack)",
+                        "Multi-Stage Air Compressor",
+                        "Oil Tank / Reservoir",
+                        "Directional Control Valve (DCV)"
+                  ],
+                  "answer": 0,
+                  "explanation": "• Linear Actuator (Hydraulic Jack): Converts hydraulic fluid pressure and flow into straight-line mechanical force and motion."
+            },
+            {
+                  "id": 14,
+                  "question": "Identify the encircled device shown in cutaway on the left side of the diagram.",
+                  "image": "images/control_saf_01.png",
+                  "options": [
+                        "Reed Valve / Plate Valve",
+                        "Spring-Loaded Safety Valve",
+                        "Directional Control Valve (DCV)",
+                        "Suction Filter"
+                  ],
+                  "answer": 1,
+                  "explanation": "• Spring-Loaded Safety Valve: Uses a calibrated spring pressing a conical poppet onto a seat; when system pressure exceeds the set limit, it lifts and releases excess pressure to the atmosphere (atm)."
+            },
+            {
+                  "id": 15,
+                  "question": "Identify the encircled component at the top center of the diagram.",
+                  "image": "images/control_saf_02.png",
+                  "options": [
+                        "Spring-Loaded Safety Valve",
+                        "Pressure Reducing Valve (PRV)",
+                        "Reed Valve / Plate Valve",
+                        "Sight Glass"
+                  ],
+                  "answer": 2,
+                  "explanation": "• Reed Valve / Plate Valve: A thin, flexible one-way valve used on compressor cylinder heads to control air intake and discharge."
+            },
+            {
+                  "id": 16,
+                  "question": "Identify the encircled machine on the right side of the diagram.",
+                  "image": "images/control_saf_03.png",
+                  "options": [
+                        "Linear Actuator (Hydraulic Jack)",
+                        "Hydraulic Power Pack",
+                        "Filter Drier",
+                        "Multi-Stage Air Compressor"
+                  ],
+                  "answer": 3,
+                  "explanation": "• Multi-Stage Air Compressor: Compresses air in successive stages (larger low-pressure cylinder followed by smaller high-pressure cylinder) with finned intercooling/aftercooling between stages, driven by motor M."
+            },
+            {
+                  "id": 17,
+                  "question": "Identify the encircled component at the air intake of the Basic Pneumatic System.",
+                  "image": "images/control_pneu_01.png",
+                  "options": [
+                        "Air Filter",
+                        "Air Cooler",
+                        "Filter Drier",
+                        "Air Station"
+                  ],
+                  "answer": 0,
+                  "explanation": "• Air Filter: Cleans incoming atmospheric air of dust and solid particles before it enters the compressor."
+            },
+            {
+                  "id": 18,
+                  "question": "Identify the encircled gauge between the air filter and the compressor in the Basic Pneumatic System.",
+                  "image": "images/control_pneu_02.png",
+                  "options": [
+                        "Delivery Pressure Gauge",
+                        "Suction Pressure Gauge",
+                        "Air Pressure Gauge (Tank)",
+                        "Sight Glass"
+                  ],
+                  "answer": 1,
+                  "explanation": "• Suction Pressure Gauge: Monitors the air pressure at the suction inlet of the pneumatic compressor."
+            },
+            {
+                  "id": 19,
+                  "question": "Identify the encircled motor-driven unit in the Basic Pneumatic System diagram.",
+                  "image": "images/control_pneu_03.png",
+                  "options": [
+                        "Hydraulic Pump & Motor",
+                        "Air Cooler & Drier",
+                        "Compressor (C) & Motor (M)",
+                        "Air Station & PRV"
+                  ],
+                  "answer": 2,
+                  "explanation": "• Compressor (C) & Motor (M): The electric motor (M) drives the compressor (C) to raise air pressure for storage in the air reservoirs."
+            },
+            {
+                  "id": 20,
+                  "question": "Identify the encircled valve mounted on the compressor discharge line in the Basic Pneumatic System.",
+                  "image": "images/control_pneu_04.png",
+                  "options": [
+                        "Charging Valve",
+                        "Check Valve (NRV)",
+                        "Supply Valve",
+                        "Safety Valve"
+                  ],
+                  "answer": 3,
+                  "explanation": "• Safety Valve: Protects the compressor discharge line from overpressure by venting excess compressed air."
+            },
+            {
+                  "id": 21,
+                  "question": "Identify the encircled gauge on the compressor discharge line in the Basic Pneumatic System.",
+                  "image": "images/control_pneu_05.png",
+                  "options": [
+                        "Delivery Pressure Gauge",
+                        "Suction Pressure Gauge",
+                        "Air Pressure Gauge (Tank)",
+                        "Pressure Reducing Valve (PRV)"
+                  ],
+                  "answer": 0,
+                  "explanation": "• Delivery Pressure Gauge: Measures the discharge pressure of compressed air leaving the compressor."
+            },
+            {
+                  "id": 22,
+                  "question": "Identify the encircled component after the compressor discharge in the Basic Pneumatic System (which uses desiccants like Silica Gel, Activated Alumina, or Calcium Carbonate).",
+                  "image": "images/control_pneu_06.png",
+                  "options": [
+                        "Air Cooler",
+                        "Filter Drier",
+                        "Check Valve (NRV)",
+                        "Air Filter"
+                  ],
+                  "answer": 1,
+                  "explanation": "• Filter Drier: Removes moisture and oil/particulate impurities from compressed air using desiccants such as Silica Gel, Activated Alumina, or Calcium Carbonate."
+            },
+            {
+                  "id": 23,
+                  "question": "Identify the encircled component immediately downstream of the filter drier in the Basic Pneumatic System.",
+                  "image": "images/control_pneu_07.png",
+                  "options": [
+                        "Air Station",
+                        "Filter Drier",
+                        "Air Cooler",
+                        "Air Reservoir"
+                  ],
+                  "answer": 2,
+                  "explanation": "• Air Cooler: Cools the hot compressed air before it is stored in the air tanks/reservoirs, aiding moisture condensation."
+            },
+            {
+                  "id": 24,
+                  "question": "Identify the encircled valve controlling compressed air flow into the air reservoirs.",
+                  "image": "images/control_pneu_08.png",
+                  "options": [
+                        "Supply Valve",
+                        "Drain Valve",
+                        "Pressure Reducing Valve (PRV)",
+                        "Charging Valve"
+                  ],
+                  "answer": 3,
+                  "explanation": "• Charging Valve: Controls the flow of cooled, dried compressed air charging into Air Tanks 1 and 2."
+            },
+            {
+                  "id": 25,
+                  "question": "Identify the encircled vessels labeled 1 and 2 in the Basic Pneumatic System diagram.",
+                  "image": "images/control_pneu_09.png",
+                  "options": [
+                        "Air Tanks / Air Reservoirs",
+                        "Air Coolers",
+                        "Distribution Manifolds",
+                        "Filter Driers"
+                  ],
+                  "answer": 0,
+                  "explanation": "• Air Tanks / Air Reservoirs (1 & 2): Store compressed air at high pressure (25–30 Bar) and dampen pressure pulsations from the compressor."
+            },
+            {
+                  "id": 26,
+                  "question": "Identify the encircled gauge mounted on the side of the air reservoir.",
+                  "image": "images/control_pneu_10.png",
+                  "options": [
+                        "Suction Pressure Gauge",
+                        "Air Pressure Gauge",
+                        "Delivery Pressure Gauge",
+                        "Sight Glass"
+                  ],
+                  "answer": 1,
+                  "explanation": "• Air Pressure Gauge: Displays the stored air pressure inside the air tank/reservoir."
+            },
+            {
+                  "id": 27,
+                  "question": "Identify the encircled valve at the bottom of the air reservoir in the Basic Pneumatic System.",
+                  "image": "images/control_pneu_11.png",
+                  "options": [
+                        "Charging Valve",
+                        "Supply Valve",
+                        "Drain Valve",
+                        "Check Valve (NRV)"
+                  ],
+                  "answer": 2,
+                  "explanation": "• Drain Valve: Located at the bottom of the air reservoir to blow down and remove accumulated water condensate and oil."
+            },
+            {
+                  "id": 28,
+                  "question": "Identify the encircled shut-off valve on the outlet line leaving Air Tank 2.",
+                  "image": "images/control_pneu_12.png",
+                  "options": [
+                        "Charging Valve",
+                        "Safety Valve",
+                        "Drain Valve",
+                        "Supply Valve"
+                  ],
+                  "answer": 3,
+                  "explanation": "• Supply Valve: Controls/isolates the compressed air supply leaving the air reservoirs toward the distribution manifolds."
+            },
+            {
+                  "id": 29,
+                  "question": "Identify the encircled one-way valve just below the supply valve in the Basic Pneumatic System.",
+                  "image": "images/control_pneu_13.png",
+                  "options": [
+                        "Check Valve / Non-Return Valve (NRV)",
+                        "Pressure Reducing Valve (PRV)",
+                        "Safety Valve",
+                        "Charging Valve"
+                  ],
+                  "answer": 0,
+                  "explanation": "• Check Valve / Non-Return Valve (NRV): Permits compressed air to flow in one direction only and prevents backflow into the air reservoirs."
+            },
+            {
+                  "id": 30,
+                  "question": "Identify the encircled chamber in the lower-right control air branch of the Basic Pneumatic System.",
+                  "image": "images/control_pneu_14.png",
+                  "options": [
+                        "Air Cooler",
+                        "Air Station",
+                        "High-Pressure Distribution Manifold",
+                        "Filter Drier"
+                  ],
+                  "answer": 1,
+                  "explanation": "• Air Station: Houses the pressure-reducing regulation and gauges that condition air for the low-pressure control air line."
+            },
+            {
+                  "id": 31,
+                  "question": "Identify the encircled component mounted on top of the Air Station that steps pressure down to 0.4–1.0 Bar.",
+                  "image": "images/control_pneu_15.png",
+                  "options": [
+                        "Safety Valve",
+                        "Check Valve (NRV)",
+                        "Pressure Reducing Valve (PRV)",
+                        "Charging Valve"
+                  ],
+                  "answer": 2,
+                  "explanation": "• Pressure Reducing Valve (PRV): Steps down high reservoir pressure (25–30 Bar) to regulated Control Air pressure (0.4–1.0 Bar)."
+            },
+            {
+                  "id": 32,
+                  "question": "Identify the encircled manifold at the far right of the Air Station branch (0.4–1.0 Bar).",
+                  "image": "images/control_pneu_16.png",
+                  "options": [
+                        "High-Pressure Distribution Manifold (25–30 Bar)",
+                        "Air Reservoir",
+                        "Filter Drier",
+                        "Control Air Distribution Manifold (0.4–1.0 Bar)"
+                  ],
+                  "answer": 3,
+                  "explanation": "• Control Air Distribution Manifold (0.4–1.0 Bar): Distributes regulated low-pressure control air to pneumatic instruments and control valves."
+            },
+            {
+                  "id": 33,
+                  "question": "Identify the encircled manifold on the lower branch operating at 25–30 Bar.",
+                  "image": "images/control_pneu_17.png",
+                  "options": [
+                        "High-Pressure Distribution Manifold (25–30 Bar)",
+                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
+                        "Air Station",
+                        "Charging Valve"
+                  ],
+                  "answer": 0,
+                  "explanation": "• High-Pressure Distribution Manifold (25–30 Bar): Distributes full-pressure air directly from the reservoirs for high-pressure services (such as starting air)."
+            }
+      ]
+}
 };
 
 if (typeof module !== 'undefined' && module.exports) {

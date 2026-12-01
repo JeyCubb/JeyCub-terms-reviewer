@@ -507,6 +507,8 @@ function getFilteredPracticeQuestions() {
     return allQs.filter(q => q.id >= 1 && q.id <= 61);
   } else if (state.practiceFilter === 'ac_solving_all') {
     return allQs.filter(q => q.id >= 62 && q.id <= 93);
+  } else if (state.practiceFilter === 'control_hydraulic_pneumatic') {
+    return allQs.filter(q => q.id >= 1 && q.id <= 33);
   }
   return allQs;
 }
@@ -869,6 +871,7 @@ function countQuestionsForFilter(filterVal, allQs) {
     case 'ht_mod_hx': return allQs.filter(q => q.id >= 277 && q.id <= 310).length;
     case 'ac_all_mcqs': return allQs.filter(q => q.id >= 1 && q.id <= 61).length;
     case 'ac_solving_all': return allQs.filter(q => q.id >= 62 && q.id <= 93).length;
+    case 'control_hydraulic_pneumatic': return allQs.filter(q => q.id >= 1 && q.id <= 33).length;
     default: return allQs.length;
   }
 }
@@ -1059,7 +1062,8 @@ function promptSubjectSelection() {
     { key: 'deformable_bodies', title: 'Mechanics of Deformable Bodies', icon: '⚓', count: 245 },
     { key: 'fluid_mechanics', title: 'Fluid Mechanics', icon: '⚙️', count: 215 },
     { key: 'heat_transfer', title: 'Heat Transfer', icon: '🔥', count: 310 },
-    { key: 'ac_dc_machinery', title: 'AC / DC Machinery', icon: '🔌', count: 93 }
+    { key: 'ac_dc_machinery', title: 'AC / DC Machinery', icon: '🔌', count: 93 },
+    { key: 'control_engineering', title: 'Control Engineering', icon: '🎛️', count: 33 }
   ];
 
   let isDone = false;
@@ -1788,6 +1792,9 @@ const SUBJECT_FILTERS = {
   ac_dc_machinery: [
     { value: 'ac_all_mcqs', id: 'opt-filter-ac-all-mcqs', label: '⚡ All Official MCQs' },
     { value: 'ac_solving_all', id: 'opt-filter-ac-solving-all', label: '🧮 All Solving Problems' }
+  ],
+  control_engineering: [
+    { value: 'control_hydraulic_pneumatic', id: 'opt-filter-control-hyd-pneu', label: '🔧 Hydraulic & Pneumatic System' }
   ]
 };
 
