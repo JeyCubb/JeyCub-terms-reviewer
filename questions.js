@@ -5124,8 +5124,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Oil Tank / Reservoir: Stores the hydraulic oil supply for the power pack, allows entrained air to separate, and dissipates heat from returning fluid."
             },
@@ -5165,8 +5165,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Sight Glass: Allows operators to visually check the oil level (and sometimes oil condition) inside the hydraulic reservoir."
             },
@@ -5206,8 +5206,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Air Vent (Breather): Equalizes internal reservoir pressure with the atmosphere as the oil level rises and falls during system operation."
             },
@@ -5247,8 +5247,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Drain Valve: Located at the lowest point of the sloped oil tank to drain old hydraulic oil, water, and settled sediment during maintenance."
             },
@@ -5288,8 +5288,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Suction Filter (Strainer): Traps coarse contaminants and debris inside the reservoir before hydraulic oil enters the pump suction line."
             },
@@ -5329,8 +5329,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Suction Valve: An isolation shut-off valve on the suction line used to isolate the pump from the oil reservoir during maintenance."
             },
@@ -5370,8 +5370,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Suction Pressure Gauge: Measures the pressure (or vacuum) at the pump suction inlet to detect clogged suction filters or cavitation."
             },
@@ -5411,8 +5411,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Motor (M): Provides the mechanical shaft power (torque and rotation) to drive the hydraulic pump."
             },
@@ -5452,8 +5452,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Hydraulic Pump: Draws oil from the reservoir and converts mechanical energy from the motor into hydraulic flow/pressure."
             },
@@ -5493,8 +5493,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Delivery Pressure Gauge: Measures the high-pressure discharge output of the hydraulic pump."
             },
@@ -5534,8 +5534,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Pressure Relief Valve: Limits maximum system pressure by opening to release excess pressurized oil back to the oil tank/reservoir."
             },
@@ -5575,8 +5575,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Directional Control Valve (DCV): Directs pressurized oil to either side of the linear actuator to extend or retract it while routing exhaust oil back to the tank."
             },
@@ -5616,8 +5616,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Linear Actuator (Hydraulic Jack): Converts hydraulic fluid pressure and flow into straight-line mechanical force and motion."
             },
@@ -5657,8 +5657,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Spring-Loaded Safety Valve: Uses a calibrated spring pressing a conical poppet onto a seat; when system pressure exceeds the set limit, it lifts and releases excess pressure to the atmosphere (atm)."
             },
@@ -5698,8 +5698,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Reed Valve / Plate Valve: A thin, flexible one-way valve used on compressor cylinder heads to control air intake and discharge."
             },
@@ -5739,8 +5739,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Multi-Stage Air Compressor: Compresses air in successive stages (larger low-pressure cylinder followed by smaller high-pressure cylinder) with finned intercooling/aftercooling between stages, driven by motor M."
             },
@@ -5780,8 +5780,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Air Filter: Cleans incoming atmospheric air of dust and solid particles before it enters the compressor."
             },
@@ -5821,8 +5821,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Suction Pressure Gauge: Monitors the air pressure at the suction inlet of the pneumatic compressor."
             },
@@ -5862,8 +5862,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Compressor (C) & Motor (M): The electric motor (M) drives the compressor (C) to raise air pressure for storage in the air reservoirs."
             },
@@ -5903,8 +5903,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Safety Valve: Protects the compressor discharge line from overpressure by venting excess compressed air."
             },
@@ -5944,8 +5944,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Delivery Pressure Gauge: Measures the discharge pressure of compressed air leaving the compressor."
             },
@@ -5985,8 +5985,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Filter Drier: Removes moisture and oil/particulate impurities from compressed air using desiccants such as Silica Gel, Activated Alumina, or Calcium Carbonate."
             },
@@ -6026,8 +6026,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Air Cooler: Cools the hot compressed air before it is stored in the air tanks/reservoirs, aiding moisture condensation."
             },
@@ -6067,8 +6067,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Charging Valve: Controls the flow of cooled, dried compressed air charging into Air Tanks 1 and 2."
             },
@@ -6108,8 +6108,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Air Tanks / Air Reservoirs (1 & 2): Store compressed air at high pressure (25–30 Bar) and dampen pressure pulsations from the compressor."
             },
@@ -6149,8 +6149,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Air Pressure Gauge: Displays the stored air pressure inside the air tank/reservoir."
             },
@@ -6190,8 +6190,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Drain Valve: Located at the bottom of the air reservoir to blow down and remove accumulated water condensate and oil."
             },
@@ -6231,8 +6231,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Supply Valve: Controls/isolates the compressed air supply leaving the air reservoirs toward the distribution manifolds."
             },
@@ -6272,8 +6272,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Supply Valve",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Check Valve / Non-Return Valve (NRV): Permits compressed air to flow in one direction only and prevents backflow into the air reservoirs."
             },
@@ -6313,8 +6313,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Supply Valve",
                         "Check Valve / Non-Return Valve (NRV)",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Air Station: Houses the pressure-reducing regulation and gauges that condition air for the low-pressure control air line."
             },
@@ -6354,8 +6354,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Supply Valve",
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "Control Air Distribution Manifold",
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Pressure Reducing Valve (PRV): Steps down high reservoir pressure (25–30 Bar) to regulated Control Air pressure (0.4–1.0 Bar)."
             },
@@ -6364,7 +6364,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "",
                   "image": "images/control_pneu_16.png",
                   "options": [
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)",
+                        "Control Air Distribution Manifold",
                         "Oil Tank / Reservoir",
                         "Sight Glass",
                         "Air Vent"
@@ -6396,7 +6396,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "High-Pressure Distribution Manifold (25–30 Bar)"
+                        "High-Pressure Distribution Manifold"
                   ],
                   "explanation": "• Control Air Distribution Manifold (0.4–1.0 Bar): Distributes regulated low-pressure control air to pneumatic instruments and control valves."
             },
@@ -6405,7 +6405,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "",
                   "image": "images/control_pneu_17.png",
                   "options": [
-                        "High-Pressure Distribution Manifold (25–30 Bar)",
+                        "High-Pressure Distribution Manifold",
                         "Oil Tank / Reservoir",
                         "Sight Glass",
                         "Air Vent"
@@ -6437,9 +6437,45 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Check Valve / Non-Return Valve (NRV)",
                         "Air Station",
                         "Pressure Reducing Valve (PRV)",
-                        "Control Air Distribution Manifold (0.4–1.0 Bar)"
+                        "Control Air Distribution Manifold"
                   ],
                   "explanation": "• High-Pressure Distribution Manifold (25–30 Bar): Distributes full-pressure air directly from the reservoirs for high-pressure services (such as starting air)."
+            },
+            {
+                  "id": 34,
+                  "question": "What is the operating pressure range of the encircled Control Air Distribution Manifold?",
+                  "image": "images/control_pneu_16.png",
+                  "options": [
+                        "0.4–1.0 Bar",
+                        "25–30 Bar",
+                        "5–10 Bar",
+                        "10–15 Bar"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "1.5–3.0 Bar",
+                        "50–60 Bar",
+                        "0.1–0.2 Bar"
+                  ],
+                  "explanation": "• Control Air operates at 0.4–1.0 Bar after being stepped down by the Pressure Reducing Valve (PRV) at the Air Station."
+            },
+            {
+                  "id": 35,
+                  "question": "What is the operating pressure range of the encircled High-Pressure Distribution Manifold?",
+                  "image": "images/control_pneu_17.png",
+                  "options": [
+                        "25–30 Bar",
+                        "0.4–1.0 Bar",
+                        "5–10 Bar",
+                        "10–15 Bar"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "1.5–3.0 Bar",
+                        "50–60 Bar",
+                        "100–120 Bar"
+                  ],
+                  "explanation": "• The High-Pressure Distribution Manifold operates at 25–30 Bar directly from the air reservoirs."
             }
       ]
 }
