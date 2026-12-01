@@ -508,7 +508,7 @@ function getFilteredPracticeQuestions() {
   } else if (state.practiceFilter === 'ac_solving_all') {
     return allQs.filter(q => q.id >= 62 && q.id <= 93);
   } else if (state.practiceFilter === 'control_hydraulic_pneumatic') {
-    return allQs.filter(q => q.id >= 1 && q.id <= 35);
+    return allQs.filter(q => q.id >= 1 && q.id <= 36);
   }
   return allQs;
 }
@@ -871,7 +871,7 @@ function countQuestionsForFilter(filterVal, allQs) {
     case 'ht_mod_hx': return allQs.filter(q => q.id >= 277 && q.id <= 310).length;
     case 'ac_all_mcqs': return allQs.filter(q => q.id >= 1 && q.id <= 61).length;
     case 'ac_solving_all': return allQs.filter(q => q.id >= 62 && q.id <= 93).length;
-    case 'control_hydraulic_pneumatic': return allQs.filter(q => q.id >= 1 && q.id <= 35).length;
+    case 'control_hydraulic_pneumatic': return allQs.filter(q => q.id >= 1 && q.id <= 36).length;
     default: return allQs.length;
   }
 }
@@ -1069,7 +1069,7 @@ function promptSubjectSelection() {
   }
 
   const subjects = [
-    { key: 'control_engineering', title: 'Control Engineering', icon: '🎛️', count: 35 },
+    { key: 'control_engineering', title: 'Control Engineering', icon: '🎛️', count: 36 },
     { key: 'basic_electronics', title: 'Basic Electronics', icon: '⚡', count: 201 },
     { key: 'deformable_bodies', title: 'Mechanics of Deformable Bodies', icon: '⚓', count: 245 },
     { key: 'fluid_mechanics', title: 'Fluid Mechanics', icon: '⚙️', count: 215 },

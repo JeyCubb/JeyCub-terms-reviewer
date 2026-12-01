@@ -5719,6 +5719,28 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "explanation": "• High-Pressure Distribution Manifold (25–30 Bar): Distributes full-pressure air directly from the reservoirs for high-pressure services (such as starting air)."
             },
             {
+                  "id": 36,
+                  "question": "",
+                  "image": "images/control_pneu_18.png",
+                  "options": [
+                        "Drain Valve",
+                        "Suction Valve",
+                        "Pressure Relief Valve",
+                        "Directional Control Valve (DCV)"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Spring-Loaded Safety Valve",
+                        "Reed Valve / Plate Valve",
+                        "Safety Valve",
+                        "Charging Valve",
+                        "Supply Valve",
+                        "Check Valve / Non-Return Valve (NRV)",
+                        "Pressure Reducing Valve (PRV)"
+                  ],
+                  "explanation": "• Drain Valve: Located at the bottom of Air Tank 1 to blow down and remove accumulated water condensate and oil."
+            },
+            {
                   "id": 34,
                   "question": "What is the operating pressure range of the encircled Control Air Distribution Manifold?",
                   "image": "images/control_pneu_16.png",
