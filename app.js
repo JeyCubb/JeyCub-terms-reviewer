@@ -381,6 +381,27 @@ function initPinchToFontResize() {
     }
   }, { passive: false });
 
+  // 4b. Keyboard Ctrl/Cmd + (+/- /0) -> Built-in Font Scale Zoom (prevent Chrome page zoom)
+  window.addEventListener('keydown', (e) => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    const isPlus = e.key === '+' || e.key === '=' || e.code === 'Equal' || e.code === 'NumpadAdd';
+    const isMinus = e.key === '-' || e.key === '_' || e.code === 'Minus' || e.code === 'NumpadSubtract';
+    const isReset = e.key === '0' || e.code === 'Digit0' || e.code === 'Numpad0';
+    if (!isPlus && !isMinus && !isReset) return;
+
+    e.preventDefault();
+    if (typeof executeZenMode === 'function') executeZenMode();
+    if (isPlus) {
+      adjustFontSize(0.05);
+      saveFontScale();
+    } else if (isMinus) {
+      adjustFontSize(-0.05);
+      saveFontScale();
+    } else if (isReset) {
+      resetFontScale();
+    }
+  }, { passive: false });
+
   // 5. Double-tap Zoom Prevention on non-interactive areas
   let lastTouchEnd = 0;
   document.addEventListener('touchend', (e) => {
