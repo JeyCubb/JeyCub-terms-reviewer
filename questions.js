@@ -5100,7 +5100,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "High-Pressure Distribution Manifold",
+                        "Distribution Manifold",
                         "Hydraulic Manifold"
                   ],
                   "explanation": "• Oil Tank / Reservoir: Stores the hydraulic oil supply for the power pack, allows entrained air to separate, and dissipates heat from returning fluid."
@@ -5557,7 +5557,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "High-Pressure Distribution Manifold",
+                        "Distribution Manifold",
                         "Hydraulic Manifold"
                   ],
                   "explanation": "• Air Tanks / Air Reservoirs (1 & 2): Store compressed air at high pressure (25–30 Bar) and dampen pressure pulsations from the compressor."
@@ -5657,7 +5657,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "High-Pressure Distribution Manifold",
+                        "Distribution Manifold",
                         "Hydraulic Manifold"
                   ],
                   "explanation": "• Air Station: Houses the pressure-reducing regulation and gauges that condition air for the low-pressure control air line."
@@ -5696,7 +5696,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "High-Pressure Distribution Manifold",
+                        "Distribution Manifold",
                         "Hydraulic Manifold"
                   ],
                   "explanation": "• Control Air Distribution Manifold (0.4–1.0 Bar): Distributes regulated low-pressure control air to pneumatic instruments and control valves."
@@ -5706,7 +5706,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "",
                   "image": "images/control_pneu_17.png",
                   "options": [
-                        "High-Pressure Distribution Manifold",
+                        "Distribution Manifold",
                         "Oil Tank / Reservoir",
                         "Air Tanks / Air Reservoirs",
                         "Air Station"
@@ -5716,7 +5716,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Control Air Distribution Manifold",
                         "Hydraulic Manifold"
                   ],
-                  "explanation": "• High-Pressure Distribution Manifold (25–30 Bar): Distributes full-pressure air directly from the reservoirs for high-pressure services (such as starting air)."
+                  "explanation": "• Distribution Manifold (25–30 Bar): Distributes full-pressure air directly from the reservoirs for high-pressure services (such as starting air)."
             },
             {
                   "id": 34,
@@ -5738,7 +5738,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 35,
-                  "question": "What is the operating pressure range of the encircled High-Pressure Distribution Manifold?",
+                  "question": "What is the operating pressure range of the encircled Distribution Manifold?",
                   "image": "images/control_pneu_17.png",
                   "options": [
                         "25–30 Bar",
@@ -5752,7 +5752,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "50–60 Bar",
                         "100–120 Bar"
                   ],
-                  "explanation": "• The High-Pressure Distribution Manifold operates at 25–30 Bar directly from the air reservoirs."
+                  "explanation": "• The Distribution Manifold operates at 25–30 Bar directly from the air reservoirs."
             },
             {
                   "id": 36,
