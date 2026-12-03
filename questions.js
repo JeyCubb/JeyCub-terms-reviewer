@@ -5226,7 +5226,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Motor (M)",
                         "Hydraulic Pump",
                         "Multi-Stage Air Compressor",
-                        "Compressor (C) & Motor (M)"
+                        "Compressor (C)"
                   ],
                   "answer": 0,
                   "extraDistractors": [
@@ -5244,7 +5244,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Hydraulic Pump",
                         "Motor (M)",
                         "Multi-Stage Air Compressor",
-                        "Compressor (C) & Motor (M)"
+                        "Compressor (C)"
                   ],
                   "answer": 0,
                   "extraDistractors": [
@@ -5327,7 +5327,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Compressor (C) & Motor (M)",
+                        "Compressor (C)",
                         "Single-Stage Air Compressor",
                         "Rotary Actuator"
                   ],
@@ -5385,7 +5385,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Multi-Stage Air Compressor",
                         "Motor (M)",
                         "Hydraulic Pump",
-                        "Compressor (C) & Motor (M)"
+                        "Compressor (C)"
                   ],
                   "answer": 0,
                   "extraDistractors": [
@@ -5435,7 +5435,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "",
                   "image": "images/control_pneu_03.png",
                   "options": [
-                        "Compressor (C) & Motor (M)",
+                        "Compressor (C)",
                         "Motor (M)",
                         "Hydraulic Pump",
                         "Multi-Stage Air Compressor"
@@ -5446,7 +5446,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Single-Stage Air Compressor",
                         "Rotary Actuator"
                   ],
-                  "explanation": "• Compressor (C) & Motor (M): The electric motor (M) drives the compressor (C) to raise air pressure for storage in the air reservoirs."
+                  "explanation": "• Compressor (C): Driven by the electric motor to compress intake air and raise its pressure for storage in the air reservoirs."
             },
             {
                   "id": 20,
