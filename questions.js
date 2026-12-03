@@ -5719,28 +5719,6 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "explanation": "• High-Pressure Distribution Manifold (25–30 Bar): Distributes full-pressure air directly from the reservoirs for high-pressure services (such as starting air)."
             },
             {
-                  "id": 36,
-                  "question": "",
-                  "image": "images/control_pneu_18.png",
-                  "options": [
-                        "Drain Valve",
-                        "Suction Valve",
-                        "Pressure Relief Valve",
-                        "Directional Control Valve (DCV)"
-                  ],
-                  "answer": 0,
-                  "extraDistractors": [
-                        "Spring-Loaded Safety Valve",
-                        "Reed Valve / Plate Valve",
-                        "Safety Valve",
-                        "Charging Valve",
-                        "Supply Valve",
-                        "Check Valve / Non-Return Valve (NRV)",
-                        "Pressure Reducing Valve (PRV)"
-                  ],
-                  "explanation": "• Drain Valve: Located at the bottom of Air Tank 1 to blow down and remove accumulated water condensate and oil."
-            },
-            {
                   "id": 34,
                   "question": "What is the operating pressure range of the encircled Control Air Distribution Manifold?",
                   "image": "images/control_pneu_16.png",
@@ -5775,6 +5753,327 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "100–120 Bar"
                   ],
                   "explanation": "• The High-Pressure Distribution Manifold operates at 25–30 Bar directly from the air reservoirs."
+            },
+            {
+                  "id": 36,
+                  "question": "",
+                  "image": "images/control_pneu_18.png",
+                  "options": [
+                        "Drain Valve",
+                        "Suction Valve",
+                        "Pressure Relief Valve",
+                        "Directional Control Valve (DCV)"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Spring-Loaded Safety Valve",
+                        "Reed Valve / Plate Valve",
+                        "Safety Valve",
+                        "Charging Valve",
+                        "Supply Valve",
+                        "Check Valve / Non-Return Valve (NRV)",
+                        "Pressure Reducing Valve (PRV)"
+                  ],
+                  "explanation": "• Drain Valve: Located at the bottom of Air Tank 1 to blow down and remove accumulated water condensate and oil."
+            },
+            {
+                  "id": 37,
+                  "question": "Which term refers to the set point or reference value—the target goal that the system aims to achieve or maintain?",
+                  "options": [
+                        "Desired value / Set value",
+                        "Controlled variable",
+                        "Manipulated variable",
+                        "Control"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Process",
+                        "Input",
+                        "Output",
+                        "Disturbance",
+                        "Internal disturbance",
+                        "External disturbance",
+                        "Feedback control",
+                        "System",
+                        "Control System"
+                  ],
+                  "explanation": "• Desired value / Set value: Often referred to as the set point or reference value; it is the target goal that the system aims to achieve or maintain."
+            },
+            {
+                  "id": 38,
+                  "question": "Which term describes the quantity or condition that is measured and controlled?",
+                  "options": [
+                        "Controlled variable",
+                        "Desired value / Set value",
+                        "Manipulated variable",
+                        "Control"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Process",
+                        "Input",
+                        "Output",
+                        "Disturbance",
+                        "Internal disturbance",
+                        "External disturbance",
+                        "Feedback control",
+                        "System",
+                        "Control System"
+                  ],
+                  "explanation": "• Controlled variable: The quantity or condition of the process that is measured and controlled."
+            },
+            {
+                  "id": 39,
+                  "question": "Which term describes the quantity or condition that is varied by the controller so as to affect the value of the controlled variable?",
+                  "options": [
+                        "Manipulated variable",
+                        "Desired value / Set value",
+                        "Controlled variable",
+                        "Control"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Process",
+                        "Input",
+                        "Output",
+                        "Disturbance",
+                        "Internal disturbance",
+                        "External disturbance",
+                        "Feedback control",
+                        "System",
+                        "Control System"
+                  ],
+                  "explanation": "• Manipulated variable: The quantity or condition varied by the controller in order to influence the controlled variable."
+            },
+            {
+                  "id": 40,
+                  "question": "Which term means measuring the value of a controlled variable of the system and applying the manipulated variable to correct or limit deviation from a desired level?",
+                  "options": [
+                        "Control",
+                        "Desired value / Set value",
+                        "Controlled variable",
+                        "Manipulated variable"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Process",
+                        "Input",
+                        "Output",
+                        "Disturbance",
+                        "Internal disturbance",
+                        "External disturbance",
+                        "Feedback control",
+                        "System",
+                        "Control System"
+                  ],
+                  "explanation": "• Control: Measuring the value of a controlled variable and applying the manipulated variable to the system to correct or limit deviation from a desired level."
+            },
+            {
+                  "id": 41,
+                  "question": "Which term refers to the device, plant, or system under control whose input and output relationship represents cause and effect?",
+                  "options": [
+                        "Process",
+                        "Desired value / Set value",
+                        "Controlled variable",
+                        "Manipulated variable"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Control",
+                        "Input",
+                        "Output",
+                        "Disturbance",
+                        "Internal disturbance",
+                        "External disturbance",
+                        "Feedback control",
+                        "System",
+                        "Control System"
+                  ],
+                  "explanation": "• Process: The device, plant, or system under control; its input-output relationship represents the cause-and-effect relationship of the process."
+            },
+            {
+                  "id": 42,
+                  "question": "Which term refers to the stimulus or external variable applied to a system?",
+                  "options": [
+                        "Input",
+                        "Desired value / Set value",
+                        "Controlled variable",
+                        "Manipulated variable"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Control",
+                        "Process",
+                        "Output",
+                        "Disturbance",
+                        "Internal disturbance",
+                        "External disturbance",
+                        "Feedback control",
+                        "System",
+                        "Control System"
+                  ],
+                  "explanation": "• Input: The stimulus or external variable applied to the system."
+            },
+            {
+                  "id": 43,
+                  "question": "Which term refers to the actual response from a system?",
+                  "options": [
+                        "Output",
+                        "Desired value / Set value",
+                        "Controlled variable",
+                        "Manipulated variable"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Control",
+                        "Process",
+                        "Input",
+                        "Disturbance",
+                        "Internal disturbance",
+                        "External disturbance",
+                        "Feedback control",
+                        "System",
+                        "Control System"
+                  ],
+                  "explanation": "• Output: The actual response produced by the system."
+            },
+            {
+                  "id": 44,
+                  "question": "Which term describes a signal that tends to adversely affect the value of the output of a system?",
+                  "options": [
+                        "Disturbance",
+                        "Desired value / Set value",
+                        "Controlled variable",
+                        "Manipulated variable"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Control",
+                        "Process",
+                        "Input",
+                        "Output",
+                        "Internal disturbance",
+                        "External disturbance",
+                        "Feedback control",
+                        "System",
+                        "Control System"
+                  ],
+                  "explanation": "• Disturbance: A signal that tends to adversely affect the value of the output of a system (internal if generated within the system; external if generated outside and acting as an input)."
+            },
+            {
+                  "id": 45,
+                  "question": "What is a disturbance called when it is generated within the system?",
+                  "options": [
+                        "Internal disturbance",
+                        "Desired value / Set value",
+                        "Controlled variable",
+                        "Manipulated variable"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Control",
+                        "Process",
+                        "Input",
+                        "Output",
+                        "Disturbance",
+                        "External disturbance",
+                        "Feedback control",
+                        "System",
+                        "Control System"
+                  ],
+                  "explanation": "• Internal disturbance: A disturbance generated within the system itself, as opposed to an external disturbance generated outside the system."
+            },
+            {
+                  "id": 46,
+                  "question": "What is a disturbance called when it is generated outside the system and acts as an input?",
+                  "options": [
+                        "External disturbance",
+                        "Desired value / Set value",
+                        "Controlled variable",
+                        "Manipulated variable"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Control",
+                        "Process",
+                        "Input",
+                        "Output",
+                        "Disturbance",
+                        "Internal disturbance",
+                        "Feedback control",
+                        "System",
+                        "Control System"
+                  ],
+                  "explanation": "• External disturbance: A disturbance generated outside the system that enters as an input and adversely affects the system output."
+            },
+            {
+                  "id": 47,
+                  "question": "Which term refers to an operation that, in the presence of disturbance, tends to reduce the difference between the output of a system and some reference input based on that difference?",
+                  "options": [
+                        "Feedback control",
+                        "Desired value / Set value",
+                        "Controlled variable",
+                        "Manipulated variable"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Control",
+                        "Process",
+                        "Input",
+                        "Output",
+                        "Disturbance",
+                        "Internal disturbance",
+                        "External disturbance",
+                        "System",
+                        "Control System"
+                  ],
+                  "explanation": "• Feedback control: An operation that, in the presence of disturbance, tends to reduce the difference between the system output and a reference input on the basis of that difference."
+            },
+            {
+                  "id": 48,
+                  "question": "Which term is defined as a combination of components that act together and perform a certain objective?",
+                  "options": [
+                        "System",
+                        "Desired value / Set value",
+                        "Controlled variable",
+                        "Manipulated variable"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Control",
+                        "Process",
+                        "Input",
+                        "Output",
+                        "Disturbance",
+                        "Internal disturbance",
+                        "External disturbance",
+                        "Feedback control",
+                        "Control System"
+                  ],
+                  "explanation": "• System: A combination of components that act together to perform a certain objective."
+            },
+            {
+                  "id": 49,
+                  "question": "Which term is defined as an interconnection of components forming a system configuration (subsystems and processes/plants) that provides a desired response with desired performance given a specified input?",
+                  "options": [
+                        "Control System",
+                        "Desired value / Set value",
+                        "Controlled variable",
+                        "Manipulated variable"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Control",
+                        "Process",
+                        "Input",
+                        "Output",
+                        "Disturbance",
+                        "Internal disturbance",
+                        "External disturbance",
+                        "Feedback control",
+                        "System"
+                  ],
+                  "explanation": "• Control System: An interconnection of components (subsystems and processes/plants) forming a system configuration that provides a desired output/response with desired performance given a specified input."
             }
       ]
 }
