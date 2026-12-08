@@ -3460,20 +3460,42 @@ function dismissPoolResetPrompt() {
   state.isResetPromptActive = false;
 }
 
-/* Helper to generate a complete randomized alignment sequence of question indices */
+/* Helper to check if a question is already answered in the active pool */
+function isQuestionAnsweredInPool(q) {
+  if (!q) return false;
+  const key = `${state.currentSubject}_q${q.id}`;
+  if (state.practiceFilter === 'weak') {
+    return state.sessionPoolAnswers && state.sessionPoolAnswers[key] !== undefined;
+  }
+  return state.userAnswers && state.userAnswers[key] !== undefined;
+}
+
+/* Helper to generate a randomized sequence with all unanswered questions first */
 function generateRandomSequence(questions) {
   if (!questions || questions.length === 0) {
     state.randomSequence = [];
     state.randomSequencePos = 0;
     return;
   }
-  const indices = questions.map((_, i) => i);
-  // Fisher-Yates shuffle algorithm to generate a randomized alignment
-  for (let i = indices.length - 1; i > 0; i--) {
+  const unanswered = [];
+  const answered = [];
+  questions.forEach((q, i) => {
+    if (isQuestionAnsweredInPool(q)) {
+      answered.push(i);
+    } else {
+      unanswered.push(i);
+    }
+  });
+  // Fisher-Yates shuffle both partitions independently so unanswered questions always come first
+  for (let i = unanswered.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [indices[i], indices[j]] = [indices[j], indices[i]];
+    [unanswered[i], unanswered[j]] = [unanswered[j], unanswered[i]];
   }
-  state.randomSequence = indices;
+  for (let i = answered.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [answered[i], answered[j]] = [answered[j], answered[i]];
+  }
+  state.randomSequence = [...unanswered, ...answered];
   state.randomSequencePos = 0;
 }
 
@@ -3883,7 +3905,19 @@ function nextQuestion() {
     }
 
     if (state.randomSequencePos < state.randomSequence.length - 1) {
-      state.randomSequencePos++;
+      let nextPos = state.randomSequencePos + 1;
+      // Skip already-answered questions if any unanswered questions remain ahead
+      let candidate = nextPos;
+      while (candidate < state.randomSequence.length && isQuestionAnsweredInPool(questions[state.randomSequence[candidate]])) {
+        candidate++;
+      }
+      if (candidate < state.randomSequence.length) {
+        nextPos = candidate;
+      } else if (isQuestionAnsweredInPool(questions[state.randomSequence[nextPos]])) {
+        // No unanswered questions remain ahead in the sequence
+        return;
+      }
+      state.randomSequencePos = nextPos;
       state.currentIndex = state.randomSequence[state.randomSequencePos];
     } else {
       // Reached the end of the randomized alignment sequence
