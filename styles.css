@@ -1243,19 +1243,42 @@ button.brand-nav-btn.brand-nav-trigger[aria-expanded="true"] {
 @media (min-width: 769px) {
   .question-body-layout.has-image {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+    column-gap: 1.5rem;
+    row-gap: 0.85rem;
     align-items: start;
   }
 
+  .question-body-layout.has-image .question-main-col {
+    display: contents;
+  }
+
+  .question-body-layout.has-image #q-text {
+    grid-column: 1 / -1;
+    margin-bottom: 0.15rem;
+  }
+
+  .question-body-layout.has-image #q-options-container {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+  }
+
   .question-body-layout.has-image .question-image-container {
+    grid-column: 2;
+    grid-row: 2;
     margin-bottom: 0;
     align-self: center;
+    justify-self: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.5rem;
   }
 
   .question-body-layout.has-image .quiz-question-img {
-    max-height: 360px;
-    width: 100%;
+    max-height: 340px;
+    max-width: 100%;
+    width: auto;
   }
 }
 
