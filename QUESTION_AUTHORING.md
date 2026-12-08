@@ -15,3 +15,6 @@ When creating multiple-choice questions (especially diagram/component identifica
    - Put the **correct answer** at `options[0]` and set `"answer": 0`.
    - Put 3 same-category distractors in `options[1..3]`, and all remaining same-category distractors in `"extraDistractors": [...]`.
    - Avoid duplicate strings across `options` and `extraDistractors`.
+
+## Avoid Giveaway Words in Prompts
+- Never include distinctive words from the correct choice inside the question text (e.g., don't write `"IBM"` in the question when the answer is `"IBM System/360"`). Replace leaked words with `_____` or neutral wording (`institution`, `organization`) so the quizzer must read and understand the whole question.

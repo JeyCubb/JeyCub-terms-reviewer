@@ -6086,7 +6086,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "Which aid to manual calculating allows a person to perform arithmetic operations by sliding counters along rods, wires, or lines?",
                   "options": [
                         "Abacus",
-                        "Tablet (clay, wax, slate, or paper)",
+                        "Tablet",
                         "Tables of logarithms",
                         "Income tax tables"
                   ],
@@ -6104,7 +6104,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "options": [
                         "Tables of logarithms",
                         "Abacus",
-                        "Tablet (clay, wax, slate, or paper)",
+                        "Tablet",
                         "Income tax tables"
                   ],
                   "answer": 0,
@@ -6137,7 +6137,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "id": 4,
                   "question": "Which manual calculating aid evolved from ancient erasable clay and wax surfaces to medieval slates and 19th-century paper versions?",
                   "options": [
-                        "Tablet (clay, wax, slate, or paper)",
+                        "Tablet",
                         "Abacus",
                         "Tables of logarithms",
                         "Income tax tables"
@@ -6206,7 +6206,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 8,
-                  "question": "Which device built by Georg Scheutz and his son Edvard was the world's first printing calculator, typesetting mathematical tables onto molds?",
+                  "question": "Which device built by Georg _____ and his son Edvard was the world's first printing calculator, typesetting mathematical tables onto molds?",
                   "options": [
                         "Scheutz difference engine",
                         "Pascal's calculator",
@@ -6224,7 +6224,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 9,
-                  "question": "Who devised the practical adding machine known as the Burroughs Adding Machine?",
+                  "question": "Who devised the practical adding machine known as the _____ Adding Machine?",
                   "options": [
                         "William Burroughs",
                         "Blaise Pascal",
@@ -6348,7 +6348,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 16,
-                  "question": "Which machine introduced by Ferranti Ltd in 1951 was the world's first commercial computer?",
+                  "question": "Which machine introduced by _____ Ltd in 1951 was the world's first commercial computer?",
                   "options": [
                         "Ferranti Mark 1",
                         "Small-Scale Experimental Machine (SSEM)",
@@ -6467,7 +6467,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 22,
-                  "question": "Which early-1960s innovation divided computer time among multiple users connecting via terminals, spreading the cost of ownership?",
+                  "question": "Which early-1960s innovation divided computer _____ among multiple users connecting via terminals, spreading the cost of ownership?",
                   "options": [
                         "Time-Sharing Systems",
                         "Assembly language",
@@ -6537,7 +6537,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 26,
-                  "question": "Which 1964 IBM series of 19 compatible computers allowed organizations to upgrade computing power without rewriting existing programs?",
+                  "question": "Which 1964 _____ series of 19 compatible computers allowed organizations to upgrade computing power without rewriting existing programs?",
                   "options": [
                         "IBM System/360",
                         "Small-Scale Experimental Machine (SSEM)",
@@ -6595,7 +6595,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 29,
-                  "question": "Which personal computer from Apple Computer helped make personal computers widely popular, before IBM's PC drew businesses to personal computing?",
+                  "question": "Which personal computer from _____ Computer helped make personal computers widely popular, before IBM's PC drew businesses to personal computing?",
                   "options": [
                         "Apple II",
                         "Small-Scale Experimental Machine (SSEM)",
@@ -6952,7 +6952,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 47,
-                  "question": "Which single-user minicomputer created at Xerox PARC in 1970 incorporated a bitmapped display, a keyboard, and a mouse?",
+                  "question": "Which single-user minicomputer created at _____ PARC in 1970 incorporated a bitmapped display, a keyboard, and a mouse?",
                   "options": [
                         "Xerox Alto",
                         "Small-Scale Experimental Machine (SSEM)",
@@ -6994,7 +6994,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 49,
-                  "question": "Which faster GUI computer did Apple release in 1984 after the Lisa?",
+                  "question": "Which faster GUI computer did _____ release in 1984 after the Lisa?",
                   "options": [
                         "Apple Macintosh",
                         "Small-Scale Experimental Machine (SSEM)",
@@ -7015,7 +7015,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 50,
-                  "question": "Which graphical operating environment did Microsoft release in May 1990 for IBM PCs?",
+                  "question": "Which graphical operating environment did _____ release in May 1990 for IBM PCs?",
                   "options": [
                         "Microsoft Windows 3.0",
                         "Assembly language",
@@ -7131,7 +7131,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "options": [
                         "Income tax tables",
                         "Abacus",
-                        "Tablet (clay, wax, slate, or paper)",
+                        "Tablet",
                         "Tables of logarithms"
                   ],
                   "answer": 0,
@@ -7181,7 +7181,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 59,
-                  "question": "Which company—famous for manufacturing guns and sewing machines—produced the first commercial typewriter in late 1873?",
+                  "question": "Which organization—famous for manufacturing guns and sewing machines—produced the first commercial typewriter in late 1873?",
                   "options": [
                         "Remington & Sons Company",
                         "University of Manchester",
@@ -7277,7 +7277,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 64,
-                  "question": "At which college was the simple, easy-to-learn BASIC programming language developed in the early 1960s?",
+                  "question": "At which institution was the simple, easy-to-learn BASIC programming language developed in the early 1960s?",
                   "options": [
                         "Dartmouth College",
                         "University of Manchester",
