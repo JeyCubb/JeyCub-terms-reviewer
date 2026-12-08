@@ -6076,6 +6076,1031 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "explanation": "• Control System: An interconnection of components (subsystems and processes/plants) forming a system configuration that provides a desired output/response with desired performance given a specified input."
             }
       ]
+},
+  living_in_it_era: {
+      "title": "Living in the IT Era",
+      "chapter": "1.2–1.4 Milestones in Computing, Networking & Information Storage and Retrieval",
+      "questions": [
+            {
+                  "id": 1,
+                  "question": "Which aid to manual calculating allows a person to perform arithmetic operations by sliding counters along rods, wires, or lines?",
+                  "options": [
+                        "Abacus",
+                        "Tablet (clay, wax, slate, or paper)",
+                        "Tables of logarithms",
+                        "Income tax tables"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Slide rule",
+                        "Punched cards"
+                  ],
+                  "explanation": "• Abacus: A computing aid in which a person performs arithmetic operations by sliding counters along rods, wires, or lines."
+            },
+            {
+                  "id": 2,
+                  "question": "Which 17th-century manual calculating aid allowed users to multiply two numbers simply by adding values?",
+                  "options": [
+                        "Tables of logarithms",
+                        "Abacus",
+                        "Tablet (clay, wax, slate, or paper)",
+                        "Income tax tables"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Slide rule",
+                        "Punched cards"
+                  ],
+                  "explanation": "• Tables of logarithms (17th century): Major time savers for complicated math because they allowed multiplying two numbers simply by adding their logarithms."
+            },
+            {
+                  "id": 3,
+                  "question": "Who published the 17th-century tables of logarithms that simplified multiplication into addition?",
+                  "options": [
+                        "John Napier and Johannes Kepler",
+                        "Blaise Pascal",
+                        "Gottfried Leibniz",
+                        "Charles Thomas de Colmar"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Georg and Edvard Scheutz",
+                        "William Burroughs",
+                        "James and John Ritty",
+                        "Herman Hollerith"
+                  ],
+                  "explanation": "• John Napier and Johannes Kepler published tables of logarithms in the 17th century."
+            },
+            {
+                  "id": 4,
+                  "question": "Which manual calculating aid evolved from ancient erasable clay and wax surfaces to medieval slates and 19th-century paper versions?",
+                  "options": [
+                        "Tablet (clay, wax, slate, or paper)",
+                        "Abacus",
+                        "Tables of logarithms",
+                        "Income tax tables"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Slide rule",
+                        "Punched cards"
+                  ],
+                  "explanation": "• Tablet: Used to write down numbers being manipulated—starting as erasable clay/wax tablets in ancient times, erasable slates in late Middle Ages Europe, and paper tablets in the 19th century."
+            },
+            {
+                  "id": 5,
+                  "question": "Which mechanical calculator built in 1640 was capable of adding whole numbers containing up to six digits?",
+                  "options": [
+                        "Pascal's calculator",
+                        "Step Reckoner",
+                        "Arithmometer",
+                        "Scheutz difference engine"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Burroughs Adding Machine",
+                        "Cash register",
+                        "Electromechanical tabulating machine",
+                        "Teletype"
+                  ],
+                  "explanation": "• Pascal's calculator (1640): Built by Blaise Pascal, capable of adding whole numbers containing up to six digits."
+            },
+            {
+                  "id": 6,
+                  "question": "Who built the handcrafted \"Step Reckoner\" capable of adding, subtracting, multiplying, and dividing whole numbers?",
+                  "options": [
+                        "Gottfried Leibniz",
+                        "Blaise Pascal",
+                        "Charles Thomas de Colmar",
+                        "Georg and Edvard Scheutz"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "William Burroughs",
+                        "James and John Ritty",
+                        "Herman Hollerith",
+                        "John Napier and Johannes Kepler"
+                  ],
+                  "explanation": "• Gottfried Leibniz built the Step Reckoner, a handcrafted mechanical calculator supporting all four basic arithmetic operations."
+            },
+            {
+                  "id": 7,
+                  "question": "Which machine invented by Charles Thomas de Colmar became the first commercially successful calculator?",
+                  "options": [
+                        "Arithmometer",
+                        "Pascal's calculator",
+                        "Step Reckoner",
+                        "Scheutz difference engine"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Burroughs Adding Machine",
+                        "Cash register",
+                        "Electromechanical tabulating machine",
+                        "Teletype"
+                  ],
+                  "explanation": "• Arithmometer: Created by Charles Thomas de Colmar, it was the first commercially successful mechanical calculator."
+            },
+            {
+                  "id": 8,
+                  "question": "Which device built by Georg Scheutz and his son Edvard was the world's first printing calculator, typesetting mathematical tables onto molds?",
+                  "options": [
+                        "Scheutz difference engine",
+                        "Pascal's calculator",
+                        "Step Reckoner",
+                        "Arithmometer"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Burroughs Adding Machine",
+                        "Cash register",
+                        "Electromechanical tabulating machine",
+                        "Teletype"
+                  ],
+                  "explanation": "• Scheutz difference engine: Built by Georg and Edvard Scheutz, the world's first printing calculator capable of calculating mathematical tables and typesetting values onto molds."
+            },
+            {
+                  "id": 9,
+                  "question": "Who devised the practical adding machine known as the Burroughs Adding Machine?",
+                  "options": [
+                        "William Burroughs",
+                        "Blaise Pascal",
+                        "Gottfried Leibniz",
+                        "Charles Thomas de Colmar"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Georg and Edvard Scheutz",
+                        "James and John Ritty",
+                        "Herman Hollerith",
+                        "John Napier and Johannes Kepler"
+                  ],
+                  "explanation": "• William Burroughs devised a practical adding machine—the Burroughs Adding Machine."
+            },
+            {
+                  "id": 10,
+                  "question": "Which late-19th-century era of rapid industrialization, economic expansion, and corporate power created a strong market for calculators in America?",
+                  "options": [
+                        "Gilded Age",
+                        "Industrial Revolution",
+                        "Information Age",
+                        "Progressive Era"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Victorian Era",
+                        "Atomic Age"
+                  ],
+                  "explanation": "• Gilded Age (late 19th century America): Rapid industrialization, economic expansion, and concentration of corporate power drove demand for calculators."
+            },
+            {
+                  "id": 11,
+                  "question": "What major social change in office work resulted from the rapid adoption of mechanical calculators?",
+                  "options": [
+                        "\"Deskilling\" and feminization of bookkeeping",
+                        "Immediate elimination of clerical jobs across department stores",
+                        "Mandatory licensing and higher wages for male bookkeepers",
+                        "Complete replacement of paper ledgers with electronic mainframes"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Shift of accounting work exclusively to university laboratories",
+                        "Standardization of bookkeeping wages at executive levels"
+                  ],
+                  "explanation": "• Mechanical calculators led to the \"deskilling\" and feminization of bookkeeping: people of average ability became productive, wages dropped, and women replaced men."
+            },
+            {
+                  "id": 12,
+                  "question": "How much faster were mechanical calculators compared to adding numbers by hand?",
+                  "options": [
+                        "6× faster",
+                        "2× faster",
+                        "4× faster",
+                        "10× faster"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "12× faster",
+                        "20× faster"
+                  ],
+                  "explanation": "• Mechanical calculators were 6× faster than adding by hand, making bookkeepers of average ability highly productive."
+            },
+            {
+                  "id": 13,
+                  "question": "Who designed the cash register to express values in dollars and cents, print itemized receipts, log transactions, and ring a bell to prevent clerk embezzlement?",
+                  "options": [
+                        "James and John Ritty",
+                        "Blaise Pascal",
+                        "Gottfried Leibniz",
+                        "Charles Thomas de Colmar"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Georg and Edvard Scheutz",
+                        "William Burroughs",
+                        "Herman Hollerith",
+                        "John Napier and Johannes Kepler"
+                  ],
+                  "explanation": "• James and John Ritty designed the cash register to help late-1800s store owners keep accurate sales records and prevent embezzlement from clerks."
+            },
+            {
+                  "id": 14,
+                  "question": "Who developed an electromechanical tabulating machine for punched cards to assist in summarizing information and accounting?",
+                  "options": [
+                        "Herman Hollerith",
+                        "Blaise Pascal",
+                        "Gottfried Leibniz",
+                        "Charles Thomas de Colmar"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Georg and Edvard Scheutz",
+                        "William Burroughs",
+                        "James and John Ritty",
+                        "John Napier and Johannes Kepler"
+                  ],
+                  "explanation": "• Herman Hollerith developed an electromechanical tabulating machine for punched cards to help summarize information and perform accounting."
+            },
+            {
+                  "id": 15,
+                  "question": "Which 1948 University of Manchester computer was the first operational, fully electronic computer system with both programs and data stored in its memory?",
+                  "options": [
+                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Ferranti Mark 1",
+                        "UNIVAC",
+                        "IBM System/360"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Altair 8800",
+                        "Apple II",
+                        "IBM PC",
+                        "Xerox Alto",
+                        "Apple Lisa",
+                        "Apple Macintosh",
+                        "NeXT Computer"
+                  ],
+                  "explanation": "• Small-Scale Experimental Machine (SSEM / Manchester Baby): Executed its first program in 1948 at the University of Manchester; first operational, fully electronic stored-program computer."
+            },
+            {
+                  "id": 16,
+                  "question": "Which machine introduced by Ferranti Ltd in 1951 was the world's first commercial computer?",
+                  "options": [
+                        "Ferranti Mark 1",
+                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "UNIVAC",
+                        "IBM System/360"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Altair 8800",
+                        "Apple II",
+                        "IBM PC",
+                        "Xerox Alto",
+                        "Apple Lisa",
+                        "Apple Macintosh",
+                        "NeXT Computer"
+                  ],
+                  "explanation": "• Ferranti Mark 1 (1951): Introduced by Ferranti Ltd as the world's first commercial computer, descending from research computers built at the University of Manchester."
+            },
+            {
+                  "id": 17,
+                  "question": "Which 1951 computer completed by Remington-Rand was delivered to the U.S. Bureau of the Census and predicted the winner of the 1952 Presidential Election?",
+                  "options": [
+                        "UNIVAC",
+                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Ferranti Mark 1",
+                        "IBM System/360"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Altair 8800",
+                        "Apple II",
+                        "IBM PC",
+                        "Xerox Alto",
+                        "Apple Lisa",
+                        "Apple Macintosh",
+                        "NeXT Computer"
+                  ],
+                  "explanation": "• UNIVAC (1951): Completed by Remington-Rand, delivered to the U.S. Bureau of the Census, and famously predicted the winner of the 1952 U.S. Presidential Election."
+            },
+            {
+                  "id": 18,
+                  "question": "Which company entered the commercial computer market in 1953 and dominated the mainframe market by the mid-1960s through superior sales, marketing, and R&D?",
+                  "options": [
+                        "IBM",
+                        "University of Manchester",
+                        "Ferranti Ltd",
+                        "Remington-Rand"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Bell Labs",
+                        "Intel",
+                        "Dartmouth College",
+                        "Remington & Sons Company",
+                        "Xerox PARC",
+                        "University of Illinois, Urbana-Champaign"
+                  ],
+                  "explanation": "• IBM entered the commercial market in 1953 and dominated mainframes by the mid-1960s due to its larger customer base, far superior sales/marketing organization, and greater R&D investment."
+            },
+            {
+                  "id": 19,
+                  "question": "Which low-level notation uses symbolic representations of machine instructions while producing programs just as long as machine language programs?",
+                  "options": [
+                        "Assembly language",
+                        "FORTRAN",
+                        "COBOL",
+                        "BASIC"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Time-Sharing Systems",
+                        "NLS (oNLine System)",
+                        "Microsoft Windows 3.0",
+                        "WorldWideWeb",
+                        "Mosaic"
+                  ],
+                  "explanation": "• Assembly language uses symbolic representations of machine instructions, though its programs remain just as long as machine language programs."
+            },
+            {
+                  "id": 20,
+                  "question": "Which programming language introduced in 1957 was the first higher-level language and was designed for scientific applications?",
+                  "options": [
+                        "FORTRAN",
+                        "Assembly language",
+                        "COBOL",
+                        "BASIC"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Time-Sharing Systems",
+                        "NLS (oNLine System)",
+                        "Microsoft Windows 3.0",
+                        "WorldWideWeb",
+                        "Mosaic"
+                  ],
+                  "explanation": "• FORTRAN (1957): The first higher-level programming language (producing shorter programs), designed specifically for scientific applications."
+            },
+            {
+                  "id": 21,
+                  "question": "Which 1959 programming language became a U.S. Department of Defense standard designed for business applications?",
+                  "options": [
+                        "COBOL",
+                        "Assembly language",
+                        "FORTRAN",
+                        "BASIC"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Time-Sharing Systems",
+                        "NLS (oNLine System)",
+                        "Microsoft Windows 3.0",
+                        "WorldWideWeb",
+                        "Mosaic"
+                  ],
+                  "explanation": "• COBOL (1959): A U.S. Department of Defense standard programming language designed for business applications."
+            },
+            {
+                  "id": 22,
+                  "question": "Which early-1960s innovation divided computer time among multiple users connecting via terminals, spreading the cost of ownership?",
+                  "options": [
+                        "Time-Sharing Systems",
+                        "Assembly language",
+                        "FORTRAN",
+                        "COBOL"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "BASIC",
+                        "NLS (oNLine System)",
+                        "Microsoft Windows 3.0",
+                        "WorldWideWeb",
+                        "Mosaic"
+                  ],
+                  "explanation": "• Time-Sharing Systems (early 1960s): Divided computer time among multiple users via terminals, spreading ownership costs and expanding access to computers."
+            },
+            {
+                  "id": 23,
+                  "question": "Which simple, easy-to-learn programming language was developed at Dartmouth College in the early 1960s and became popular for teaching programming?",
+                  "options": [
+                        "BASIC",
+                        "Assembly language",
+                        "FORTRAN",
+                        "COBOL"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Time-Sharing Systems",
+                        "NLS (oNLine System)",
+                        "Microsoft Windows 3.0",
+                        "WorldWideWeb",
+                        "Mosaic"
+                  ],
+                  "explanation": "• BASIC (early 1960s): Developed at Dartmouth College as a simple, easy-to-learn language widely used for teaching programming."
+            },
+            {
+                  "id": 24,
+                  "question": "Which semiconductor device invented at Bell Labs in 1948 replaced vacuum tubes by being faster, cheaper, more reliable, and more energy-efficient?",
+                  "options": [
+                        "Transistor",
+                        "Integrated Circuit",
+                        "Microprocessor",
+                        "Vacuum tube"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Computer mouse",
+                        "Bitmapped display"
+                  ],
+                  "explanation": "• Transistor (1948, Bell Labs): Semiconductor replacement for the vacuum tube—faster, cheaper, more reliable, and more energy-efficient."
+            },
+            {
+                  "id": 25,
+                  "question": "Which semiconductor component integrates transistors, capacitors, and resistors together to be smaller, faster, more reliable, and less expensive?",
+                  "options": [
+                        "Integrated Circuit",
+                        "Transistor",
+                        "Microprocessor",
+                        "Vacuum tube"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Computer mouse",
+                        "Bitmapped display"
+                  ],
+                  "explanation": "• Integrated Circuit: A semiconductor containing transistors, capacitors, and resistors with major size, speed, reliability, and cost advantages."
+            },
+            {
+                  "id": 26,
+                  "question": "Which 1964 IBM series of 19 compatible computers allowed organizations to upgrade computing power without rewriting existing programs?",
+                  "options": [
+                        "IBM System/360",
+                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Ferranti Mark 1",
+                        "UNIVAC"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Altair 8800",
+                        "Apple II",
+                        "IBM PC",
+                        "Xerox Alto",
+                        "Apple Lisa",
+                        "Apple Macintosh",
+                        "NeXT Computer"
+                  ],
+                  "explanation": "• IBM System/360 (1964): A series of 19 compatible computers of varying power levels that could all run the same programs without rewriting code."
+            },
+            {
+                  "id": 27,
+                  "question": "Which innovation invented at Intel in 1970 placed an entire computer inside a single semiconductor chip and made personal computers practical?",
+                  "options": [
+                        "Microprocessor",
+                        "Transistor",
+                        "Integrated Circuit",
+                        "Vacuum tube"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Computer mouse",
+                        "Bitmapped display"
+                  ],
+                  "explanation": "• Microprocessor (1970, Intel): A computer inside a single semiconductor chip that made personal computers practical."
+            },
+            {
+                  "id": 28,
+                  "question": "Which 1975 machine is cited as an early example of the first personal computers (PCs)?",
+                  "options": [
+                        "Altair 8800",
+                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Ferranti Mark 1",
+                        "UNIVAC"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "IBM System/360",
+                        "Apple II",
+                        "IBM PC",
+                        "Xerox Alto",
+                        "Apple Lisa",
+                        "Apple Macintosh",
+                        "NeXT Computer"
+                  ],
+                  "explanation": "• Altair 8800 (1975): Cited as a landmark example of the first personal computers."
+            },
+            {
+                  "id": 29,
+                  "question": "Which personal computer from Apple Computer helped make personal computers widely popular, before IBM's PC drew businesses to personal computing?",
+                  "options": [
+                        "Apple II",
+                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Ferranti Mark 1",
+                        "UNIVAC"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "IBM System/360",
+                        "Altair 8800",
+                        "IBM PC",
+                        "Xerox Alto",
+                        "Apple Lisa",
+                        "Apple Macintosh",
+                        "NeXT Computer"
+                  ],
+                  "explanation": "• Apple II: Helped personal computers become popular with consumers (followed by the IBM PC drawing businesses to personal computers)."
+            },
+            {
+                  "id": 30,
+                  "question": "Which 1844 invention transmitted messages as electrical impulses that could be converted into data?",
+                  "options": [
+                        "Telegraph",
+                        "Telephone",
+                        "Typewriter",
+                        "Teletype"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Radio",
+                        "Electromechanical television",
+                        "Electronic television",
+                        "Remote computing",
+                        "ARPANET",
+                        "Email",
+                        "Internet",
+                        "Broadband"
+                  ],
+                  "explanation": "• Telegraph (1844): A machine used to transmit messages in the form of electrical impulses that can be converted into data."
+            },
+            {
+                  "id": 31,
+                  "question": "Who invented the telephone in 1876?",
+                  "options": [
+                        "Alexander Graham Bell",
+                        "Christopher Sholes, Carlos Glidden, and Samuel Soule",
+                        "Paul Nipkow",
+                        "Philo Farnsworth"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "George Stibitz",
+                        "Ray Tomlinson",
+                        "Lawrence Roberts",
+                        "Ted Nelson",
+                        "Douglas Engelbart",
+                        "Tim Berners-Lee"
+                  ],
+                  "explanation": "• Alexander Graham Bell invented the telephone in 1876."
+            },
+            {
+                  "id": 32,
+                  "question": "Who patented the first typewriter before Remington & Sons Company produced the first commercial typewriter in late 1873?",
+                  "options": [
+                        "Christopher Sholes, Carlos Glidden, and Samuel Soule",
+                        "Alexander Graham Bell",
+                        "Paul Nipkow",
+                        "Philo Farnsworth"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "George Stibitz",
+                        "Ray Tomlinson",
+                        "Lawrence Roberts",
+                        "Ted Nelson",
+                        "Douglas Engelbart",
+                        "Tim Berners-Lee"
+                  ],
+                  "explanation": "• Christopher Sholes, Carlos Glidden, and Samuel Soule patented the first typewriter; Remington & Sons Company produced the first commercial typewriter in late 1873."
+            },
+            {
+                  "id": 33,
+                  "question": "Which 1908 invention modified a typewriter so that it could print a message transmitted over a telegraph line?",
+                  "options": [
+                        "Teletype",
+                        "Telegraph",
+                        "Telephone",
+                        "Typewriter"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Radio",
+                        "Electromechanical television",
+                        "Electronic television",
+                        "Remote computing",
+                        "ARPANET",
+                        "Email",
+                        "Internet",
+                        "Broadband"
+                  ],
+                  "explanation": "• Teletype (1908): A typewriter modified to print messages transmitted over a telegraph line."
+            },
+            {
+                  "id": 34,
+                  "question": "Who invented an electromechanical television in 1884 for broadcasting video over a wire?",
+                  "options": [
+                        "Paul Nipkow",
+                        "Alexander Graham Bell",
+                        "Christopher Sholes, Carlos Glidden, and Samuel Soule",
+                        "Philo Farnsworth"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "George Stibitz",
+                        "Ray Tomlinson",
+                        "Lawrence Roberts",
+                        "Ted Nelson",
+                        "Douglas Engelbart",
+                        "Tim Berners-Lee"
+                  ],
+                  "explanation": "• Paul Nipkow invented an electromechanical television in 1884, marking the beginning of broadcasting video over a wire."
+            },
+            {
+                  "id": 35,
+                  "question": "Who made the first completely electronic television transmission in 1927?",
+                  "options": [
+                        "Philo Farnsworth",
+                        "Alexander Graham Bell",
+                        "Christopher Sholes, Carlos Glidden, and Samuel Soule",
+                        "Paul Nipkow"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "George Stibitz",
+                        "Ray Tomlinson",
+                        "Lawrence Roberts",
+                        "Ted Nelson",
+                        "Douglas Engelbart",
+                        "Tim Berners-Lee"
+                  ],
+                  "explanation": "• Philo Farnsworth made the first completely electronic television transmission in 1927."
+            },
+            {
+                  "id": 36,
+                  "question": "Who demonstrated remote computing in 1940 at Dartmouth College by sending numbers 250 miles via teletype to a calculator in New York City?",
+                  "options": [
+                        "George Stibitz",
+                        "Alexander Graham Bell",
+                        "Christopher Sholes, Carlos Glidden, and Samuel Soule",
+                        "Paul Nipkow"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Philo Farnsworth",
+                        "Ray Tomlinson",
+                        "Lawrence Roberts",
+                        "Ted Nelson",
+                        "Douglas Engelbart",
+                        "Tim Berners-Lee"
+                  ],
+                  "explanation": "• George Stibitz (1940): Demonstrated remote computing to the American Mathematical Society at Dartmouth College by transmitting data 250 miles to a calculator in New York City and printing the returned result."
+            },
+            {
+                  "id": 37,
+                  "question": "Which 1969 network (initiated by ARPA in 1967) was the first wide-area packet-switching network with distributed control and the first to implement TCP/IP?",
+                  "options": [
+                        "ARPANET",
+                        "Telegraph",
+                        "Telephone",
+                        "Typewriter"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Teletype",
+                        "Radio",
+                        "Electromechanical television",
+                        "Electronic television",
+                        "Remote computing",
+                        "Email",
+                        "Internet",
+                        "Broadband"
+                  ],
+                  "explanation": "• ARPANET (Advanced Research Projects Agency Network, 1969): Initiated in 1967; first wide-area packet-switching network with distributed control and first to implement the TCP/IP protocol suite."
+            },
+            {
+                  "id": 38,
+                  "question": "Who wrote the first software in March 1972 enabling email messages to be sent and received by ARPANET computers?",
+                  "options": [
+                        "Ray Tomlinson",
+                        "Alexander Graham Bell",
+                        "Christopher Sholes, Carlos Glidden, and Samuel Soule",
+                        "Paul Nipkow"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Philo Farnsworth",
+                        "George Stibitz",
+                        "Lawrence Roberts",
+                        "Ted Nelson",
+                        "Douglas Engelbart",
+                        "Tim Berners-Lee"
+                  ],
+                  "explanation": "• Ray Tomlinson (March 1972): Wrote the first software allowing email messages to be sent and received across ARPANET computers."
+            },
+            {
+                  "id": 39,
+                  "question": "Who created ARPANET's first \"killer app\"—an email utility allowing users to list, selectively read, reply to, and forward messages?",
+                  "options": [
+                        "Lawrence Roberts",
+                        "Alexander Graham Bell",
+                        "Christopher Sholes, Carlos Glidden, and Samuel Soule",
+                        "Paul Nipkow"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Philo Farnsworth",
+                        "George Stibitz",
+                        "Ray Tomlinson",
+                        "Ted Nelson",
+                        "Douglas Engelbart",
+                        "Tim Berners-Lee"
+                  ],
+                  "explanation": "• Lawrence Roberts created the first \"killer app\" for ARPANET: an email utility to list, selectively read, reply to, and forward email messages."
+            },
+            {
+                  "id": 40,
+                  "question": "Which 1983 milestone is defined as a network of networks communicating using TCP/IP?",
+                  "options": [
+                        "Internet",
+                        "Telegraph",
+                        "Telephone",
+                        "Typewriter"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Teletype",
+                        "Radio",
+                        "Electromechanical television",
+                        "Electronic television",
+                        "Remote computing",
+                        "ARPANET",
+                        "Email",
+                        "Broadband"
+                  ],
+                  "explanation": "• Internet (1983): Defined as a network of networks communicating using TCP/IP."
+            },
+            {
+                  "id": 41,
+                  "question": "How much faster is a broadband connection than dial-up, and which country is cited as the world leader with 3/4 of homes connected?",
+                  "options": [
+                        "At least 10× faster; South Korea",
+                        "At least 6× faster; Japan",
+                        "At least 10× faster; United States",
+                        "At least 5× faster; South Korea"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "At least 20× faster; Great Britain",
+                        "At least 100× faster; Germany"
+                  ],
+                  "explanation": "• Broadband (2000): High-speed Internet at least 10× faster than dial-up (enhanced by fiber-optic networks); South Korea is the world leader with 3/4 of homes connected."
+            },
+            {
+                  "id": 42,
+                  "question": "Where and when did the first English-language newspaper appear?",
+                  "options": [
+                        "Great Britain in the 1600s",
+                        "United States in the 1700s",
+                        "France in the 1600s",
+                        "Great Britain in the 1800s"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Germany in the 1500s",
+                        "Italy in the 1600s"
+                  ],
+                  "explanation": "• The first English-language newspaper appeared in Great Britain in the 1600s."
+            },
+            {
+                  "id": 43,
+                  "question": "Who coined the word \"hypertext\" in 1965 to describe a linked network of nodes visited in a nonlinear fashion?",
+                  "options": [
+                        "Ted Nelson",
+                        "Alexander Graham Bell",
+                        "Christopher Sholes, Carlos Glidden, and Samuel Soule",
+                        "Paul Nipkow"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Philo Farnsworth",
+                        "George Stibitz",
+                        "Ray Tomlinson",
+                        "Lawrence Roberts",
+                        "Douglas Engelbart",
+                        "Tim Berners-Lee"
+                  ],
+                  "explanation": "• Ted Nelson (1965) coined the word \"hypertext\" for a linked network of information nodes that readers can visit nonlinearly."
+            },
+            {
+                  "id": 44,
+                  "question": "Which term refers to a linked network of nodes containing information that allows readers to navigate in a nonlinear fashion?",
+                  "options": [
+                        "Hypertext",
+                        "Crawler-based search engine",
+                        "Human-powered search engine",
+                        "Spiders"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Graphical User Interface (GUI)",
+                        "TCP/IP protocol suite",
+                        "Wide-area packet-switching network"
+                  ],
+                  "explanation": "• Hypertext: A linked network of nodes containing information whose links allow readers to visit nodes in a nonlinear fashion."
+            },
+            {
+                  "id": 45,
+                  "question": "Who led the Augmentation Research lab, developed the NLS (oNLine System), and invented the computer mouse?",
+                  "options": [
+                        "Douglas Engelbart",
+                        "Alexander Graham Bell",
+                        "Christopher Sholes, Carlos Glidden, and Samuel Soule",
+                        "Paul Nipkow"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Philo Farnsworth",
+                        "George Stibitz",
+                        "Ray Tomlinson",
+                        "Lawrence Roberts",
+                        "Ted Nelson",
+                        "Tim Berners-Lee"
+                  ],
+                  "explanation": "• Douglas Engelbart founded the Augmentation Research lab, developed NLS (oNLine System), and invented several input devices including the computer mouse."
+            },
+            {
+                  "id": 46,
+                  "question": "Which hypermedia and groupware system was the first to practically use hypertext links, the mouse, raster-scan video monitors, and screen windowing?",
+                  "options": [
+                        "NLS (oNLine System)",
+                        "Assembly language",
+                        "FORTRAN",
+                        "COBOL"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "BASIC",
+                        "Time-Sharing Systems",
+                        "Microsoft Windows 3.0",
+                        "WorldWideWeb",
+                        "Mosaic"
+                  ],
+                  "explanation": "• NLS (oNLine System): Developed by Douglas Engelbart's lab; first practical use of hypertext links, the mouse, raster-scan monitors, relevance-organized info, screen windowing, and presentation programs."
+            },
+            {
+                  "id": 47,
+                  "question": "Which single-user minicomputer created at Xerox PARC in 1970 incorporated a bitmapped display, a keyboard, and a mouse?",
+                  "options": [
+                        "Xerox Alto",
+                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Ferranti Mark 1",
+                        "UNIVAC"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "IBM System/360",
+                        "Altair 8800",
+                        "Apple II",
+                        "IBM PC",
+                        "Apple Lisa",
+                        "Apple Macintosh",
+                        "NeXT Computer"
+                  ],
+                  "explanation": "• Xerox Alto (1970, Xerox PARC): A small single-person minicomputer incorporating a bitmapped display, keyboard, and mouse."
+            },
+            {
+                  "id": 48,
+                  "question": "Which 1983 computer was the first commercial computer with a GUI, though it failed commercially due to its high price and slow processor?",
+                  "options": [
+                        "Apple Lisa",
+                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Ferranti Mark 1",
+                        "UNIVAC"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "IBM System/360",
+                        "Altair 8800",
+                        "Apple II",
+                        "IBM PC",
+                        "Xerox Alto",
+                        "Apple Macintosh",
+                        "NeXT Computer"
+                  ],
+                  "explanation": "• Apple Lisa (1983): First commercial computer with a Graphical User Interface (GUI), but not commercially successful because its price tag was too high and its processor was too slow."
+            },
+            {
+                  "id": 49,
+                  "question": "Which faster GUI computer did Apple release in 1984 after the Lisa?",
+                  "options": [
+                        "Apple Macintosh",
+                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Ferranti Mark 1",
+                        "UNIVAC"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "IBM System/360",
+                        "Altair 8800",
+                        "Apple II",
+                        "IBM PC",
+                        "Xerox Alto",
+                        "Apple Lisa",
+                        "NeXT Computer"
+                  ],
+                  "explanation": "• Apple Macintosh (1984): Released by Apple as a faster computer featuring a graphical user interface."
+            },
+            {
+                  "id": 50,
+                  "question": "Which graphical operating environment did Microsoft release in May 1990 for IBM PCs?",
+                  "options": [
+                        "Microsoft Windows 3.0",
+                        "Assembly language",
+                        "FORTRAN",
+                        "COBOL"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "BASIC",
+                        "Time-Sharing Systems",
+                        "NLS (oNLine System)",
+                        "WorldWideWeb",
+                        "Mosaic"
+                  ],
+                  "explanation": "• Microsoft Windows 3.0 (May 1990): Released by Microsoft to bring a popular GUI to IBM PCs."
+            },
+            {
+                  "id": 51,
+                  "question": "Who completed the first Web browser (called WorldWideWeb) on the NeXT Computer in 1990?",
+                  "options": [
+                        "Tim Berners-Lee",
+                        "Alexander Graham Bell",
+                        "Christopher Sholes, Carlos Glidden, and Samuel Soule",
+                        "Paul Nipkow"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Philo Farnsworth",
+                        "George Stibitz",
+                        "Ray Tomlinson",
+                        "Lawrence Roberts",
+                        "Ted Nelson",
+                        "Douglas Engelbart"
+                  ],
+                  "explanation": "• Tim Berners-Lee completed the first Web browser—called WorldWideWeb—on the NeXT Computer in 1990."
+            },
+            {
+                  "id": 52,
+                  "question": "Which browser developed at the University of Illinois, Urbana-Champaign became the first widely used Web browser?",
+                  "options": [
+                        "Mosaic",
+                        "Assembly language",
+                        "FORTRAN",
+                        "COBOL"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "BASIC",
+                        "Time-Sharing Systems",
+                        "NLS (oNLine System)",
+                        "Microsoft Windows 3.0",
+                        "WorldWideWeb"
+                  ],
+                  "explanation": "• Mosaic: Developed at the University of Illinois, Urbana-Champaign; it became the first widely used Web browser."
+            },
+            {
+                  "id": 53,
+                  "question": "Which type of Web search engine (such as Google and AltaVista) uses programs called spiders to follow hyperlinks and build databases automatically?",
+                  "options": [
+                        "Crawler-based search engine",
+                        "Hypertext",
+                        "Human-powered search engine",
+                        "Spiders"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Graphical User Interface (GUI)",
+                        "TCP/IP protocol suite",
+                        "Wide-area packet-switching network"
+                  ],
+                  "explanation": "• Crawler-based search engines (e.g., Google and AltaVista) automatically build Web page databases using programs called spiders that follow hyperlinks across millions of pages."
+            },
+            {
+                  "id": 54,
+                  "question": "What are the main advantage and disadvantage of a human-powered search engine compared to a crawler-based search engine?",
+                  "options": [
+                        "More accurate summaries, but only a small fraction of the Web can be cataloged",
+                        "Catalogs the entire Web automatically, but requires no human submissions",
+                        "Faster spider indexing, but cannot return keyword matches",
+                        "Eliminates the need for a database, but only works on local intranets"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Visits millions of pages automatically, but produces less accurate summaries",
+                        "Uses fewer servers, but cannot index English-language Web pages"
+                  ],
+                  "explanation": "• Human-powered search engines rely on humans to submit/build summaries: they produce more accurate summaries than spiders, but only a small fraction of the Web can be cataloged."
+            }
+      ]
 }
 };
 

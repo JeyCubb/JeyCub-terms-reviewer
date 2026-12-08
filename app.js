@@ -532,6 +532,8 @@ function getFilteredPracticeQuestions() {
     return allQs.filter(q => q.id >= 1 && q.id <= 36);
   } else if (state.practiceFilter === 'control_terms') {
     return allQs.filter(q => q.id >= 37 && q.id <= 49);
+  } else if (state.practiceFilter === 'it_milestones_quiz') {
+    return allQs.filter(q => q.id >= 1 && q.id <= 54);
   }
   return allQs;
 }
@@ -896,6 +898,7 @@ function countQuestionsForFilter(filterVal, allQs) {
     case 'ac_solving_all': return allQs.filter(q => q.id >= 62 && q.id <= 93).length;
     case 'control_hydraulic_pneumatic': return allQs.filter(q => q.id >= 1 && q.id <= 36).length;
     case 'control_terms': return allQs.filter(q => q.id >= 37 && q.id <= 49).length;
+    case 'it_milestones_quiz': return allQs.filter(q => q.id >= 1 && q.id <= 54).length;
     default: return allQs.length;
   }
 }
@@ -1094,6 +1097,7 @@ function promptSubjectSelection() {
 
   const subjects = [
     { key: 'control_engineering', title: 'Control Engineering', icon: '🎛️', count: 49 },
+    { key: 'living_in_it_era', title: 'Living in the IT Era', icon: '💻', count: 54 },
     { key: 'basic_electronics', title: 'Basic Electronics', icon: '⚡', count: 201 },
     { key: 'deformable_bodies', title: 'Mechanics of Deformable Bodies', icon: '⚓', count: 245 },
     { key: 'fluid_mechanics', title: 'Fluid Mechanics', icon: '⚙️', count: 215 },
@@ -1831,6 +1835,9 @@ const SUBJECT_FILTERS = {
   control_engineering: [
     { value: 'control_hydraulic_pneumatic', id: 'opt-filter-control-hyd-pneu', label: '🔧 Hydraulic & Pneumatic System' },
     { value: 'control_terms', id: 'opt-filter-control-terms', label: '📚 Definition of Terms' }
+  ],
+  living_in_it_era: [
+    { value: 'it_milestones_quiz', id: 'opt-filter-it-milestones-quiz', label: '💻 Quiz: Milestones (1.2–1.4)' }
   ]
 };
 
@@ -2118,7 +2125,7 @@ function loadStoredData() {
     if (savedSubject && data[savedSubject] && !hiddenSubjects.has(savedSubject)) {
       state.currentSubject = savedSubject;
     } else {
-      const subjectOrder = ['control_engineering', 'basic_electronics', 'deformable_bodies', 'fluid_mechanics', 'heat_transfer', 'ac_dc_machinery'];
+      const subjectOrder = ['control_engineering', 'living_in_it_era', 'basic_electronics', 'deformable_bodies', 'fluid_mechanics', 'heat_transfer', 'ac_dc_machinery'];
       const firstVisible = subjectOrder.find(k => data[k] && !hiddenSubjects.has(k));
       state.currentSubject = firstVisible || 'control_engineering';
     }
