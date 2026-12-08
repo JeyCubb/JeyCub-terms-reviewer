@@ -6329,7 +6329,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "id": 15,
                   "question": "Which 1948 University of Manchester computer was the first operational, fully electronic computer system with both programs and data stored in its memory?",
                   "options": [
-                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Small-Scale Experimental Machine (SSEM)",
                         "Ferranti Mark 1",
                         "UNIVAC",
                         "IBM System/360"
@@ -6351,7 +6351,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "Which machine introduced by Ferranti Ltd in 1951 was the world's first commercial computer?",
                   "options": [
                         "Ferranti Mark 1",
-                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Small-Scale Experimental Machine (SSEM)",
                         "UNIVAC",
                         "IBM System/360"
                   ],
@@ -6372,7 +6372,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "Which 1951 computer completed by Remington-Rand was delivered to the U.S. Bureau of the Census and predicted the winner of the 1952 Presidential Election?",
                   "options": [
                         "UNIVAC",
-                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Small-Scale Experimental Machine (SSEM)",
                         "Ferranti Mark 1",
                         "IBM System/360"
                   ],
@@ -6540,7 +6540,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "Which 1964 IBM series of 19 compatible computers allowed organizations to upgrade computing power without rewriting existing programs?",
                   "options": [
                         "IBM System/360",
-                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Small-Scale Experimental Machine (SSEM)",
                         "Ferranti Mark 1",
                         "UNIVAC"
                   ],
@@ -6577,7 +6577,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "Which 1975 machine is cited as an early example of the first personal computers (PCs)?",
                   "options": [
                         "Altair 8800",
-                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Small-Scale Experimental Machine (SSEM)",
                         "Ferranti Mark 1",
                         "UNIVAC"
                   ],
@@ -6598,7 +6598,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "Which personal computer from Apple Computer helped make personal computers widely popular, before IBM's PC drew businesses to personal computing?",
                   "options": [
                         "Apple II",
-                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Small-Scale Experimental Machine (SSEM)",
                         "Ferranti Mark 1",
                         "UNIVAC"
                   ],
@@ -6955,7 +6955,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "Which single-user minicomputer created at Xerox PARC in 1970 incorporated a bitmapped display, a keyboard, and a mouse?",
                   "options": [
                         "Xerox Alto",
-                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Small-Scale Experimental Machine (SSEM)",
                         "Ferranti Mark 1",
                         "UNIVAC"
                   ],
@@ -6976,7 +6976,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "Which 1983 computer was the first commercial computer with a GUI, though it failed commercially due to its high price and slow processor?",
                   "options": [
                         "Apple Lisa",
-                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Small-Scale Experimental Machine (SSEM)",
                         "Ferranti Mark 1",
                         "UNIVAC"
                   ],
@@ -6997,7 +6997,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "Which faster GUI computer did Apple release in 1984 after the Lisa?",
                   "options": [
                         "Apple Macintosh",
-                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Small-Scale Experimental Machine (SSEM)",
                         "Ferranti Mark 1",
                         "UNIVAC"
                   ],
@@ -7109,7 +7109,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "question": "Which personal computer launch drew businesses into adopting personal computers?",
                   "options": [
                         "IBM PC",
-                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Small-Scale Experimental Machine (SSEM)",
                         "Ferranti Mark 1",
                         "UNIVAC"
                   ],
