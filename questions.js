@@ -6621,7 +6621,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Radio (1895)",
+                        "Radio",
                         "Electromechanical television",
                         "Electronic television",
                         "Remote computing",
@@ -6683,7 +6683,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Radio (1895)",
+                        "Radio",
                         "Electromechanical television",
                         "Electronic television",
                         "Remote computing",
@@ -6766,7 +6766,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Teletype",
-                        "Radio (1895)",
+                        "Radio",
                         "Electromechanical television",
                         "Electronic television",
                         "Remote computing",
@@ -6828,7 +6828,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Teletype",
-                        "Radio (1895)",
+                        "Radio",
                         "Electromechanical television",
                         "Electronic television",
                         "Remote computing",
@@ -7157,7 +7157,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "id": 58,
                   "question": "Which wireless communication milestone in Section 1.3 was introduced in 1895?",
                   "options": [
-                        "Radio (1895)",
+                        "Radio",
                         "Telegraph",
                         "Telephone",
                         "Typewriter"
