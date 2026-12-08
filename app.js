@@ -534,6 +534,8 @@ function getFilteredPracticeQuestions() {
     return allQs.filter(q => q.id >= 37 && q.id <= 49);
   } else if (state.practiceFilter === 'it_milestones_quiz') {
     return allQs.filter(q => q.id >= 1 && q.id <= 54);
+  } else if (state.practiceFilter === 'it_jacobs_part') {
+    return allQs.filter(q => q.id >= 15 && q.id <= 29);
   }
   return allQs;
 }
@@ -899,6 +901,7 @@ function countQuestionsForFilter(filterVal, allQs) {
     case 'control_hydraulic_pneumatic': return allQs.filter(q => q.id >= 1 && q.id <= 36).length;
     case 'control_terms': return allQs.filter(q => q.id >= 37 && q.id <= 49).length;
     case 'it_milestones_quiz': return allQs.filter(q => q.id >= 1 && q.id <= 54).length;
+    case 'it_jacobs_part': return allQs.filter(q => q.id >= 15 && q.id <= 29).length;
     default: return allQs.length;
   }
 }
@@ -1837,6 +1840,7 @@ const SUBJECT_FILTERS = {
     { value: 'control_terms', id: 'opt-filter-control-terms', label: '📚 Definition of Terms' }
   ],
   living_in_it_era: [
+    { value: 'it_jacobs_part', id: 'opt-filter-it-jacobs-part', label: "⭐ Jacob's Part" },
     { value: 'it_milestones_quiz', id: 'opt-filter-it-milestones-quiz', label: '💻 Quiz: Milestones (1.2–1.4)' }
   ]
 };
