@@ -3596,7 +3596,13 @@ function renderCurrentPracticeQuestion() {
   const key = `${state.currentSubject}_q${q.id}`;
 
   const curNum = document.getElementById('q-current-num');
-  if (curNum) curNum.textContent = state.currentIndex + 1;
+  if (curNum) {
+    if (state.randomMode) {
+      curNum.textContent = questions.filter(item => isQuestionAnsweredInPool(item)).length;
+    } else {
+      curNum.textContent = state.currentIndex + 1;
+    }
+  }
 
   const totNum = document.getElementById('q-total-num');
   if (totNum) totNum.textContent = questions.length;
