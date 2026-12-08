@@ -6621,7 +6621,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Radio",
+                        "Radio (1895)",
                         "Electromechanical television",
                         "Electronic television",
                         "Remote computing",
@@ -6683,7 +6683,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "extraDistractors": [
-                        "Radio",
+                        "Radio (1895)",
                         "Electromechanical television",
                         "Electronic television",
                         "Remote computing",
@@ -6766,7 +6766,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Teletype",
-                        "Radio",
+                        "Radio (1895)",
                         "Electromechanical television",
                         "Electronic television",
                         "Remote computing",
@@ -6828,7 +6828,7 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "extraDistractors": [
                         "Teletype",
-                        "Radio",
+                        "Radio (1895)",
                         "Electromechanical television",
                         "Electronic television",
                         "Remote computing",
@@ -7099,6 +7099,197 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Uses fewer servers, but cannot index English-language Web pages"
                   ],
                   "explanation": "• Human-powered search engines rely on humans to submit/build summaries: they produce more accurate summaries than spiders, but only a small fraction of the Web can be cataloged."
+            },
+            {
+                  "id": 55,
+                  "question": "Which personal computer launch drew businesses into adopting personal computers?",
+                  "options": [
+                        "IBM PC",
+                        "Small-Scale Experimental Machine (Manchester Baby)",
+                        "Ferranti Mark 1",
+                        "UNIVAC"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "IBM System/360",
+                        "Altair 8800",
+                        "Apple II",
+                        "Xerox Alto",
+                        "Apple Lisa",
+                        "Apple Macintosh",
+                        "NeXT Computer"
+                  ],
+                  "explanation": "• IBM PC: Developments in personal computing drew businesses to PCs when IBM launched the IBM PC."
+            },
+            {
+                  "id": 56,
+                  "question": "Which modern example of a mathematical table is still used today by people computing how much they owe \"by hand\"?",
+                  "options": [
+                        "Income tax tables",
+                        "Abacus",
+                        "Tablet (clay, wax, slate, or paper)",
+                        "Tables of logarithms"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Slide rule",
+                        "Punched cards"
+                  ],
+                  "explanation": "• Income tax tables: Listed alongside 17th-century tables of logarithms as a modern mathematical table used by people computing their income taxes by hand."
+            },
+            {
+                  "id": 57,
+                  "question": "Which early-1800s scientific foundation opened the Milestones in Networking section and enabled electrical communication technologies?",
+                  "options": [
+                        "Discoveries in electromagnetism",
+                        "Invention of the semiconductor transistor",
+                        "Development of packet-switching theory",
+                        "Creation of fiber-optic cables"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Standardization of TCP/IP protocols",
+                        "Publication of logarithm tables"
+                  ],
+                  "explanation": "• Discoveries in electromagnetism (early 1800s): The foundational milestone introducing Section 1.3 (Milestones in Networking)."
+            },
+            {
+                  "id": 58,
+                  "question": "Which wireless communication milestone in Section 1.3 was introduced in 1895?",
+                  "options": [
+                        "Radio (1895)",
+                        "Telegraph",
+                        "Telephone",
+                        "Typewriter"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Teletype",
+                        "Electromechanical television",
+                        "Electronic television",
+                        "Remote computing",
+                        "ARPANET",
+                        "Email",
+                        "Internet",
+                        "Broadband"
+                  ],
+                  "explanation": "• Radio (1895): Listed in Section 1.3 (Milestones in Networking) between the telegraph/telephone/typewriter era and television."
+            },
+            {
+                  "id": 59,
+                  "question": "Which company—famous for manufacturing guns and sewing machines—produced the first commercial typewriter in late 1873?",
+                  "options": [
+                        "Remington & Sons Company",
+                        "University of Manchester",
+                        "Ferranti Ltd",
+                        "Remington-Rand"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "IBM",
+                        "Bell Labs",
+                        "Intel",
+                        "Dartmouth College",
+                        "Xerox PARC",
+                        "University of Illinois, Urbana-Champaign"
+                  ],
+                  "explanation": "• Remington & Sons Company (famous for guns and sewing machines) produced the first commercial typewriter in late 1873."
+            },
+            {
+                  "id": 60,
+                  "question": "What did Tim Berners-Lee name the first Web browser that he completed on the NeXT Computer in 1990?",
+                  "options": [
+                        "WorldWideWeb",
+                        "Assembly language",
+                        "FORTRAN",
+                        "COBOL"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "BASIC",
+                        "Time-Sharing Systems",
+                        "NLS (oNLine System)",
+                        "Microsoft Windows 3.0",
+                        "Mosaic"
+                  ],
+                  "explanation": "• WorldWideWeb: The name Tim Berners-Lee gave to the first Web browser, completed on the NeXT Computer in 1990."
+            },
+            {
+                  "id": 61,
+                  "question": "In a crawler-based search engine, what are the automated programs called that follow hyperlinks across millions of Web pages in a process similar to Web surfing?",
+                  "options": [
+                        "Spiders",
+                        "Hypertext",
+                        "Crawler-based search engine",
+                        "Human-powered search engine"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Graphical User Interface (GUI)",
+                        "TCP/IP protocol suite",
+                        "Wide-area packet-switching network"
+                  ],
+                  "explanation": "• Spiders: Automated programs in crawler-based search engines that follow hyperlinks, visiting millions of Web pages to collect summary information into massive databases."
+            },
+            {
+                  "id": 62,
+                  "question": "At which research laboratory was the transistor invented in 1948 to replace the vacuum tube?",
+                  "options": [
+                        "Bell Labs",
+                        "University of Manchester",
+                        "Ferranti Ltd",
+                        "Remington-Rand"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "IBM",
+                        "Intel",
+                        "Dartmouth College",
+                        "Remington & Sons Company",
+                        "Xerox PARC",
+                        "University of Illinois, Urbana-Champaign"
+                  ],
+                  "explanation": "• Bell Labs (1948): Where the semiconductor transistor was invented as a faster, cheaper, more reliable, and more energy-efficient replacement for vacuum tubes."
+            },
+            {
+                  "id": 63,
+                  "question": "At which company was the microprocessor—a computer inside a single semiconductor chip—invented in 1970?",
+                  "options": [
+                        "Intel",
+                        "University of Manchester",
+                        "Ferranti Ltd",
+                        "Remington-Rand"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "IBM",
+                        "Bell Labs",
+                        "Dartmouth College",
+                        "Remington & Sons Company",
+                        "Xerox PARC",
+                        "University of Illinois, Urbana-Champaign"
+                  ],
+                  "explanation": "• Intel (1970): Where the microprocessor was invented, making personal computers practical."
+            },
+            {
+                  "id": 64,
+                  "question": "At which college was the simple, easy-to-learn BASIC programming language developed in the early 1960s?",
+                  "options": [
+                        "Dartmouth College",
+                        "University of Manchester",
+                        "Ferranti Ltd",
+                        "Remington-Rand"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "IBM",
+                        "Bell Labs",
+                        "Intel",
+                        "Remington & Sons Company",
+                        "Xerox PARC",
+                        "University of Illinois, Urbana-Champaign"
+                  ],
+                  "explanation": "• Dartmouth College: Where BASIC was developed in the early 1960s as a simple, easy-to-learn language popular for teaching programming."
             }
       ]
 }

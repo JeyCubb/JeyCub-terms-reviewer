@@ -533,9 +533,9 @@ function getFilteredPracticeQuestions() {
   } else if (state.practiceFilter === 'control_terms') {
     return allQs.filter(q => q.id >= 37 && q.id <= 49);
   } else if (state.practiceFilter === 'it_milestones_quiz') {
-    return allQs.filter(q => q.id >= 1 && q.id <= 54);
+    return allQs.filter(q => q.id >= 1 && q.id <= 64);
   } else if (state.practiceFilter === 'it_jacobs_part') {
-    return allQs.filter(q => q.id >= 15 && q.id <= 29);
+    return allQs.filter(q => (q.id >= 15 && q.id <= 29) || q.id === 55 || (q.id >= 62 && q.id <= 64));
   }
   return allQs;
 }
@@ -900,8 +900,8 @@ function countQuestionsForFilter(filterVal, allQs) {
     case 'ac_solving_all': return allQs.filter(q => q.id >= 62 && q.id <= 93).length;
     case 'control_hydraulic_pneumatic': return allQs.filter(q => q.id >= 1 && q.id <= 36).length;
     case 'control_terms': return allQs.filter(q => q.id >= 37 && q.id <= 49).length;
-    case 'it_milestones_quiz': return allQs.filter(q => q.id >= 1 && q.id <= 54).length;
-    case 'it_jacobs_part': return allQs.filter(q => q.id >= 15 && q.id <= 29).length;
+    case 'it_milestones_quiz': return allQs.filter(q => q.id >= 1 && q.id <= 64).length;
+    case 'it_jacobs_part': return allQs.filter(q => (q.id >= 15 && q.id <= 29) || q.id === 55 || (q.id >= 62 && q.id <= 64)).length;
     default: return allQs.length;
   }
 }
@@ -1100,7 +1100,7 @@ function promptSubjectSelection() {
 
   const subjects = [
     { key: 'control_engineering', title: 'Control Engineering', icon: '🎛️', count: 49 },
-    { key: 'living_in_it_era', title: 'Living in the IT Era', icon: '💻', count: 54 },
+    { key: 'living_in_it_era', title: 'Living in the IT Era', icon: '💻', count: 64 },
     { key: 'basic_electronics', title: 'Basic Electronics', icon: '⚡', count: 201 },
     { key: 'deformable_bodies', title: 'Mechanics of Deformable Bodies', icon: '⚓', count: 245 },
     { key: 'fluid_mechanics', title: 'Fluid Mechanics', icon: '⚙️', count: 215 },
