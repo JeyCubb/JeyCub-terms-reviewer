@@ -1752,18 +1752,22 @@ function initKeyboardShortcuts() {
       return;
     } else if (key === 'a' || e.key === '1' || code === 'keya' || code === 'digit1') {
       e.preventDefault();
+      if (e.repeat) return;
       triggerOptionSelection(0);
       return;
     } else if (key === 'b' || e.key === '2' || code === 'keyb' || code === 'digit2') {
       e.preventDefault();
+      if (e.repeat) return;
       triggerOptionSelection(1);
       return;
     } else if (key === 'c' || e.key === '3' || code === 'keyc' || code === 'digit3') {
       e.preventDefault();
+      if (e.repeat) return;
       triggerOptionSelection(2);
       return;
     } else if (key === 'd' || e.key === '4' || code === 'keyd' || code === 'digit4') {
       e.preventDefault();
+      if (e.repeat) return;
       triggerOptionSelection(3);
       return;
     } else if (e.key === 'PageDown' || code === 'pagedown' || e.key === 'End' || code === 'end') {
@@ -3811,6 +3815,7 @@ function revealCurrentSolution() {
 }
 
 let lastAnswerSelectTime = 0;
+let lastQuestionChangeTime = 0;
 
 function selectPracticeAnswer(key, optionIdx) {
   stopNarration(false);
@@ -3829,6 +3834,11 @@ function selectPracticeAnswer(key, optionIdx) {
       return;
     }
     nextQuestion();
+    return;
+  }
+
+  // 1-second buffer after changing questions to prevent accidental instant answers
+  if (Date.now() - lastQuestionChangeTime < 1000) {
     return;
   }
 
@@ -3929,6 +3939,7 @@ function nextQuestion() {
     // Reached the end of sequential questions
     return;
   }
+  lastQuestionChangeTime = Date.now();
   saveCurrentIndex();
   renderCurrentPracticeQuestion();
   scrollToTopInstant();
@@ -3960,6 +3971,7 @@ function prevQuestion() {
   } else if (state.currentIndex > 0) {
     state.currentIndex--;
   }
+  lastQuestionChangeTime = Date.now();
   saveCurrentIndex();
   renderCurrentPracticeQuestion();
   scrollToTopInstant();
