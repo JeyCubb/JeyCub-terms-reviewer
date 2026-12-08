@@ -6095,7 +6095,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Slide rule",
                         "Punched cards"
                   ],
-                  "explanation": "• Abacus: A computing aid in which a person performs arithmetic operations by sliding counters along rods, wires, or lines."
+                  "explanation": "• Abacus: A computing aid in which a person performs arithmetic operations by sliding counters along rods, wires, or lines.",
+                  "image": "images/it_abacus.jpg"
             },
             {
                   "id": 2,
@@ -6111,7 +6112,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Slide rule",
                         "Punched cards"
                   ],
-                  "explanation": "• Tables of logarithms (17th century): Major time savers for complicated math because they allowed multiplying two numbers simply by adding their logarithms."
+                  "explanation": "• Tables of logarithms (17th century): Major time savers for complicated math because they allowed multiplying two numbers simply by adding their logarithms.",
+                  "image": "images/it_math_tables.jpg"
             },
             {
                   "id": 3,
@@ -6145,7 +6147,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Slide rule",
                         "Punched cards"
                   ],
-                  "explanation": "• Tablet: Used to write down numbers being manipulated—starting as erasable clay/wax tablets in ancient times, erasable slates in late Middle Ages Europe, and paper tablets in the 19th century."
+                  "explanation": "• Tablet: Used to write down numbers being manipulated—starting as erasable clay/wax tablets in ancient times, erasable slates in late Middle Ages Europe, and paper tablets in the 19th century.",
+                  "image": "images/it_tablet.jpg"
             },
             {
                   "id": 5,
@@ -6267,7 +6270,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Shift of accounting work exclusively to university laboratories",
                         "Standardization of bookkeeping wages at executive levels"
                   ],
-                  "explanation": "• Mechanical calculators led to the \"deskilling\" and feminization of bookkeeping: people of average ability became productive, wages dropped, and women replaced men."
+                  "explanation": "• Mechanical calculators led to the \"deskilling\" and feminization of bookkeeping: people of average ability became productive, wages dropped, and women replaced men.",
+                  "image": "images/it_bookkeeping_calculator.jpg"
             },
             {
                   "id": 12,
