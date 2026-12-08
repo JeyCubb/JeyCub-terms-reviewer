@@ -532,10 +532,14 @@ function getFilteredPracticeQuestions() {
     return allQs.filter(q => q.id >= 1 && q.id <= 36);
   } else if (state.practiceFilter === 'control_terms') {
     return allQs.filter(q => q.id >= 37 && q.id <= 49);
-  } else if (state.practiceFilter === 'it_milestones_quiz') {
-    return allQs.filter(q => q.id >= 1 && q.id <= 64);
   } else if (state.practiceFilter === 'it_jacobs_part') {
     return allQs.filter(q => (q.id >= 15 && q.id <= 29) || q.id === 55 || (q.id >= 62 && q.id <= 64));
+  } else if (state.practiceFilter === 'it_1_2_computing') {
+    return allQs.filter(q => (q.id >= 1 && q.id <= 29) || q.id === 55 || q.id === 56 || (q.id >= 62 && q.id <= 64));
+  } else if (state.practiceFilter === 'it_1_3_networking') {
+    return allQs.filter(q => (q.id >= 30 && q.id <= 41) || (q.id >= 57 && q.id <= 59));
+  } else if (state.practiceFilter === 'it_1_4_retrieval') {
+    return allQs.filter(q => (q.id >= 42 && q.id <= 54) || q.id === 60 || q.id === 61);
   }
   return allQs;
 }
@@ -900,8 +904,10 @@ function countQuestionsForFilter(filterVal, allQs) {
     case 'ac_solving_all': return allQs.filter(q => q.id >= 62 && q.id <= 93).length;
     case 'control_hydraulic_pneumatic': return allQs.filter(q => q.id >= 1 && q.id <= 36).length;
     case 'control_terms': return allQs.filter(q => q.id >= 37 && q.id <= 49).length;
-    case 'it_milestones_quiz': return allQs.filter(q => q.id >= 1 && q.id <= 64).length;
     case 'it_jacobs_part': return allQs.filter(q => (q.id >= 15 && q.id <= 29) || q.id === 55 || (q.id >= 62 && q.id <= 64)).length;
+    case 'it_1_2_computing': return allQs.filter(q => (q.id >= 1 && q.id <= 29) || q.id === 55 || q.id === 56 || (q.id >= 62 && q.id <= 64)).length;
+    case 'it_1_3_networking': return allQs.filter(q => (q.id >= 30 && q.id <= 41) || (q.id >= 57 && q.id <= 59)).length;
+    case 'it_1_4_retrieval': return allQs.filter(q => (q.id >= 42 && q.id <= 54) || q.id === 60 || q.id === 61).length;
     default: return allQs.length;
   }
 }
@@ -1841,7 +1847,9 @@ const SUBJECT_FILTERS = {
   ],
   living_in_it_era: [
     { value: 'it_jacobs_part', id: 'opt-filter-it-jacobs-part', label: "⭐ Jacob's Part" },
-    { value: 'it_milestones_quiz', id: 'opt-filter-it-milestones-quiz', label: '💻 Quiz: Milestones (1.2–1.4)' }
+    { value: 'it_1_2_computing', id: 'opt-filter-it-1-2', label: '💻 1.2 Milestones in Computing' },
+    { value: 'it_1_3_networking', id: 'opt-filter-it-1-3', label: '🌐 1.3 Milestones in Networking' },
+    { value: 'it_1_4_retrieval', id: 'opt-filter-it-1-4', label: '🔍 1.4 Information Storage & Retrieval' }
   ]
 };
 
