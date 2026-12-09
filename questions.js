@@ -7296,6 +7296,254 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "explanation": "• Dartmouth College: Where BASIC was developed in the early 1960s as a simple, easy-to-learn language popular for teaching programming."
             }
       ]
+},
+  material_science: {
+      "title": "Material Science",
+      "chapter": "Sand Casting Mold - Component Identification",
+      "questions": [
+            {
+                  "id": 1,
+                  "question": "",
+                  "image": "images/matsci_cast_01.png",
+                  "options": [
+                        "Pouring cup",
+                        "Downsprue",
+                        "Runner",
+                        "Riser"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Cast metal in cavity",
+                        "Core",
+                        "Cope",
+                        "Parting line",
+                        "Drag",
+                        "Flask",
+                        "Mold"
+                  ],
+                  "explanation": "• Pouring cup: Funnel-shaped basin at the top of the downsprue that receives molten metal and minimizes splash and turbulence."
+            },
+            {
+                  "id": 2,
+                  "question": "",
+                  "image": "images/matsci_cast_02.png",
+                  "options": [
+                        "Downsprue",
+                        "Pouring cup",
+                        "Runner",
+                        "Riser"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Cast metal in cavity",
+                        "Core",
+                        "Cope",
+                        "Parting line",
+                        "Drag",
+                        "Flask",
+                        "Mold"
+                  ],
+                  "explanation": "• Downsprue: Vertical tapered channel that carries molten metal downward from the pouring cup to the runner."
+            },
+            {
+                  "id": 3,
+                  "question": "",
+                  "image": "images/matsci_cast_03.png",
+                  "options": [
+                        "Runner",
+                        "Pouring cup",
+                        "Downsprue",
+                        "Riser"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Cast metal in cavity",
+                        "Core",
+                        "Cope",
+                        "Parting line",
+                        "Drag",
+                        "Flask",
+                        "Mold"
+                  ],
+                  "explanation": "• Runner: Horizontal channel that delivers molten metal from the base of the downsprue into the mold cavity."
+            },
+            {
+                  "id": 4,
+                  "question": "",
+                  "image": "images/matsci_cast_04.png",
+                  "options": [
+                        "Riser",
+                        "Pouring cup",
+                        "Downsprue",
+                        "Runner"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Cast metal in cavity",
+                        "Core",
+                        "Cope",
+                        "Parting line",
+                        "Drag",
+                        "Flask",
+                        "Mold"
+                  ],
+                  "explanation": "• Riser: Vertical reservoir of molten metal connected to the gating/cavity system that feeds liquid metal to compensate for shrinkage during solidification."
+            },
+            {
+                  "id": 5,
+                  "question": "",
+                  "image": "images/matsci_cast_05.png",
+                  "options": [
+                        "Cast metal in cavity",
+                        "Pouring cup",
+                        "Downsprue",
+                        "Runner"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Riser",
+                        "Core",
+                        "Cope",
+                        "Parting line",
+                        "Drag",
+                        "Flask",
+                        "Mold"
+                  ],
+                  "explanation": "• Cast metal in cavity: The shaped hollow region inside the sand mold filled with molten metal that solidifies into the final casting."
+            },
+            {
+                  "id": 6,
+                  "question": "",
+                  "image": "images/matsci_cast_06.png",
+                  "options": [
+                        "Core",
+                        "Pouring cup",
+                        "Downsprue",
+                        "Runner"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Riser",
+                        "Cast metal in cavity",
+                        "Cope",
+                        "Parting line",
+                        "Drag",
+                        "Flask",
+                        "Mold"
+                  ],
+                  "explanation": "• Core: A shaped sand insert placed inside the mold cavity to form internal holes, cavities, or passages in the finished casting."
+            },
+            {
+                  "id": 7,
+                  "question": "",
+                  "image": "images/matsci_cast_07.png",
+                  "options": [
+                        "Cope",
+                        "Pouring cup",
+                        "Downsprue",
+                        "Runner"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Riser",
+                        "Cast metal in cavity",
+                        "Core",
+                        "Parting line",
+                        "Drag",
+                        "Flask",
+                        "Mold"
+                  ],
+                  "explanation": "• Cope: The upper half of a two-part sand casting mold and flask."
+            },
+            {
+                  "id": 8,
+                  "question": "",
+                  "image": "images/matsci_cast_08.png",
+                  "options": [
+                        "Parting line",
+                        "Pouring cup",
+                        "Downsprue",
+                        "Runner"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Riser",
+                        "Cast metal in cavity",
+                        "Core",
+                        "Cope",
+                        "Drag",
+                        "Flask",
+                        "Mold"
+                  ],
+                  "explanation": "• Parting line: The horizontal dividing plane where the cope (top half) and drag (bottom half) of the sand mold meet."
+            },
+            {
+                  "id": 9,
+                  "question": "",
+                  "image": "images/matsci_cast_09.png",
+                  "options": [
+                        "Drag",
+                        "Pouring cup",
+                        "Downsprue",
+                        "Runner"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Riser",
+                        "Cast metal in cavity",
+                        "Core",
+                        "Cope",
+                        "Parting line",
+                        "Flask",
+                        "Mold"
+                  ],
+                  "explanation": "• Drag: The lower half of a two-part sand casting mold and flask."
+            },
+            {
+                  "id": 10,
+                  "question": "",
+                  "image": "images/matsci_cast_10.png",
+                  "options": [
+                        "Flask",
+                        "Pouring cup",
+                        "Downsprue",
+                        "Runner"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Riser",
+                        "Cast metal in cavity",
+                        "Core",
+                        "Cope",
+                        "Parting line",
+                        "Drag",
+                        "Mold"
+                  ],
+                  "explanation": "• Flask: The rigid outer metal or wooden frame/box that holds and supports the compacted molding sand."
+            },
+            {
+                  "id": 11,
+                  "question": "",
+                  "image": "images/matsci_cast_11.png",
+                  "options": [
+                        "Mold",
+                        "Pouring cup",
+                        "Downsprue",
+                        "Runner"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Riser",
+                        "Cast metal in cavity",
+                        "Core",
+                        "Cope",
+                        "Parting line",
+                        "Drag",
+                        "Flask"
+                  ],
+                  "explanation": "• Mold: The compacted sand body inside the flask that surrounds the cavity and defines the external shape of the casting."
+            }
+      ]
 }
 };
 

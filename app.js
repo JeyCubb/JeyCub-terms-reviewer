@@ -540,6 +540,8 @@ function getFilteredPracticeQuestions() {
     return allQs.filter(q => (q.id >= 30 && q.id <= 41) || (q.id >= 57 && q.id <= 59));
   } else if (state.practiceFilter === 'it_1_4_retrieval') {
     return allQs.filter(q => (q.id >= 42 && q.id <= 54) || q.id === 60 || q.id === 61);
+  } else if (state.practiceFilter === 'matsci_sand_casting') {
+    return allQs.filter(q => q.id >= 1 && q.id <= 11);
   }
   return allQs;
 }
@@ -908,6 +910,7 @@ function countQuestionsForFilter(filterVal, allQs) {
     case 'it_1_2_computing': return allQs.filter(q => (q.id >= 1 && q.id <= 29) || q.id === 55 || q.id === 56 || (q.id >= 62 && q.id <= 64)).length;
     case 'it_1_3_networking': return allQs.filter(q => (q.id >= 30 && q.id <= 41) || (q.id >= 57 && q.id <= 59)).length;
     case 'it_1_4_retrieval': return allQs.filter(q => (q.id >= 42 && q.id <= 54) || q.id === 60 || q.id === 61).length;
+    case 'matsci_sand_casting': return allQs.filter(q => q.id >= 1 && q.id <= 11).length;
     default: return allQs.length;
   }
 }
@@ -1107,6 +1110,7 @@ function promptSubjectSelection() {
   const subjects = [
     { key: 'control_engineering', title: 'Control Engineering', icon: '🎛️', count: 49 },
     { key: 'living_in_it_era', title: 'Living in the IT Era', icon: '💻', count: 64 },
+    { key: 'material_science', title: 'Material Science', icon: '🧱', count: 11 },
     { key: 'basic_electronics', title: 'Basic Electronics', icon: '⚡', count: 201 },
     { key: 'deformable_bodies', title: 'Mechanics of Deformable Bodies', icon: '⚓', count: 245 },
     { key: 'fluid_mechanics', title: 'Fluid Mechanics', icon: '⚙️', count: 215 },
@@ -1854,6 +1858,9 @@ const SUBJECT_FILTERS = {
     { value: 'it_1_2_computing', id: 'opt-filter-it-1-2', label: '💻 1.2 Milestones in Computing' },
     { value: 'it_1_3_networking', id: 'opt-filter-it-1-3', label: '🌐 1.3 Milestones in Networking' },
     { value: 'it_1_4_retrieval', id: 'opt-filter-it-1-4', label: '🔍 1.4 Information Storage & Retrieval' }
+  ],
+  material_science: [
+    { value: 'matsci_sand_casting', id: 'opt-filter-matsci-sand-casting', label: '🧱 Sand Casting Mold' }
   ]
 };
 
@@ -2141,7 +2148,7 @@ function loadStoredData() {
     if (savedSubject && data[savedSubject] && !hiddenSubjects.has(savedSubject)) {
       state.currentSubject = savedSubject;
     } else {
-      const subjectOrder = ['control_engineering', 'living_in_it_era', 'basic_electronics', 'deformable_bodies', 'fluid_mechanics', 'heat_transfer', 'ac_dc_machinery'];
+      const subjectOrder = ['control_engineering', 'living_in_it_era', 'material_science', 'basic_electronics', 'deformable_bodies', 'fluid_mechanics', 'heat_transfer', 'ac_dc_machinery'];
       const firstVisible = subjectOrder.find(k => data[k] && !hiddenSubjects.has(k));
       state.currentSubject = firstVisible || 'control_engineering';
     }
