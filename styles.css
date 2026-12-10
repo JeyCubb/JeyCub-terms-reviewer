@@ -1276,6 +1276,8 @@ button.brand-nav-btn.brand-nav-trigger[aria-expanded="true"] {
     order: 3;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
     gap: clamp(0.45rem, 1vh, 0.75rem);
   }
 }
