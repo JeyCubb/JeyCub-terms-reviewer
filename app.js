@@ -540,6 +540,9 @@ function getFilteredPracticeQuestions() {
     return allQs.filter(q => (q.id >= 30 && q.id <= 41) || (q.id >= 57 && q.id <= 59));
   } else if (state.practiceFilter === 'it_1_4_retrieval') {
     return allQs.filter(q => (q.id >= 42 && q.id <= 54) || q.id === 60 || q.id === 61);
+  } else if (state.practiceFilter === 'it_persons_only') {
+    const personIds = new Set([3, 6, 9, 13, 14, 31, 32, 34, 35, 36, 38, 39, 43, 45, 51]);
+    return allQs.filter(q => personIds.has(q.id));
   } else if (state.practiceFilter === 'matsci_sand_casting') {
     return allQs.filter(q => q.id >= 1 && q.id <= 11);
   }
@@ -910,6 +913,7 @@ function countQuestionsForFilter(filterVal, allQs) {
     case 'it_1_2_computing': return allQs.filter(q => (q.id >= 1 && q.id <= 29) || q.id === 55 || q.id === 56 || (q.id >= 62 && q.id <= 64)).length;
     case 'it_1_3_networking': return allQs.filter(q => (q.id >= 30 && q.id <= 41) || (q.id >= 57 && q.id <= 59)).length;
     case 'it_1_4_retrieval': return allQs.filter(q => (q.id >= 42 && q.id <= 54) || q.id === 60 || q.id === 61).length;
+    case 'it_persons_only': return allQs.filter(q => [3, 6, 9, 13, 14, 31, 32, 34, 35, 36, 38, 39, 43, 45, 51].includes(q.id)).length;
     case 'matsci_sand_casting': return allQs.filter(q => q.id >= 1 && q.id <= 11).length;
     default: return allQs.length;
   }
@@ -1855,6 +1859,7 @@ const SUBJECT_FILTERS = {
   ],
   living_in_it_era: [
     { value: 'it_jacobs_part', id: 'opt-filter-it-jacobs-part', label: "⭐ Jacob's Part" },
+    { value: 'it_persons_only', id: 'opt-filter-it-persons-only', label: '👤 Persons Only' },
     { value: 'it_1_2_computing', id: 'opt-filter-it-1-2', label: '💻 1.2 Milestones in Computing' },
     { value: 'it_1_3_networking', id: 'opt-filter-it-1-3', label: '🌐 1.3 Milestones in Networking' },
     { value: 'it_1_4_retrieval', id: 'opt-filter-it-1-4', label: '🔍 1.4 Information Storage & Retrieval' }
