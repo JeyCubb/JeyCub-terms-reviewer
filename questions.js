@@ -6952,7 +6952,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 47,
-                  "question": "Which single-user minicomputer created at _____ PARC in 1970 incorporated a bitmapped display, a keyboard, and a mouse?",
+                  "question": "Which single-user minicomputer created at _____ _____ in 1970 incorporated a bitmapped display, a keyboard, and a mouse?",
                   "options": [
                         "Xerox Alto",
                         "Small-Scale Experimental Machine (SSEM)",
