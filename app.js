@@ -3610,7 +3610,7 @@ function renderCurrentPracticeQuestion() {
   const curNum = document.getElementById('q-current-num');
   if (curNum) {
     if (state.randomMode) {
-      curNum.textContent = (state.randomSequencePos || 0) + 1;
+      curNum.textContent = questions.filter(item => isQuestionAnsweredInPool(item)).length;
     } else {
       curNum.textContent = state.currentIndex + 1;
     }
