@@ -3941,9 +3941,6 @@ function nextQuestion() {
       }
       if (candidate < state.randomSequence.length) {
         nextPos = candidate;
-      } else if (isQuestionAnsweredInPool(questions[state.randomSequence[nextPos]])) {
-        // No unanswered questions remain ahead in the sequence
-        return;
       }
       state.randomSequencePos = nextPos;
       state.currentIndex = state.randomSequence[state.randomSequencePos];
