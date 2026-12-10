@@ -4849,7 +4849,13 @@ function stopNarration(disableAuto = false) {
 
 let hasShownIosSilentHint = false;
 
+let questionReadRevealTimer = null;
+
 function revealDelayedChoices() {
+  if (questionReadRevealTimer) {
+    clearTimeout(questionReadRevealTimer);
+    questionReadRevealTimer = null;
+  }
   state.choicesLockedByNarration = false;
   const optionsContainer = document.getElementById('q-options-container');
   if (optionsContainer) {
@@ -4967,6 +4973,11 @@ function narrateCurrentPracticeQuestion() {
       narrationUtterance.onstart = () => {
         state.isSpeaking = true;
         updateNarrationUI();
+        if (state.choicesLockedByNarration) {
+          if (questionReadRevealTimer) clearTimeout(questionReadRevealTimer);
+          const estimatedMs = Math.min(9000, Math.max(1200, cleanQ.length * 62));
+          questionReadRevealTimer = setTimeout(revealDelayedChoices, estimatedMs);
+        }
       };
 
       narrationUtterance.onend = () => {
