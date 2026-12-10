@@ -6756,7 +6756,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 37,
-                  "question": "Which 1969 network (initiated by ARPA in 1967) was the first wide-area packet-switching network with distributed control and the first to implement TCP/IP?",
+                  "question": "Which 1969 network (initiated by _____ in 1967) was the first wide-area packet-switching network with distributed control and the first to implement TCP/IP?",
                   "options": [
                         "ARPANET",
                         "Telegraph",
