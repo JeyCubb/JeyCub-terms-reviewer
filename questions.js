@@ -6348,7 +6348,7 @@ var SUBJECT_DATA = {  basic_electronics: {
             },
             {
                   "id": 16,
-                  "question": "Which machine introduced by _____ Ltd in 1951 was the world's first commercial computer?",
+                  "question": "Which machine introduced by _____ in 1951 was the world's first commercial computer?",
                   "options": [
                         "Ferranti Mark 1",
                         "Small-Scale Experimental Machine (SSEM)",
