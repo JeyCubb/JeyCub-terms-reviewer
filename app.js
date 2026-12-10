@@ -3997,12 +3997,10 @@ function prevQuestion() {
     state.currentIndex--;
   }
   lastQuestionChangeTime = Date.now();
+  stopNarration(false);
   saveCurrentIndex();
   renderCurrentPracticeQuestion();
   scrollToTopInstant();
-  if (state.narrationActive) {
-    narrateCurrentPracticeQuestion();
-  }
 }
 
 /* ==========================================================================
