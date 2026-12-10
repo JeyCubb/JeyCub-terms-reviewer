@@ -42,6 +42,8 @@ let state = {
   randomMode: true,
   randomSequence: [], // Array of question indices in randomized alignment order
   randomSequencePos: 0, // Current position in the randomSequence alignment
+  narrationDelayChoices: false,
+  choicesLockedByNarration: false,
   shuffledOptionsMap: {}, // Cache jumbled options per question key
   userAnswers: {}, // Master answers for All Questions mode
   sessionPoolAnswers: {}, // Transient answers for Weak / Bookmarked practice sessions
@@ -3651,6 +3653,9 @@ function renderCurrentPracticeQuestion() {
   // Options Grid with Jumbled Lettering
   if (optionsContainer) {
     optionsContainer.innerHTML = '';
+    const shouldLockChoices = Boolean(state.narrationActive && state.narrationDelayChoices && !isAnswered);
+    state.choicesLockedByNarration = shouldLockChoices;
+    optionsContainer.classList.toggle('choices-narration-locked', shouldLockChoices);
 
     // Determine chosen index based on active pool filter
     let chosenIndex;
@@ -3857,6 +3862,11 @@ function selectPracticeAnswer(key, optionIdx) {
 
   // 1-second buffer after changing questions to prevent accidental instant answers
   if (Date.now() - lastQuestionChangeTime < 1000) {
+    return;
+  }
+
+  // Block answering while narration is still reading the question
+  if (state.choicesLockedByNarration) {
     return;
   }
 
@@ -4832,11 +4842,31 @@ function stopNarration(disableAuto = false) {
     window.speechSynthesis.cancel();
   }
   state.isSpeaking = false;
+  revealDelayedChoices();
   clearOptionSpeechHighlights();
   updateNarrationUI();
 }
 
 let hasShownIosSilentHint = false;
+
+function revealDelayedChoices() {
+  state.choicesLockedByNarration = false;
+  const optionsContainer = document.getElementById('q-options-container');
+  if (optionsContainer) {
+    optionsContainer.classList.remove('choices-narration-locked');
+  }
+}
+
+function toggleNarrationDelayChoices() {
+  state.narrationDelayChoices = !state.narrationDelayChoices;
+  try {
+    localStorage.setItem('jt_narration_delay_choices', state.narrationDelayChoices ? 'true' : 'false');
+  } catch (e) {}
+  if (!state.narrationDelayChoices) {
+    revealDelayedChoices();
+  }
+  updateNarrationUI();
+}
 
 function toggleNarration() {
   if (!('speechSynthesis' in window)) {
@@ -4876,6 +4906,7 @@ function narrateCurrentPracticeQuestion() {
   }
   window.speechSynthesis.cancel();
   state.isSpeaking = false;
+  revealDelayedChoices();
   clearOptionSpeechHighlights();
   updateNarrationUI();
 
@@ -4940,18 +4971,23 @@ function narrateCurrentPracticeQuestion() {
 
       narrationUtterance.onend = () => {
         state.isSpeaking = false;
+        revealDelayedChoices();
         clearOptionSpeechHighlights();
         updateNarrationUI();
       };
 
       narrationUtterance.onerror = (e) => {
         state.isSpeaking = false;
+        revealDelayedChoices();
         clearOptionSpeechHighlights();
         updateNarrationUI();
       };
 
       narrationUtterance.onboundary = (e) => {
         if (e.name === 'word' && e.charIndex !== undefined) {
+          if (state.choicesLockedByNarration && e.charIndex >= cleanQ.length) {
+            revealDelayedChoices();
+          }
           // Check if speech position has reached one of the options
           let foundLetter = null;
           for (let i = optPositions.length - 1; i >= 0; i--) {
@@ -5003,6 +5039,19 @@ function clearOptionSpeechHighlights() {
 }
 
 function updateNarrationUI() {
+  const delayBtn = document.getElementById('btn-narration-delay-choices');
+  const delayIcon = document.getElementById('narration-delay-icon');
+  if (delayBtn) {
+    delayBtn.style.display = state.narrationActive ? 'inline-flex' : 'none';
+    delayBtn.classList.toggle('active', !!state.narrationDelayChoices);
+    delayBtn.title = state.narrationDelayChoices
+      ? 'Reveal choices after reading question: ON (Click to turn OFF)'
+      : 'Reveal choices after reading question: OFF (Click to turn ON)';
+  }
+  if (delayIcon) {
+    delayIcon.className = state.narrationDelayChoices ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+  }
+
   const btnNarrate = document.getElementById('btn-narrate');
   const narrateIcon = document.getElementById('narrate-icon');
   const narrateLabel = document.getElementById('narrate-btn-label');

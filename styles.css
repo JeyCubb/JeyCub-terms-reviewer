@@ -1352,6 +1352,13 @@ button.brand-nav-btn.brand-nav-trigger[aria-expanded="true"] {
 
 }
 
+.options-grid.choices-narration-locked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
 .option-btn {
 
   background: var(--bg-input);

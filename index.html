@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="styles.css?v=227.0">
+  <link rel="stylesheet" href="styles.css?v=228.0">
 
   <!-- KaTeX for crisp mathematical formulas -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
@@ -285,6 +285,11 @@
 
           <!-- Right: All 6 Action Buttons in a Single Contiguous Row -->
           <div class="header-action-buttons-group">
+            <!-- 0. Reveal Choices After Reading Question (Visible only when narration is ON) -->
+            <button type="button" class="control-single-btn narration-delay-btn" id="btn-narration-delay-choices" onclick="toggleNarrationDelayChoices()" title="Reveal choices after reading question: OFF" aria-label="Reveal choices after reading question" style="display: none;">
+              <i class="fa-solid fa-eye-slash" id="narration-delay-icon"></i>
+            </button>
+
             <!-- 1. Reset Current Subject Button -->
             <button class="control-single-btn reset-single-btn" id="btn-quiz-reset" onclick="resetAllSubjectAnswers()" title="Reset All Answers [R + E]" aria-label="Reset All Answers">
               <i class="fa-solid fa-rotate-left"></i>
@@ -340,7 +345,7 @@
 
 
   <script src="questions.js?v=139.0"></script>
-  <script src="app.js?v=202.0"></script>
+  <script src="app.js?v=203.0"></script>
   <!-- App Confirmation & Alert Modal (TIP Grade Calculator Design) -->
   <div id="app-confirm-modal" class="profile-modal-overlay" style="display: none;">
     <div class="profile-modal-dialog">
