@@ -3634,6 +3634,16 @@ function evaluateIdentificationAnswer(rawInput, correctText, q) {
     return { isCorrect: true, matchedByKeyword: false };
   }
 
+  // 1b. Explicit accepted alternate answers on the question (case-sensitive, dash-sensitive)
+  if (q && Array.isArray(q.acceptedAnswers)) {
+    for (const alt of q.acceptedAnswers) {
+      const normAlt = normalizeIdentificationAnswer(alt);
+      if (normAlt && (normInput === normAlt || stripQuotes(normInput) === stripQuotes(normAlt))) {
+        return { isCorrect: true, matchedByKeyword: false };
+      }
+    }
+  }
+
   // 2. For non-name sentence answers: accept a single meaningful word from the sentence (case-sensitive, dash-sensitive)
   if (isIdentificationSentenceAnswer(correctText, q)) {
     const inputParts = normInput.split(/\s+/).filter(Boolean);

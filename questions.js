@@ -6509,6 +6509,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Vacuum tube"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Transistors"
+                  ],
                   "extraDistractors": [
                         "Computer mouse",
                         "Bitmapped display"
@@ -6525,6 +6528,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Vacuum tube"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Integrated Circuits"
+                  ],
                   "extraDistractors": [
                         "Computer mouse",
                         "Bitmapped display"
