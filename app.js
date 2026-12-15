@@ -3630,6 +3630,23 @@ function showIdentificationModeToast(isEnabled) {
   }, 2000);
 }
 
+const IDENTIFICATION_STOP_WORDS = new Set([
+  'a', 'an', 'the', 'and', 'or', 'but', 'nor', 'so', 'yet', 'for',
+  'of', 'in', 'on', 'at', 'to', 'by', 'with', 'from', 'as', 'into',
+  'onto', 'up', 'out', 'off', 'over', 'under', 'about', 'after', 'before',
+  'between', 'through', 'during', 'within', 'without', 'above', 'below',
+  'is', 'are', 'was', 'were', 'be', 'been', 'being', 'am',
+  'has', 'have', 'had', 'do', 'does', 'did',
+  'can', 'could', 'will', 'would', 'shall', 'should', 'may', 'might', 'must',
+  'it', 'its', 'they', 'them', 'their', 'this', 'that', 'these', 'those',
+  'we', 'us', 'our', 'you', 'your', 'he', 'him', 'his', 'she', 'her',
+  'not', 'no', 'if', 'then', 'than', 'when', 'where', 'while', 'whereas',
+  'which', 'who', 'whom', 'whose', 'what', 'how', 'why', 'because', 'since',
+  'only', 'also', 'very', 'more', 'most', 'less', 'least', 'just', 'still',
+  'both', 'all', 'any', 'each', 'every', 'some', 'such', 'other', 'another',
+  'there', 'here', 'per', 'via', 'vs', 'etc'
+]);
+
 function normalizeIdentificationAnswer(text) {
   // Case-insensitive, whitespace-normalized, and dash-sensitive
   // (standardizes Unicode dashes like en-dash/em-dash to ASCII '-' so keyboard '-' matches, while still requiring dashes)
@@ -3638,6 +3655,93 @@ function normalizeIdentificationAnswer(text) {
     .trim()
     .replace(/\s+/g, ' ')
     .toLowerCase();
+}
+
+function stripIdentificationTokenPunct(token) {
+  // Strip outer quotes and sentence punctuation while strictly preserving dashes '-'
+  return String(token || '').replace(/^["'“”‘’()\[\]{},.;:!?]+|["'“”‘’()\[\]{},.;:!?]+$/g, '');
+}
+
+function isIdentificationNameAnswer(correctText, q) {
+  const qText = (q && q.question) ? String(q.question).trim() : '';
+  // 1. Question explicitly asks for a person, organization, or name
+  if (/^\s*who\b|\bwho\s+(invented|discovered|built|created|developed|wrote|designed|coined|patented|proposed|formulated|founded|pioneered|published|demonstrated|completed|devised|led|introduced|is\s+known|was)\b|\bwhat\s+did\b.*\bname\b|\bnamed\s+after\b|\bwhich\s+(organization|company|institution|laboratory|person|scientist|inventor|engineer|mathematician|physicist|pioneer|founder|author)\b/i.test(qText)) {
+    return true;
+  }
+
+  // 2. Proper-name heuristic: every non-connector word starts with an uppercase letter
+  //    (catches person lists like "John Bardeen, Walter Brattain, and William Shockley"
+  //     and entity/component proper names like "Remington & Sons Company", "Small-Scale Experimental Machine (SSEM)")
+  const nameConnectors = new Set(['and', 'or', 'of', 'the', 'in', 'de', 'da', 'di', 'del', 'la', 'le', 'van', 'von', 'jr', 'sr', 'ii', 'iii', 'iv']);
+  const rawTokens = String(correctText || '').trim().split(/\s+/).filter(Boolean);
+  let alphaWordCount = 0;
+  let allCapitalized = true;
+  for (const tok of rawTokens) {
+    const cleaned = stripIdentificationTokenPunct(tok);
+    if (!cleaned || /^[/&\-—–;:+0-9.]+$/.test(cleaned)) continue;
+    // Strip leading parenthetical/quote if any
+    const letterStart = cleaned.match(/[A-Za-z]/);
+    if (!letterStart) continue;
+    const lower = cleaned.toLowerCase();
+    if (nameConnectors.has(lower)) continue;
+    alphaWordCount++;
+    if (!/^[A-Z]/.test(cleaned)) {
+      allCapitalized = false;
+      break;
+    }
+  }
+  if (alphaWordCount >= 2 && allCapitalized) {
+    return true;
+  }
+  return false;
+}
+
+function isIdentificationSentenceAnswer(correctText, q) {
+  if (isIdentificationNameAnswer(correctText, q)) return false;
+  const wordTokens = String(correctText || '')
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .trim()
+    .split(/\s+/)
+    .map(stripIdentificationTokenPunct)
+    .filter(t => t && /[A-Za-z0-9]/.test(t));
+  // Sentence / long descriptive phrase: 4 or more real words and not a proper name
+  return wordTokens.length >= 4;
+}
+
+function evaluateIdentificationAnswer(rawInput, correctText, q) {
+  const normInput = normalizeIdentificationAnswer(rawInput);
+  const normCorrect = normalizeIdentificationAnswer(correctText);
+  if (!normInput || !normCorrect) {
+    return { isCorrect: false, matchedByKeyword: false };
+  }
+
+  // 1. Exact full-answer match (case-insensitive, dash-sensitive; tolerant of optional literal quotes like "Deskilling")
+  if (normInput === normCorrect) {
+    return { isCorrect: true, matchedByKeyword: false };
+  }
+  const stripQuotes = (s) => s.replace(/["“”]/g, '').replace(/\s+/g, ' ').trim();
+  if (stripQuotes(normInput) === stripQuotes(normCorrect)) {
+    return { isCorrect: true, matchedByKeyword: false };
+  }
+
+  // 2. For non-name sentence answers: accept a single meaningful word from the sentence (dash-sensitive, case-insensitive)
+  if (isIdentificationSentenceAnswer(correctText, q)) {
+    const inputParts = normInput.split(/\s+/).filter(Boolean);
+    if (inputParts.length === 1) {
+      const candidate = stripIdentificationTokenPunct(inputParts[0]);
+      if (candidate && !IDENTIFICATION_STOP_WORDS.has(candidate) && (candidate.length >= 3 || /\d/.test(candidate))) {
+        const answerWords = normCorrect
+          .split(/\s+/)
+          .map(stripIdentificationTokenPunct)
+          .filter(Boolean);
+        if (answerWords.includes(candidate)) {
+          return { isCorrect: true, matchedByKeyword: true };
+        }
+      }
+    }
+  }
+
+  return { isCorrect: false, matchedByKeyword: false };
 }
 
 function submitIdentificationAnswer(key, rawInput) {
@@ -3661,7 +3765,7 @@ function submitIdentificationAnswer(key, rawInput) {
   }
 
   const correctText = cleanOptionText((q.options && q.options[q.answer]) || '');
-  const isCorrect = normalizeIdentificationAnswer(trimmed) === normalizeIdentificationAnswer(correctText);
+  const { isCorrect } = evaluateIdentificationAnswer(trimmed, correctText, q);
 
   if (state.practiceFilter === 'weak') {
     state.sessionPoolIdentificationInputs[key] = trimmed;
@@ -3839,6 +3943,10 @@ function renderCurrentPracticeQuestion() {
         }
       }
       const isCorrect = isAnswered && chosenIndex === q.answer;
+      const evalRes = isCorrect && savedTyped ? evaluateIdentificationAnswer(savedTyped, correctText, q) : { matchedByKeyword: false };
+      const correctFeedbackHtml = evalRes.matchedByKeyword
+        ? `<i class="fa-solid fa-circle-check"></i> Correct! Full answer: <strong>${formatMathTypography(escapeHTML(correctText))}</strong>`
+        : '<i class="fa-solid fa-circle-check"></i> Correct!';
 
       const wrap = document.createElement('div');
       wrap.className = 'identification-input-wrap';
@@ -3847,7 +3955,7 @@ function renderCurrentPracticeQuestion() {
           <input type="text" id="identification-answer-input" class="identification-input ${isAnswered ? (isCorrect ? 'correct' : 'incorrect') : ''}" placeholder="Type your answer..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" ${isAnswered ? 'disabled' : ''} />
           <button type="button" id="identification-submit-btn" class="identification-submit-btn">${isAnswered ? 'Next →' : 'Check'}</button>
         </div>
-        ${isAnswered ? `<div class="identification-feedback ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? '<i class="fa-solid fa-circle-check"></i> Correct!' : `<i class="fa-solid fa-circle-xmark"></i> Correct answer: <strong>${formatMathTypography(escapeHTML(correctText))}</strong>`}</div>` : ''}
+        ${isAnswered ? `<div class="identification-feedback ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? correctFeedbackHtml : `<i class="fa-solid fa-circle-xmark"></i> Correct answer: <strong>${formatMathTypography(escapeHTML(correctText))}</strong>`}</div>` : ''}
       `;
       optionsContainer.appendChild(wrap);
 
