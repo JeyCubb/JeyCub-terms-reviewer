@@ -7457,7 +7457,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "acceptedAnswers": [
-                        "Punched card"
+                        "Punched card",
+                        "Punch card",
+                        "Punch cards"
                   ],
                   "extraDistractors": [
                         "Tables of logarithms",
