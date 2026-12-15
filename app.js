@@ -611,6 +611,15 @@ function applyJumpToProblem(numVal, questions) {
 
   if (foundIndex !== -1) {
     state.currentIndex = foundIndex;
+    if (state.randomMode) {
+      if (!state.randomSequence || state.randomSequence.length !== questions.length) {
+        generateRandomSequence(questions);
+      }
+      const seqPos = state.randomSequence.indexOf(foundIndex);
+      if (seqPos !== -1) {
+        state.randomSequencePos = seqPos;
+      }
+    }
     saveCurrentIndex();
     hideNotesSection();
     renderCurrentPracticeQuestion();
@@ -1613,8 +1622,8 @@ function initKeyboardShortcuts() {
       return;
     }
 
-    // Ignore generic shortcuts if user is actively typing in text fields or math-field
-    if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'MATH-FIELD')) {
+    // Ignore generic shortcuts if user is actively typing in editable text fields or math-field
+    if (activeEl && !activeEl.disabled && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'MATH-FIELD')) {
       return;
     }
 
@@ -1739,15 +1748,33 @@ function initKeyboardShortcuts() {
       return;
     }
 
-    if (e.key === 'Enter' || code === 'enter') {
+    if (e.key === 'Enter' || code === 'enter' || code === 'numpadenter') {
       e.preventDefault();
+      if (e.repeat) return;
       if (state.identificationMode) {
         const questions = getFilteredPracticeQuestions();
         const q = questions && questions[state.currentIndex];
-        if (q && isQuestionAnsweredInPool(q) && Date.now() - lastAnswerSelectTime >= 150) {
-          nextQuestion();
+        if (q && isQuestionAnsweredInPool(q)) {
+          if (Date.now() - lastAnswerSelectTime >= 50) {
+            nextQuestion();
+          }
           return;
         }
+        if (activeEl && activeEl.id === 'identification-submit-btn') {
+          const inputEl = document.getElementById('identification-answer-input');
+          if (q && inputEl) {
+            submitIdentificationAnswer(`${state.currentSubject}_q${q.id}`, inputEl.value);
+          }
+          return;
+        }
+      }
+      if (activeEl && activeEl.id === 'btn-next-inline') {
+        nextQuestion();
+        return;
+      }
+      if (activeEl && activeEl.id === 'btn-prev-inline') {
+        prevQuestion();
+        return;
       }
       if (activeEl && (activeEl.tagName === 'BUTTON' || activeEl.tagName === 'A')) {
         activeEl.blur();
@@ -3829,14 +3856,25 @@ function renderCurrentPracticeQuestion() {
       if (inputEl) {
         inputEl.value = savedTyped;
         inputEl.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
+          if (e.key === 'Enter' || e.code === 'NumpadEnter') {
             e.preventDefault();
             e.stopPropagation();
+            if (e.repeat) return;
             if (isAnswered) {
               nextQuestion();
             } else {
               submitIdentificationAnswer(key, inputEl.value);
             }
+          } else if (e.key === 'ArrowRight' && (isAnswered || inputEl.value.length === 0)) {
+            e.preventDefault();
+            e.stopPropagation();
+            nextQuestion();
+          } else if (e.key === 'ArrowLeft' && (isAnswered || inputEl.value.length === 0)) {
+            e.preventDefault();
+            e.stopPropagation();
+            prevQuestion();
+          } else if (e.key === 'Escape') {
+            inputEl.blur();
           }
         });
         if (!isAnswered && window.innerWidth > 768) {
@@ -3849,6 +3887,26 @@ function renderCurrentPracticeQuestion() {
             nextQuestion();
           } else if (inputEl) {
             submitIdentificationAnswer(key, inputEl.value);
+          }
+        });
+        submitBtn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.code === 'NumpadEnter') {
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.repeat) return;
+            if (isAnswered) {
+              if (Date.now() - lastAnswerSelectTime >= 50) nextQuestion();
+            } else if (inputEl) {
+              submitIdentificationAnswer(key, inputEl.value);
+            }
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            e.stopPropagation();
+            nextQuestion();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            e.stopPropagation();
+            prevQuestion();
           }
         });
       }
@@ -4146,8 +4204,15 @@ function nextQuestion() {
       state.randomSequencePos = nextPos;
       state.currentIndex = state.randomSequence[state.randomSequencePos];
     } else {
-      // Reached the end of the randomized alignment sequence
-      return;
+      // Check if any unanswered questions remain earlier in the sequence (e.g. after jumping to a later problem)
+      const firstUnanswered = state.randomSequence.findIndex(idx => !isQuestionAnsweredInPool(questions[idx]));
+      if (firstUnanswered !== -1 && firstUnanswered !== state.randomSequencePos) {
+        state.randomSequencePos = firstUnanswered;
+        state.currentIndex = state.randomSequence[state.randomSequencePos];
+      } else {
+        // Reached the end of the randomized alignment sequence
+        return;
+      }
     }
   } else if (state.currentIndex < questions.length - 1) {
     state.currentIndex++;
