@@ -1363,29 +1363,6 @@ button.brand-nav-btn.brand-nav-trigger[aria-expanded="true"] {
   color: #f87171;
 }
 
-.identification-submit-btn {
-  padding: 0.8rem 1.25rem;
-  border-radius: var(--radius-md, 12px);
-  border: none;
-  background: var(--accent-primary, #f97316);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  flex-shrink: 0;
-  white-space: nowrap;
-  transition: opacity 0.18s ease, transform 0.15s ease, background-color 0.18s ease;
-}
-
-.identification-submit-btn:hover {
-  background: var(--accent-primary-hover, #ea580c);
-}
-
-.identification-submit-btn:active {
-  transform: scale(0.97);
-}
-
 .identification-feedback {
   font-size: calc(0.88rem * var(--font-scale, 1));
   font-weight: 600;
@@ -1441,11 +1418,6 @@ button.brand-nav-btn.brand-nav-trigger[aria-expanded="true"] {
 
   .identification-input {
     padding: 0.65rem 0.8rem;
-  }
-
-  .identification-submit-btn {
-    padding: 0.65rem 0.95rem;
-    font-size: 0.88rem;
   }
 }
 

@@ -1793,16 +1793,9 @@ function initKeyboardShortcuts() {
           }
           return;
         }
-        if (activeEl && activeEl.id === 'identification-submit-btn') {
-          const inputEl = document.getElementById('identification-answer-input');
-          if (q && inputEl) {
-            submitIdentificationAnswer(`${state.currentSubject}_q${q.id}`, inputEl.value);
-          }
-          return;
-        }
       }
       if (activeEl && activeEl.id === 'btn-next-inline') {
-        nextQuestion();
+        handleInlineNextClick();
         return;
       }
       if (activeEl && activeEl.id === 'btn-prev-inline') {
@@ -3922,16 +3915,15 @@ function renderCurrentPracticeQuestion() {
       wrap.innerHTML = `
         <div class="identification-input-row">
           <input type="text" id="identification-answer-input" class="identification-input ${isAnswered ? (isCorrect ? 'correct' : 'incorrect') : ''}" placeholder="Type your answer..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" ${isAnswered ? 'disabled' : ''} />
-          ${!isAnswered ? '<button type="button" id="identification-submit-btn" class="identification-submit-btn">Check</button>' : ''}
         </div>
         ${isAnswered ? `<div class="identification-feedback ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? correctFeedbackHtml : `<i class="fa-solid fa-circle-xmark"></i> Correct answer: <strong>${formatMathTypography(escapeHTML(correctText))}</strong>`}</div>` : ''}
       `;
       optionsContainer.appendChild(wrap);
 
       const inputEl = wrap.querySelector('#identification-answer-input');
-      const submitBtn = wrap.querySelector('#identification-submit-btn');
       if (inputEl) {
         inputEl.value = savedTyped;
+        inputEl.addEventListener('input', updateInlineNextButtonLabel);
         inputEl.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.code === 'NumpadEnter') {
             e.preventDefault();
@@ -3957,35 +3949,6 @@ function renderCurrentPracticeQuestion() {
         if (!isAnswered && window.innerWidth > 768) {
           requestAnimationFrame(() => inputEl.focus());
         }
-      }
-      if (submitBtn) {
-        submitBtn.addEventListener('click', () => {
-          if (isAnswered) {
-            nextQuestion();
-          } else if (inputEl) {
-            submitIdentificationAnswer(key, inputEl.value);
-          }
-        });
-        submitBtn.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.code === 'NumpadEnter') {
-            e.preventDefault();
-            e.stopPropagation();
-            if (e.repeat) return;
-            if (isAnswered) {
-              if (Date.now() - lastAnswerSelectTime >= 50) nextQuestion();
-            } else if (inputEl) {
-              submitIdentificationAnswer(key, inputEl.value);
-            }
-          } else if (e.key === 'ArrowRight') {
-            e.preventDefault();
-            e.stopPropagation();
-            nextQuestion();
-          } else if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            e.stopPropagation();
-            prevQuestion();
-          }
-        });
       }
     } else {
       const shuffledOpts = getShuffledOptionsForQuestion(key, q);
@@ -4067,7 +4030,39 @@ function renderCurrentPracticeQuestion() {
   const notesQNum = document.getElementById('notes-q-num');
   if (notesQNum) notesQNum.textContent = q.id;
   
+  updateInlineNextButtonLabel();
   subscribeLiveNotesCurrent();
+}
+
+function updateInlineNextButtonLabel() {
+  const nextBtn = document.getElementById('btn-next-inline');
+  if (!nextBtn) return;
+  if (state.identificationMode) {
+    const questions = getFilteredPracticeQuestions();
+    const q = questions && questions[state.currentIndex];
+    const inputEl = document.getElementById('identification-answer-input');
+    if (q && !isQuestionAnsweredInPool(q) && inputEl && inputEl.value.trim().length > 0) {
+      nextBtn.innerHTML = 'Check <i class="fa-solid fa-check"></i>';
+      return;
+    }
+  }
+  nextBtn.innerHTML = 'Next <i class="fa-solid fa-arrow-right"></i>';
+}
+
+function handleInlineNextClick() {
+  if (state.identificationMode) {
+    const questions = getFilteredPracticeQuestions();
+    const q = questions && questions[state.currentIndex];
+    if (q && !isQuestionAnsweredInPool(q)) {
+      const inputEl = document.getElementById('identification-answer-input');
+      if (inputEl && inputEl.value.trim().length > 0) {
+        const key = `${state.currentSubject}_q${q.id}`;
+        submitIdentificationAnswer(key, inputEl.value);
+        return;
+      }
+    }
+  }
+  nextQuestion();
 }
 
 /* ==========================================================================
