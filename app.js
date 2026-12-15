@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (state.randomSequence && state.randomSequence.length > 0) {
         const foundPos = state.randomSequence.indexOf(state.currentIndex);
-        if (foundPos !== -1) {
+        if (foundPos !== -1 && !isQuestionAnsweredInPool(questions[state.currentIndex])) {
           state.randomSequencePos = foundPos;
         } else {
           state.randomSequencePos = 0;
@@ -4209,28 +4209,40 @@ function nextQuestion() {
       generateRandomSequence(questions);
     }
 
-    if (state.randomSequencePos < state.randomSequence.length - 1) {
-      let nextPos = state.randomSequencePos + 1;
-      // Skip already-answered questions if any unanswered questions remain ahead
-      let candidate = nextPos;
-      while (candidate < state.randomSequence.length && isQuestionAnsweredInPool(questions[state.randomSequence[candidate]])) {
-        candidate++;
+    const curSeqPos = state.randomSequence.indexOf(state.currentIndex);
+    if (curSeqPos !== -1) {
+      state.randomSequencePos = curSeqPos;
+    }
+
+    // 1. Search ahead for the next unanswered question
+    let nextPos = -1;
+    for (let i = state.randomSequencePos + 1; i < state.randomSequence.length; i++) {
+      if (!isQuestionAnsweredInPool(questions[state.randomSequence[i]])) {
+        nextPos = i;
+        break;
       }
-      if (candidate < state.randomSequence.length) {
-        nextPos = candidate;
+    }
+
+    // 2. If none remain ahead, wrap around to find any unanswered question earlier in the sequence
+    if (nextPos === -1) {
+      for (let i = 0; i < state.randomSequencePos; i++) {
+        if (!isQuestionAnsweredInPool(questions[state.randomSequence[i]])) {
+          nextPos = i;
+          break;
+        }
       }
+    }
+
+    if (nextPos !== -1) {
       state.randomSequencePos = nextPos;
       state.currentIndex = state.randomSequence[state.randomSequencePos];
+    } else if (state.randomSequencePos < state.randomSequence.length - 1) {
+      // All questions in the pool are answered: allow stepping forward to review
+      state.randomSequencePos++;
+      state.currentIndex = state.randomSequence[state.randomSequencePos];
     } else {
-      // Check if any unanswered questions remain earlier in the sequence (e.g. after jumping to a later problem)
-      const firstUnanswered = state.randomSequence.findIndex(idx => !isQuestionAnsweredInPool(questions[idx]));
-      if (firstUnanswered !== -1 && firstUnanswered !== state.randomSequencePos) {
-        state.randomSequencePos = firstUnanswered;
-        state.currentIndex = state.randomSequence[state.randomSequencePos];
-      } else {
-        // Reached the end of the randomized alignment sequence
-        return;
-      }
+      // Reached the end of the randomized alignment sequence with all questions answered
+      return;
     }
   } else if (state.currentIndex < questions.length - 1) {
     state.currentIndex++;
