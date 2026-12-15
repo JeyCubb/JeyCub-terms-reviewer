@@ -536,15 +536,15 @@ function getFilteredPracticeQuestions() {
   } else if (state.practiceFilter === 'control_terms') {
     return allQs.filter(q => q.id >= 37 && q.id <= 49);
   } else if (state.practiceFilter === 'it_jacobs_part') {
-    return allQs.filter(q => (q.id >= 15 && q.id <= 29) || q.id === 55 || (q.id >= 62 && q.id <= 64));
+    return allQs.filter(q => (q.id >= 15 && q.id <= 29) || q.id === 55 || (q.id >= 62 && q.id <= 64) || (q.id >= 74 && q.id <= 77));
   } else if (state.practiceFilter === 'it_1_2_computing') {
-    return allQs.filter(q => (q.id >= 1 && q.id <= 29) || q.id === 55 || q.id === 56 || (q.id >= 62 && q.id <= 64));
+    return allQs.filter(q => (q.id >= 1 && q.id <= 29) || q.id === 55 || q.id === 56 || (q.id >= 62 && q.id <= 77));
   } else if (state.practiceFilter === 'it_1_3_networking') {
-    return allQs.filter(q => (q.id >= 30 && q.id <= 41) || (q.id >= 57 && q.id <= 59));
+    return allQs.filter(q => (q.id >= 30 && q.id <= 41) || (q.id >= 57 && q.id <= 59) || (q.id >= 78 && q.id <= 86));
   } else if (state.practiceFilter === 'it_1_4_retrieval') {
-    return allQs.filter(q => (q.id >= 42 && q.id <= 54) || q.id === 60 || q.id === 61);
+    return allQs.filter(q => (q.id >= 42 && q.id <= 54) || q.id === 60 || q.id === 61 || (q.id >= 87 && q.id <= 93));
   } else if (state.practiceFilter === 'it_persons_only') {
-    const personIds = new Set([3, 6, 9, 13, 14, 31, 32, 34, 35, 36, 38, 39, 43, 45, 51]);
+    const personIds = new Set([3, 6, 9, 13, 14, 31, 32, 34, 35, 36, 38, 39, 43, 45, 51, 65, 67, 68]);
     return allQs.filter(q => personIds.has(q.id));
   } else if (state.practiceFilter === 'matsci_sand_casting') {
     return allQs.filter(q => q.id >= 1 && q.id <= 11);
@@ -922,11 +922,11 @@ function countQuestionsForFilter(filterVal, allQs) {
     case 'ac_solving_all': return allQs.filter(q => q.id >= 62 && q.id <= 93).length;
     case 'control_hydraulic_pneumatic': return allQs.filter(q => q.id >= 1 && q.id <= 36).length;
     case 'control_terms': return allQs.filter(q => q.id >= 37 && q.id <= 49).length;
-    case 'it_jacobs_part': return allQs.filter(q => (q.id >= 15 && q.id <= 29) || q.id === 55 || (q.id >= 62 && q.id <= 64)).length;
-    case 'it_1_2_computing': return allQs.filter(q => (q.id >= 1 && q.id <= 29) || q.id === 55 || q.id === 56 || (q.id >= 62 && q.id <= 64)).length;
-    case 'it_1_3_networking': return allQs.filter(q => (q.id >= 30 && q.id <= 41) || (q.id >= 57 && q.id <= 59)).length;
-    case 'it_1_4_retrieval': return allQs.filter(q => (q.id >= 42 && q.id <= 54) || q.id === 60 || q.id === 61).length;
-    case 'it_persons_only': return allQs.filter(q => [3, 6, 9, 13, 14, 31, 32, 34, 35, 36, 38, 39, 43, 45, 51].includes(q.id)).length;
+    case 'it_jacobs_part': return allQs.filter(q => (q.id >= 15 && q.id <= 29) || q.id === 55 || (q.id >= 62 && q.id <= 64) || (q.id >= 74 && q.id <= 77)).length;
+    case 'it_1_2_computing': return allQs.filter(q => (q.id >= 1 && q.id <= 29) || q.id === 55 || q.id === 56 || (q.id >= 62 && q.id <= 77)).length;
+    case 'it_1_3_networking': return allQs.filter(q => (q.id >= 30 && q.id <= 41) || (q.id >= 57 && q.id <= 59) || (q.id >= 78 && q.id <= 86)).length;
+    case 'it_1_4_retrieval': return allQs.filter(q => (q.id >= 42 && q.id <= 54) || q.id === 60 || q.id === 61 || (q.id >= 87 && q.id <= 93)).length;
+    case 'it_persons_only': return allQs.filter(q => [3, 6, 9, 13, 14, 31, 32, 34, 35, 36, 38, 39, 43, 45, 51, 65, 67, 68].includes(q.id)).length;
     case 'matsci_sand_casting': return allQs.filter(q => q.id >= 1 && q.id <= 11).length;
     default: return allQs.length;
   }
@@ -1126,7 +1126,7 @@ function promptSubjectSelection() {
 
   const subjects = [
     { key: 'control_engineering', title: 'Control Engineering', icon: '🎛️', count: 49 },
-    { key: 'living_in_it_era', title: 'Living in the IT Era', icon: '💻', count: 64 },
+    { key: 'living_in_it_era', title: 'Living in the IT Era', icon: '💻', count: 93 },
     { key: 'material_science', title: 'Material Science', icon: '🧱', count: 11 },
     { key: 'basic_electronics', title: 'Basic Electronics', icon: '⚡', count: 201 },
     { key: 'deformable_bodies', title: 'Mechanics of Deformable Bodies', icon: '⚓', count: 245 },

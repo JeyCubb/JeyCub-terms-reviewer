@@ -7290,6 +7290,552 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "University of Illinois, Urbana-Champaign"
                   ],
                   "explanation": "• Dartmouth College: Where BASIC was developed in the early 1960s as a simple, easy-to-learn language popular for teaching programming."
+            },
+            {
+                  "id": 65,
+                  "question": "Who built the 1640 mechanical calculator capable of adding whole numbers containing up to six digits?",
+                  "options": [
+                        "Blaise Pascal",
+                        "Gottfried Leibniz",
+                        "Charles Thomas de Colmar",
+                        "William Burroughs"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "John Napier and Johannes Kepler",
+                        "Georg and Edvard Scheutz",
+                        "James and John Ritty",
+                        "Herman Hollerith"
+                  ],
+                  "explanation": "• Blaise Pascal (1640): Built Pascal's calculator, a mechanical calculator capable of adding whole numbers up to six digits."
+            },
+            {
+                  "id": 66,
+                  "question": "What handcrafted mechanical calculator built by Gottfried Leibniz was capable of adding, subtracting, multiplying, and dividing whole numbers?",
+                  "options": [
+                        "Step Reckoner",
+                        "Pascal's calculator",
+                        "Arithmometer",
+                        "Scheutz difference engine"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Burroughs Adding Machine",
+                        "Cash register",
+                        "Electromechanical tabulating machine"
+                  ],
+                  "explanation": "• Step Reckoner: Handcrafted mechanical calculator built by Gottfried Leibniz supporting addition, subtraction, multiplication, and division."
+            },
+            {
+                  "id": 67,
+                  "question": "Who invented the Arithmometer, the first commercially successful mechanical calculator?",
+                  "options": [
+                        "Charles Thomas de Colmar",
+                        "Blaise Pascal",
+                        "Gottfried Leibniz",
+                        "William Burroughs"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "John Napier and Johannes Kepler",
+                        "Georg and Edvard Scheutz",
+                        "James and John Ritty",
+                        "Herman Hollerith"
+                  ],
+                  "explanation": "• Charles Thomas de Colmar: Invented the Arithmometer, the first commercially successful mechanical calculator."
+            },
+            {
+                  "id": 68,
+                  "question": "Which father and son built the world's first printing calculator—a difference engine that calculated mathematical tables and typeset values onto molds?",
+                  "options": [
+                        "Georg and Edvard Scheutz",
+                        "John Napier and Johannes Kepler",
+                        "James and John Ritty",
+                        "Blaise Pascal"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Gottfried Leibniz",
+                        "Charles Thomas de Colmar",
+                        "William Burroughs",
+                        "Herman Hollerith"
+                  ],
+                  "explanation": "• Georg and Edvard Scheutz: Built the Scheutz difference engine, the world's first printing calculator."
+            },
+            {
+                  "id": 69,
+                  "question": "Which practical late-19th-century mechanical device, devised by William _____, helped automate office arithmetic?",
+                  "options": [
+                        "Burroughs Adding Machine",
+                        "Pascal's calculator",
+                        "Step Reckoner",
+                        "Arithmometer"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Scheutz difference engine",
+                        "Cash register",
+                        "Electromechanical tabulating machine"
+                  ],
+                  "explanation": "• Burroughs Adding Machine: Practical mechanical adding machine devised by William Burroughs."
+            },
+            {
+                  "id": 70,
+                  "question": "Which late-1800s retail device designed by James and John Ritty expressed values in dollars and cents, printed itemized receipts, logged transactions, and rang a bell to deter clerk embezzlement?",
+                  "options": [
+                        "Cash register",
+                        "Arithmometer",
+                        "Burroughs Adding Machine",
+                        "Electromechanical tabulating machine"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Pascal's calculator",
+                        "Step Reckoner",
+                        "Scheutz difference engine"
+                  ],
+                  "explanation": "• Cash register: Designed by James and John Ritty to help store owners keep accurate sales records and prevent clerk embezzlement."
+            },
+            {
+                  "id": 71,
+                  "question": "Which punched-card device developed by Herman Hollerith assisted in summarizing census information and accounting?",
+                  "options": [
+                        "Electromechanical tabulating machine",
+                        "Burroughs Adding Machine",
+                        "Cash register",
+                        "Arithmometer"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Pascal's calculator",
+                        "Step Reckoner",
+                        "Scheutz difference engine"
+                  ],
+                  "explanation": "• Electromechanical tabulating machine: Developed by Herman Hollerith to process punched cards for census tabulation and accounting."
+            },
+            {
+                  "id": 72,
+                  "question": "Which stiff paper data medium was fed into Herman Hollerith's electromechanical tabulating machine to record and summarize census and accounting data?",
+                  "options": [
+                        "Punched cards",
+                        "Abacus",
+                        "Tablet",
+                        "Slide rule"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Tables of logarithms",
+                        "Income tax tables"
+                  ],
+                  "explanation": "• Punched cards: Used with Herman Hollerith's electromechanical tabulating machine to store and summarize data."
+            },
+            {
+                  "id": 73,
+                  "question": "Which manual calculating aid uses movable logarithmic scales to perform multiplication, division, and other arithmetic without electronic power?",
+                  "options": [
+                        "Slide rule",
+                        "Abacus",
+                        "Tablet",
+                        "Tables of logarithms"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Income tax tables",
+                        "Punched cards"
+                  ],
+                  "explanation": "• Slide rule: A manual calculating aid based on logarithmic scales for performing multiplication, division, and engineering calculations."
+            },
+            {
+                  "id": 74,
+                  "question": "At which British university was the Small-Scale Experimental Machine (SSEM)—the first operational stored-program electronic computer—built in 1948?",
+                  "options": [
+                        "University of Manchester",
+                        "Dartmouth College",
+                        "University of Illinois, Urbana-Champaign",
+                        "Bell Labs"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Ferranti Ltd",
+                        "Remington-Rand",
+                        "IBM",
+                        "Intel",
+                        "Remington & Sons Company",
+                        "Xerox PARC"
+                  ],
+                  "explanation": "• University of Manchester (1948): Where the Small-Scale Experimental Machine (SSEM / Manchester Baby) executed the first stored program."
+            },
+            {
+                  "id": 75,
+                  "question": "Which company introduced the Mark 1 in 1951 as the world's first commercially available computer?",
+                  "options": [
+                        "Ferranti Ltd",
+                        "Remington-Rand",
+                        "IBM",
+                        "Intel"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "University of Manchester",
+                        "Bell Labs",
+                        "Dartmouth College",
+                        "Remington & Sons Company",
+                        "Xerox PARC",
+                        "University of Illinois, Urbana-Champaign"
+                  ],
+                  "explanation": "• Ferranti Ltd (1951): Introduced the Ferranti Mark 1, the world's first commercially available general-purpose computer."
+            },
+            {
+                  "id": 76,
+                  "question": "Which company completed the UNIVAC in 1951 for the U.S. Bureau of the Census, famously predicting the winner of the 1952 U.S. Presidential Election?",
+                  "options": [
+                        "Remington-Rand",
+                        "Ferranti Ltd",
+                        "IBM",
+                        "Intel"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "University of Manchester",
+                        "Bell Labs",
+                        "Dartmouth College",
+                        "Remington & Sons Company",
+                        "Xerox PARC",
+                        "University of Illinois, Urbana-Champaign"
+                  ],
+                  "explanation": "• Remington-Rand (1951): Completed the UNIVAC computer delivered to the U.S. Bureau of the Census."
+            },
+            {
+                  "id": 77,
+                  "question": "Which bulky, energy-hungry electronic component was used in early computers before being replaced by the semiconductor transistor in 1948?",
+                  "options": [
+                        "Vacuum tube",
+                        "Transistor",
+                        "Integrated Circuit",
+                        "Microprocessor"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Bitmapped display",
+                        "Punched cards"
+                  ],
+                  "explanation": "• Vacuum tube: Used in early electronic computers before the 1948 Bell Labs transistor replaced it with a smaller, faster, more reliable, and more energy-efficient semiconductor."
+            },
+            {
+                  "id": 78,
+                  "question": "Which 1876 communication invention by Alexander Graham Bell enabled voice transmission over electrical wires?",
+                  "options": [
+                        "Telephone",
+                        "Telegraph",
+                        "Typewriter",
+                        "Radio"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Teletype",
+                        "Electromechanical television",
+                        "Electronic television",
+                        "Remote computing",
+                        "ARPANET",
+                        "Email",
+                        "Internet",
+                        "Broadband"
+                  ],
+                  "explanation": "• Telephone (1876): Invented by Alexander Graham Bell to transmit voice over electrical wires."
+            },
+            {
+                  "id": 79,
+                  "question": "Which mechanical writing machine, patented by Sholes, Glidden, and Soule and first sold commercially by Remington & Sons in late 1873, later formed the basis for the teletype?",
+                  "options": [
+                        "Typewriter",
+                        "Telegraph",
+                        "Telephone",
+                        "Teletype"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Radio",
+                        "Electromechanical television",
+                        "Electronic television",
+                        "Remote computing",
+                        "ARPANET",
+                        "Email",
+                        "Internet",
+                        "Broadband"
+                  ],
+                  "explanation": "• Typewriter (late 1873 commercial release): Patented by Christopher Sholes, Carlos Glidden, and Samuel Soule, and manufactured commercially by Remington & Sons Company."
+            },
+            {
+                  "id": 80,
+                  "question": "Which 1884 invention by Paul Nipkow enabled broadcasting video over a wire using mechanical scanning?",
+                  "options": [
+                        "Electromechanical television",
+                        "Electronic television",
+                        "Telegraph",
+                        "Teletype"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Telephone",
+                        "Typewriter",
+                        "Radio",
+                        "Remote computing",
+                        "ARPANET",
+                        "Email",
+                        "Internet",
+                        "Broadband"
+                  ],
+                  "explanation": "• Electromechanical television (1884): Invented by Paul Nipkow, marking the beginning of broadcasting video over a wire."
+            },
+            {
+                  "id": 81,
+                  "question": "Which 1927 milestone achieved by Philo Farnsworth marked the first completely non-mechanical broadcast transmission of moving video?",
+                  "options": [
+                        "Electronic television",
+                        "Electromechanical television",
+                        "Radio",
+                        "Remote computing"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Telegraph",
+                        "Telephone",
+                        "Typewriter",
+                        "Teletype",
+                        "ARPANET",
+                        "Email",
+                        "Internet",
+                        "Broadband"
+                  ],
+                  "explanation": "• Electronic television (1927): Philo Farnsworth achieved the first completely electronic television transmission."
+            },
+            {
+                  "id": 82,
+                  "question": "Which 1940 networking milestone was demonstrated by George Stibitz at Dartmouth College by sending numbers 250 miles via teletype to a calculator in New York City?",
+                  "options": [
+                        "Remote computing",
+                        "Teletype",
+                        "ARPANET",
+                        "Internet"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Telegraph",
+                        "Telephone",
+                        "Typewriter",
+                        "Radio",
+                        "Electromechanical television",
+                        "Electronic television",
+                        "Email",
+                        "Broadband"
+                  ],
+                  "explanation": "• Remote computing (1940): Demonstrated by George Stibitz at Dartmouth College using a teletype linked to a calculator 250 miles away in New York City."
+            },
+            {
+                  "id": 83,
+                  "question": "Which March 1972 ARPANET milestone—enabled by Ray Tomlinson's software and Lawrence Roberts's utility—became ARPANET's first \"killer app\" for sending messages between computers?",
+                  "options": [
+                        "Email",
+                        "ARPANET",
+                        "Internet",
+                        "Broadband"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Telegraph",
+                        "Telephone",
+                        "Typewriter",
+                        "Radio",
+                        "Teletype",
+                        "Electromechanical television",
+                        "Electronic television",
+                        "Remote computing"
+                  ],
+                  "explanation": "• Email (March 1972): Ray Tomlinson wrote the first ARPANET email software, and Lawrence Roberts built the utility that became ARPANET's first killer app."
+            },
+            {
+                  "id": 84,
+                  "question": "Which 2000 high-speed Internet milestone offers connections at least 10× faster than dial-up (enhanced by fiber-optic networks), with South Korea cited as the world leader?",
+                  "options": [
+                        "Broadband",
+                        "Internet",
+                        "ARPANET",
+                        "Remote computing"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Telegraph",
+                        "Telephone",
+                        "Typewriter",
+                        "Radio",
+                        "Teletype",
+                        "Electromechanical television",
+                        "Electronic television",
+                        "Email"
+                  ],
+                  "explanation": "• Broadband (2000): High-speed Internet access at least 10× faster than dial-up; South Korea leads the world with 3/4 of homes connected."
+            },
+            {
+                  "id": 85,
+                  "question": "Which set of networking communication standards was first implemented on ARPANET and enables the Internet to link networks of networks?",
+                  "options": [
+                        "TCP/IP protocol suite",
+                        "Wide-area packet-switching network",
+                        "Hypertext",
+                        "Graphical User Interface (GUI)"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Crawler-based search engine",
+                        "Human-powered search engine",
+                        "Spiders"
+                  ],
+                  "explanation": "• TCP/IP protocol suite: First implemented on ARPANET and forms the standard communication protocols enabling the Internet."
+            },
+            {
+                  "id": 86,
+                  "question": "What type of distributed-control communication architecture—breaking data into packets across long distances—was pioneered by ARPANET in 1969?",
+                  "options": [
+                        "Wide-area packet-switching network",
+                        "TCP/IP protocol suite",
+                        "Hypertext",
+                        "Graphical User Interface (GUI)"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Crawler-based search engine",
+                        "Human-powered search engine",
+                        "Spiders"
+                  ],
+                  "explanation": "• Wide-area packet-switching network: ARPANET (1969) was the first wide-area packet-switching network with distributed control."
+            },
+            {
+                  "id": 87,
+                  "question": "Which handheld pointing input device was invented by Douglas Engelbart and first practically used with the NLS (oNLine System)?",
+                  "options": [
+                        "Computer mouse",
+                        "Bitmapped display",
+                        "NLS (oNLine System)",
+                        "Xerox Alto"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Apple Lisa",
+                        "Apple Macintosh",
+                        "Microsoft Windows 3.0",
+                        "NeXT Computer"
+                  ],
+                  "explanation": "• Computer mouse: Invented by Douglas Engelbart's Augmentation Research lab and demonstrated with the NLS (oNLine System)."
+            },
+            {
+                  "id": 88,
+                  "question": "At which research center was the Alto—a 1970 single-user minicomputer featuring a bitmapped display, keyboard, and mouse—created?",
+                  "options": [
+                        "Xerox PARC",
+                        "Bell Labs",
+                        "University of Manchester",
+                        "Dartmouth College"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Ferranti Ltd",
+                        "Remington-Rand",
+                        "IBM",
+                        "Intel",
+                        "Remington & Sons Company",
+                        "University of Illinois, Urbana-Champaign"
+                  ],
+                  "explanation": "• Xerox PARC (1970): Research center where the Xerox Alto personal minicomputer with bitmapped display, keyboard, and mouse was created."
+            },
+            {
+                  "id": 89,
+                  "question": "Which pixel-by-pixel screen technology was incorporated into the 1970 Xerox Alto to render visual graphics and interfaces?",
+                  "options": [
+                        "Bitmapped display",
+                        "Computer mouse",
+                        "NLS (oNLine System)",
+                        "Xerox Alto"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Apple Lisa",
+                        "Apple Macintosh",
+                        "Microsoft Windows 3.0",
+                        "NeXT Computer"
+                  ],
+                  "explanation": "• Bitmapped display: Incorporated into the 1970 Xerox Alto alongside a keyboard and mouse to render visual interfaces."
+            },
+            {
+                  "id": 90,
+                  "question": "Which visual desktop environment—first sold commercially on the Apple Lisa and popularized by the Apple Macintosh—lets people interact with icons and windows instead of text commands?",
+                  "options": [
+                        "Graphical User Interface (GUI)",
+                        "Hypertext",
+                        "TCP/IP protocol suite",
+                        "Wide-area packet-switching network"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Crawler-based search engine",
+                        "Human-powered search engine",
+                        "Spiders"
+                  ],
+                  "explanation": "• Graphical User Interface (GUI): First commercialized on the Apple Lisa (1983), popularized by the Apple Macintosh (1984), and brought to IBM PCs by Microsoft Windows 3.0 (1990)."
+            },
+            {
+                  "id": 91,
+                  "question": "On which workstation hardware did Tim Berners-Lee complete the first Web browser (WorldWideWeb) in 1990?",
+                  "options": [
+                        "NeXT Computer",
+                        "Xerox Alto",
+                        "Apple Lisa",
+                        "Apple Macintosh"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "NLS (oNLine System)",
+                        "Microsoft Windows 3.0",
+                        "Computer mouse",
+                        "Bitmapped display"
+                  ],
+                  "explanation": "• NeXT Computer (1990): The workstation on which Tim Berners-Lee completed the first Web browser, WorldWideWeb."
+            },
+            {
+                  "id": 92,
+                  "question": "At which institution was Mosaic—the first widely used Web browser—developed?",
+                  "options": [
+                        "University of Illinois, Urbana-Champaign",
+                        "University of Manchester",
+                        "Dartmouth College",
+                        "Xerox PARC"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Ferranti Ltd",
+                        "Remington-Rand",
+                        "IBM",
+                        "Bell Labs",
+                        "Intel",
+                        "Remington & Sons Company"
+                  ],
+                  "explanation": "• University of Illinois, Urbana-Champaign: Institution where the Mosaic Web browser—the first widely used Web browser—was developed."
+            },
+            {
+                  "id": 93,
+                  "question": "Which type of Web directory relies on editors to manually submit and review page summaries, achieving higher accuracy while cataloging only a small fraction of the Web?",
+                  "options": [
+                        "Human-powered search engine",
+                        "Crawler-based search engine",
+                        "Spiders",
+                        "Hypertext"
+                  ],
+                  "answer": 0,
+                  "extraDistractors": [
+                        "Graphical User Interface (GUI)",
+                        "TCP/IP protocol suite",
+                        "Wide-area packet-switching network"
+                  ],
+                  "explanation": "• Human-powered search engine: Relies on human submissions/editors for more accurate summaries, though only a small fraction of the Web can be cataloged."
             }
       ]
 }
