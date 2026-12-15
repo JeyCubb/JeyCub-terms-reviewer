@@ -3902,7 +3902,7 @@ function renderCurrentPracticeQuestion() {
       wrap.innerHTML = `
         <div class="identification-input-row">
           <input type="text" id="identification-answer-input" class="identification-input ${isAnswered ? (isCorrect ? 'correct' : 'incorrect') : ''}" placeholder="Type your answer..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" ${isAnswered ? 'disabled' : ''} />
-          <button type="button" id="identification-submit-btn" class="identification-submit-btn">${isAnswered ? 'Next →' : 'Check'}</button>
+          ${!isAnswered ? '<button type="button" id="identification-submit-btn" class="identification-submit-btn">Check</button>' : ''}
         </div>
         ${isAnswered ? `<div class="identification-feedback ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? correctFeedbackHtml : `<i class="fa-solid fa-circle-xmark"></i> Correct answer: <strong>${formatMathTypography(escapeHTML(correctText))}</strong>`}</div>` : ''}
       `;
