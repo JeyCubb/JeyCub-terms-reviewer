@@ -44,6 +44,9 @@ let state = {
   randomSequencePos: 0, // Current position in the randomSequence alignment
   narrationDelayChoices: false,
   choicesLockedByNarration: false,
+  identificationMode: false,
+  identificationInputs: {},
+  sessionPoolIdentificationInputs: {},
   shuffledOptionsMap: {}, // Cache jumbled options per question key
   userAnswers: {}, // Master answers for All Questions mode
   sessionPoolAnswers: {}, // Transient answers for Weak / Bookmarked practice sessions
@@ -85,6 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
   loadStoredData();
   updateSubjectUI();
   updateRandomButtonUI();
+  updateIdentificationButtonUI();
 
   const questions = getFilteredPracticeQuestions();
   if (questions && questions.length > 0) {
@@ -581,6 +585,7 @@ function changePracticeFilter(filterVal) {
   // Reset transient pool session answers so Weak and Bookmarked pools present questions fresh & unanswered
   if (filterVal === 'weak') {
     state.sessionPoolAnswers = {};
+    state.sessionPoolIdentificationInputs = {};
   }
 
   if (state.randomMode) {
@@ -1533,6 +1538,8 @@ async function resetAllSubjectAnswers() {
     const key = `${state.currentSubject}_q${q.id}`;
     delete state.userAnswers[key];
     delete state.sessionPoolAnswers[key];
+    delete state.identificationInputs[key];
+    delete state.sessionPoolIdentificationInputs[key];
     if (alsoDeleteWeak) {
       delete state.groupMistakes[key];
       if (state.weakSessionResolved) {
@@ -1549,6 +1556,7 @@ async function resetAllSubjectAnswers() {
   });
 
   saveData('jt_user_answers', state.userAnswers);
+  saveData('jt_identification_inputs', state.identificationInputs);
   if (alsoDeleteWeak) {
     saveData('jt_group_mistakes_local', state.groupMistakes);
     if (state.practiceFilter === 'weak') {
@@ -1733,6 +1741,14 @@ function initKeyboardShortcuts() {
 
     if (e.key === 'Enter' || code === 'enter') {
       e.preventDefault();
+      if (state.identificationMode) {
+        const questions = getFilteredPracticeQuestions();
+        const q = questions && questions[state.currentIndex];
+        if (q && isQuestionAnsweredInPool(q) && Date.now() - lastAnswerSelectTime >= 150) {
+          nextQuestion();
+          return;
+        }
+      }
       if (activeEl && (activeEl.tagName === 'BUTTON' || activeEl.tagName === 'A')) {
         activeEl.blur();
       }
@@ -1799,15 +1815,20 @@ function initKeyboardShortcuts() {
     activePressedKeys.delete(code);
 
     if (e.key === ' ' || e.key === 'Spacebar' || key === 'space' || code === 'space') {
-      e.preventDefault();
-      if (document.activeElement && typeof document.activeElement.blur === 'function') {
-        document.activeElement.blur();
+      const ae = document.activeElement;
+      const isTypingField = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'MATH-FIELD' || ae.isContentEditable);
+      if (!isTypingField) {
+        e.preventDefault();
+        if (ae && typeof ae.blur === 'function') {
+          ae.blur();
+        }
       }
     }
   });
 }
 
 function triggerOptionSelection(displayedIdx) {
+  if (state.identificationMode) return;
   const questions = getFilteredPracticeQuestions();
   const q = questions[state.currentIndex];
   if (!q || !q.options) return;
@@ -1950,6 +1971,7 @@ function switchSubject(subjectKey) {
   state.randomSequence = [];
   state.randomSequencePos = 0;
   state.sessionPoolAnswers = {};
+  state.sessionPoolIdentificationInputs = {};
   saveCurrentIndex();
   hideNotesSection();
 
@@ -2195,6 +2217,16 @@ function loadStoredData() {
     const savedRandom = localStorage.getItem('jt_random_mode');
     if (savedRandom !== null) {
       state.randomMode = savedRandom === 'true';
+    }
+
+    const savedIdMode = localStorage.getItem('jt_identification_mode');
+    if (savedIdMode !== null) {
+      state.identificationMode = savedIdMode === 'true';
+    }
+    const savedIdInputs = localStorage.getItem('jt_identification_inputs');
+    if (savedIdInputs) {
+      const parsed = JSON.parse(savedIdInputs);
+      if (parsed && typeof parsed === 'object') state.identificationInputs = parsed;
     }
 
     const savedMastered = localStorage.getItem('jt_formulas_mastered');
@@ -3397,9 +3429,12 @@ function resetPoolAnswersAndReshuffle(questions) {
     const key = `${state.currentSubject}_q${q.id}`;
     delete state.userAnswers[key];
     delete state.sessionPoolAnswers[key];
+    delete state.identificationInputs[key];
+    delete state.sessionPoolIdentificationInputs[key];
     delete state.shuffledOptionsMap[key];
   });
   saveData('jt_user_answers', state.userAnswers);
+  saveData('jt_identification_inputs', state.identificationInputs);
 }
 
 function showPoolResetPrompt(message) {
@@ -3517,6 +3552,103 @@ function generateRandomSequence(questions) {
   state.randomSequencePos = 0;
 }
 
+function updateIdentificationButtonUI() {
+  const btn = document.getElementById('btn-toggle-identification');
+  if (!btn) return;
+  btn.classList.toggle('active', !!state.identificationMode);
+  btn.setAttribute('aria-pressed', state.identificationMode ? 'true' : 'false');
+  btn.title = state.identificationMode
+    ? 'Identification Mode: ON (Click for Multiple Choice)'
+    : 'Identification Mode: OFF (Click to type answers)';
+}
+
+function toggleIdentificationMode() {
+  state.identificationMode = !state.identificationMode;
+  try {
+    localStorage.setItem('jt_identification_mode', state.identificationMode ? 'true' : 'false');
+  } catch (e) {}
+  if (state.identificationMode && state.isSpeaking) {
+    stopNarration(false);
+  }
+  updateIdentificationButtonUI();
+  updateNarrationUI();
+  renderCurrentPracticeQuestion();
+  showIdentificationModeToast(state.identificationMode);
+}
+
+let _randomToastTimeoutId = null;
+function showIdentificationModeToast(isEnabled) {
+  let toast = document.getElementById('random-mode-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'random-mode-toast';
+    toast.className = 'random-mode-toast';
+    document.body.appendChild(toast);
+  }
+
+  if (_randomToastTimeoutId) clearTimeout(_randomToastTimeoutId);
+
+  if (isEnabled) {
+    toast.innerHTML = '<i class="fa-solid fa-keyboard" style="color: var(--accent-primary, #ff8c00);"></i> Identification Mode: Enabled';
+  } else {
+    toast.innerHTML = '<i class="fa-solid fa-list-ul" style="color: var(--text-muted, #94a3b8);"></i> Identification Mode: Disabled';
+  }
+
+  toast.classList.remove('show');
+  void toast.offsetWidth;
+  toast.classList.add('show');
+
+  _randomToastTimeoutId = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2000);
+}
+
+function normalizeIdentificationAnswer(text) {
+  // Case-insensitive, whitespace-normalized, and dash-sensitive
+  // (standardizes Unicode dashes like en-dash/em-dash to ASCII '-' so keyboard '-' matches, while still requiring dashes)
+  return String(text || '')
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+
+function submitIdentificationAnswer(key, rawInput) {
+  const questions = getFilteredPracticeQuestions();
+  const q = questions[state.currentIndex];
+  if (!q) return;
+
+  const isAlreadyAnswered = state.practiceFilter === 'weak'
+    ? (state.sessionPoolAnswers[key] !== undefined)
+    : (state.userAnswers[key] !== undefined);
+  if (isAlreadyAnswered) {
+    nextQuestion();
+    return;
+  }
+
+  const trimmed = (rawInput || '').trim();
+  if (!trimmed) {
+    const inputEl = document.getElementById('identification-answer-input');
+    if (inputEl) inputEl.focus();
+    return;
+  }
+
+  const correctText = cleanOptionText((q.options && q.options[q.answer]) || '');
+  const isCorrect = normalizeIdentificationAnswer(trimmed) === normalizeIdentificationAnswer(correctText);
+
+  if (state.practiceFilter === 'weak') {
+    state.sessionPoolIdentificationInputs[key] = trimmed;
+  } else {
+    state.identificationInputs[key] = trimmed;
+    try {
+      localStorage.setItem('jt_identification_inputs', JSON.stringify(state.identificationInputs));
+    } catch (e) {}
+  }
+
+  // Record in standard answer state (-1 when incorrect, q.answer when correct)
+  selectPracticeAnswer(key, isCorrect ? q.answer : -1, { skipChangeGuard: true });
+}
+
 function toggleRandomMode() {
   state.randomMode = !state.randomMode;
   localStorage.setItem('jt_random_mode', state.randomMode);
@@ -3538,7 +3670,6 @@ function toggleRandomMode() {
   showRandomModeToast(state.randomMode);
 }
 
-let _randomToastTimeoutId = null;
 function showRandomModeToast(isEnabled) {
   let toast = document.getElementById('random-mode-toast');
   if (!toast) {
@@ -3650,12 +3781,9 @@ function renderCurrentPracticeQuestion() {
     }
   }
 
-  // Options Grid with Jumbled Lettering
+  // Options Grid with Jumbled Lettering (or Identification Input Box)
   if (optionsContainer) {
     optionsContainer.innerHTML = '';
-    const shouldLockChoices = Boolean(state.narrationActive && state.narrationDelayChoices && !isAnswered);
-    state.choicesLockedByNarration = shouldLockChoices;
-    optionsContainer.classList.toggle('choices-narration-locked', shouldLockChoices);
 
     // Determine chosen index based on active pool filter
     let chosenIndex;
@@ -3666,7 +3794,66 @@ function renderCurrentPracticeQuestion() {
     }
 
     const isAnswered = chosenIndex !== undefined;
-    const shuffledOpts = getShuffledOptionsForQuestion(key, q);
+
+    const shouldLockChoices = Boolean(!state.identificationMode && state.narrationActive && state.narrationDelayChoices && !isAnswered);
+    state.choicesLockedByNarration = shouldLockChoices;
+    optionsContainer.classList.toggle('choices-narration-locked', shouldLockChoices);
+    optionsContainer.classList.toggle('identification-mode-container', !!state.identificationMode);
+
+    if (state.identificationMode) {
+      const correctText = cleanOptionText((q.options && q.options[q.answer]) || '');
+      let savedTyped = '';
+      if (isAnswered) {
+        savedTyped = state.practiceFilter === 'weak'
+          ? (state.sessionPoolIdentificationInputs[key] || '')
+          : (state.identificationInputs[key] || '');
+        if (!savedTyped && chosenIndex >= 0 && q.options && q.options[chosenIndex] !== undefined) {
+          savedTyped = cleanOptionText(q.options[chosenIndex]);
+        }
+      }
+      const isCorrect = isAnswered && chosenIndex === q.answer;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'identification-input-wrap';
+      wrap.innerHTML = `
+        <div class="identification-input-row">
+          <input type="text" id="identification-answer-input" class="identification-input ${isAnswered ? (isCorrect ? 'correct' : 'incorrect') : ''}" placeholder="Type your answer..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" ${isAnswered ? 'disabled' : ''} />
+          <button type="button" id="identification-submit-btn" class="identification-submit-btn">${isAnswered ? 'Next →' : 'Check'}</button>
+        </div>
+        ${isAnswered ? `<div class="identification-feedback ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? '<i class="fa-solid fa-circle-check"></i> Correct!' : `<i class="fa-solid fa-circle-xmark"></i> Correct answer: <strong>${formatMathTypography(escapeHTML(correctText))}</strong>`}</div>` : ''}
+      `;
+      optionsContainer.appendChild(wrap);
+
+      const inputEl = wrap.querySelector('#identification-answer-input');
+      const submitBtn = wrap.querySelector('#identification-submit-btn');
+      if (inputEl) {
+        inputEl.value = savedTyped;
+        inputEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            e.stopPropagation();
+            if (isAnswered) {
+              nextQuestion();
+            } else {
+              submitIdentificationAnswer(key, inputEl.value);
+            }
+          }
+        });
+        if (!isAnswered && window.innerWidth > 768) {
+          requestAnimationFrame(() => inputEl.focus());
+        }
+      }
+      if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+          if (isAnswered) {
+            nextQuestion();
+          } else if (inputEl) {
+            submitIdentificationAnswer(key, inputEl.value);
+          }
+        });
+      }
+    } else {
+      const shuffledOpts = getShuffledOptionsForQuestion(key, q);
 
     if (shuffledOpts && Array.isArray(shuffledOpts)) {
       const rowCount = Math.max(1, Math.ceil(shuffledOpts.length / 2));
@@ -3719,6 +3906,7 @@ function renderCurrentPracticeQuestion() {
         btn.onclick = () => selectPracticeAnswer(key, origIdx);
         optionsContainer.appendChild(btn);
       });
+    }
     }
 
     // Solution & Explanation text inside Notes drawer
@@ -3840,7 +4028,7 @@ function revealCurrentSolution() {
 let lastAnswerSelectTime = 0;
 let lastQuestionChangeTime = 0;
 
-function selectPracticeAnswer(key, optionIdx) {
+function selectPracticeAnswer(key, optionIdx, opts = {}) {
   stopNarration(false);
 
   // If already answered, pressing an option button again advances to the Next Question!
@@ -3861,12 +4049,12 @@ function selectPracticeAnswer(key, optionIdx) {
   }
 
   // 1-second buffer after changing questions to prevent accidental instant answers
-  if (Date.now() - lastQuestionChangeTime < 1000) {
+  if (!opts.skipChangeGuard && Date.now() - lastQuestionChangeTime < 1000) {
     return;
   }
 
   // Block answering while narration is still reading the question
-  if (state.choicesLockedByNarration) {
+  if (!state.identificationMode && state.choicesLockedByNarration) {
     return;
   }
 
@@ -3924,8 +4112,11 @@ function resetCurrentQuestionState() {
 
   delete state.userAnswers[key];
   delete state.sessionPoolAnswers[key];
+  delete state.identificationInputs[key];
+  delete state.sessionPoolIdentificationInputs[key];
   delete state.shuffledOptionsMap[key]; // Clear cached jumbled options to reshuffle on reset
   saveData('jt_user_answers', state.userAnswers);
+  saveData('jt_identification_inputs', state.identificationInputs);
   renderCurrentPracticeQuestion();
   updateStats();
 }
@@ -4931,23 +5122,26 @@ function narrateCurrentPracticeQuestion() {
   // Solid pause after reading question before starting choices
   let script = cleanQ + '. ... ... ';
 
-  if (shuffledOpts && Array.isArray(shuffledOpts) && shuffledOpts.length > 0) {
-    shuffledOpts.forEach((optObj, idx) => {
-      const letter = String.fromCharCode(65 + idx);
-      const cleanOpt = prepareTextForSpeech(optObj.text || '');
-      const startPos = script.length;
-      optPositions.push({ letter, startPos });
-      // Distinct pause between letter and text, plus a solid half-second pause after each choice
-      script += `${letter}. ... ${cleanOpt}. ... ... `;
-    });
-  } else if (Array.isArray(q.options)) {
-    q.options.forEach((opt, idx) => {
-      const letter = String.fromCharCode(65 + idx);
-      const cleanOpt = prepareTextForSpeech(opt || '');
-      const startPos = script.length;
-      optPositions.push({ letter, startPos });
-      script += `${letter}. ... ${cleanOpt}. ... ... `;
-    });
+  // In Identification Mode, only narrate the question so choices are not spoiled
+  if (!state.identificationMode) {
+    if (shuffledOpts && Array.isArray(shuffledOpts) && shuffledOpts.length > 0) {
+      shuffledOpts.forEach((optObj, idx) => {
+        const letter = String.fromCharCode(65 + idx);
+        const cleanOpt = prepareTextForSpeech(optObj.text || '');
+        const startPos = script.length;
+        optPositions.push({ letter, startPos });
+        // Distinct pause between letter and text, plus a solid half-second pause after each choice
+        script += `${letter}. ... ${cleanOpt}. ... ... `;
+      });
+    } else if (Array.isArray(q.options)) {
+      q.options.forEach((opt, idx) => {
+        const letter = String.fromCharCode(65 + idx);
+        const cleanOpt = prepareTextForSpeech(opt || '');
+        const startPos = script.length;
+        optPositions.push({ letter, startPos });
+        script += `${letter}. ... ${cleanOpt}. ... ... `;
+      });
+    }
   }
 
   const fullScript = script;
@@ -5051,7 +5245,7 @@ function updateNarrationUI() {
   const delayBtn = document.getElementById('btn-narration-delay-choices');
   const delayIcon = document.getElementById('narration-delay-icon');
   if (delayBtn) {
-    delayBtn.style.display = state.narrationActive ? 'inline-flex' : 'none';
+    delayBtn.style.display = (state.narrationActive && !state.identificationMode) ? 'inline-flex' : 'none';
     delayBtn.classList.toggle('active', !!state.narrationDelayChoices);
     delayBtn.title = state.narrationDelayChoices
       ? 'Reveal choices after reading question: ON (Click to turn OFF)'
