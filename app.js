@@ -3560,10 +3560,11 @@ const IDENTIFICATION_STOP_WORDS = new Set([
 
 function normalizeIdentificationAnswer(text) {
   // Case-sensitive, whitespace-normalized, and dash-sensitive
-  // (standardizes Unicode dashes to ASCII '-' and Unicode '×' to ASCII 'x' so keyboard characters match)
+  // (standardizes Unicode dashes to '-', '×' to 'x', and curly apostrophes to "'" so standard/mobile keyboards match)
   return String(text || '')
     .replace(/[\u2010-\u2015\u2212]/g, '-')
     .replace(/\u00d7/g, 'x')
+    .replace(/[\u2018\u2019]/g, "'")
     .trim()
     .replace(/\s+/g, ' ');
 }
