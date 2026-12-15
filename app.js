@@ -1613,6 +1613,24 @@ function initKeyboardShortcuts() {
   document.addEventListener('keydown', (e) => {
     const activeEl = document.activeElement;
 
+    // Ctrl + Space toggles Hint (works even while typing in the Identification input box)
+    const isSpaceKey = e.key === ' ' || e.key === 'Spacebar' || e.code === 'Space';
+    if (e.ctrlKey && !e.altKey && !e.metaKey && isSpaceKey) {
+      const modal = document.getElementById('app-confirm-modal');
+      if (modal && modal.classList.contains('open')) return;
+      if (state.currentMode === 'practice') {
+        e.preventDefault();
+        if (e.repeat) return;
+        toggleNotesSection(e);
+        return;
+      } else if (state.currentMode === 'formulas') {
+        e.preventDefault();
+        if (e.repeat) return;
+        toggleFormulaHint();
+        return;
+      }
+    }
+
     // In Formulas Mode: if typing in the formula input or math-field, Enter checks the formula!
     if (activeEl && (activeEl.id === 'fq-formula-input' || activeEl.id === 'fq-math-field' || activeEl.tagName === 'MATH-FIELD')) {
       if (e.key === 'Enter') {
@@ -1666,7 +1684,7 @@ function initKeyboardShortcuts() {
       } else if (e.key === 'ArrowLeft' || fCode === 'arrowleft') {
         e.preventDefault();
         prevFormula();
-      } else if (e.key === ' ' || fKey === 'space' || fCode === 'space' || fKey === 'h') {
+      } else if (fKey === 'h') {
         e.preventDefault();
         toggleFormulaHint();
       } else if (fKey === 'c') {
@@ -1783,13 +1801,6 @@ function initKeyboardShortcuts() {
     } else if (e.key === 'Delete' || code === 'delete' || e.key === 'Del') {
       e.preventDefault();
       resetAllSubjectAnswers();
-      return;
-    } else if (e.key === ' ' || e.key === 'Spacebar' || key === 'space' || code === 'space') {
-      e.preventDefault();
-      if (activeEl && typeof activeEl.blur === 'function') {
-        activeEl.blur();
-      }
-      toggleNotesSection(e);
       return;
     } else if (e.key === '\\' || key === '\\' || code === 'backslash') {
       e.preventDefault();
