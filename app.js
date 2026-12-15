@@ -3618,6 +3618,35 @@ function isIdentificationSentenceAnswer(correctText, q) {
   return wordTokens.length >= 4;
 }
 
+function matchesCaseSensitiveOrTitleCase(input, target) {
+  if (input === target) return true;
+  if (input.length !== target.length) return false;
+  if (input.toLowerCase() !== target.toLowerCase()) return false;
+
+  for (let i = 0; i < target.length; i++) {
+    const tc = target[i];
+    const ic = input[i];
+    if (ic === tc) continue;
+
+    // Allow capitalizing the first letter of lowercase words/hyphen-parts (Title Case),
+    // e.g. "Crawler-Based Search Engine" for "Crawler-based search engine",
+    // while strictly enforcing every required uppercase letter and mid-word casing.
+    const isTargetLower = tc >= 'a' && tc <= 'z';
+    const isInputUpper = ic >= 'A' && ic <= 'Z';
+    const prev = i === 0 ? '' : target[i - 1];
+    const isWordStart = i === 0 || /[\s\-(\/"“']/.test(prev);
+
+    if (isTargetLower && isInputUpper && isWordStart) {
+      const next = i + 1 < target.length ? target[i + 1] : '';
+      if (next >= 'A' && next <= 'Z') return false; // Preserve stylized words like "oNLine"
+      continue;
+    }
+
+    return false;
+  }
+  return true;
+}
+
 function evaluateIdentificationAnswer(rawInput, correctText, q) {
   const normInput = normalizeIdentificationAnswer(rawInput);
   const normCorrect = normalizeIdentificationAnswer(correctText);
@@ -3625,26 +3654,26 @@ function evaluateIdentificationAnswer(rawInput, correctText, q) {
     return { isCorrect: false, matchedByKeyword: false };
   }
 
-  // 1. Exact full-answer match (case-sensitive, dash-sensitive; tolerant of optional literal quotes like "Deskilling")
-  if (normInput === normCorrect) {
+  // 1. Exact full-answer match (case-sensitive + Title Case tolerant, dash-sensitive; tolerant of optional literal quotes like "Deskilling")
+  if (matchesCaseSensitiveOrTitleCase(normInput, normCorrect)) {
     return { isCorrect: true, matchedByKeyword: false };
   }
   const stripQuotes = (s) => s.replace(/["“”]/g, '').replace(/\s+/g, ' ').trim();
-  if (stripQuotes(normInput) === stripQuotes(normCorrect)) {
+  if (matchesCaseSensitiveOrTitleCase(stripQuotes(normInput), stripQuotes(normCorrect))) {
     return { isCorrect: true, matchedByKeyword: false };
   }
 
-  // 1b. Explicit accepted alternate answers on the question (case-sensitive, dash-sensitive)
+  // 1b. Explicit accepted alternate answers on the question (case-sensitive + Title Case tolerant, dash-sensitive)
   if (q && Array.isArray(q.acceptedAnswers)) {
     for (const alt of q.acceptedAnswers) {
       const normAlt = normalizeIdentificationAnswer(alt);
-      if (normAlt && (normInput === normAlt || stripQuotes(normInput) === stripQuotes(normAlt))) {
+      if (normAlt && (matchesCaseSensitiveOrTitleCase(normInput, normAlt) || matchesCaseSensitiveOrTitleCase(stripQuotes(normInput), stripQuotes(normAlt)))) {
         return { isCorrect: true, matchedByKeyword: false };
       }
     }
   }
 
-  // 2. For non-name sentence answers: accept a single meaningful word from the sentence (case-sensitive, dash-sensitive)
+  // 2. For non-name sentence answers: accept a single meaningful word from the sentence (case-sensitive + Title Case tolerant, dash-sensitive)
   if (isIdentificationSentenceAnswer(correctText, q)) {
     const inputParts = normInput.split(/\s+/).filter(Boolean);
     if (inputParts.length === 1) {
@@ -3654,7 +3683,7 @@ function evaluateIdentificationAnswer(rawInput, correctText, q) {
           .split(/\s+/)
           .map(stripIdentificationTokenPunct)
           .filter(Boolean);
-        if (answerWords.includes(candidate)) {
+        if (answerWords.some(w => matchesCaseSensitiveOrTitleCase(candidate, w))) {
           return { isCorrect: true, matchedByKeyword: true };
         }
       }
