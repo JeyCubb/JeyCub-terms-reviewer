@@ -6107,6 +6107,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Income tax tables"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Table of logarithms"
+                  ],
                   "extraDistractors": [
                         "Slide rule",
                         "Punched cards"
@@ -6141,6 +6144,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Income tax tables"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Tablets"
+                  ],
                   "extraDistractors": [
                         "Slide rule",
                         "Punched cards"
@@ -6471,6 +6477,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "COBOL"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Time-Sharing System"
+                  ],
                   "extraDistractors": [
                         "BASIC",
                         "NLS (oNLine System)",
@@ -6568,6 +6577,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Vacuum tube"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Microprocessors"
+                  ],
                   "extraDistractors": [
                         "Computer mouse",
                         "Bitmapped display"
@@ -6770,6 +6782,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Typewriter"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Advanced Research Projects Agency Network"
+                  ],
                   "extraDistractors": [
                         "Teletype",
                         "Radio",
@@ -7083,6 +7098,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Spiders"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Crawler-based search engines"
+                  ],
                   "extraDistractors": [
                         "Graphical User Interface (GUI)",
                         "TCP/IP protocol suite",
@@ -7137,6 +7155,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Tables of logarithms"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Income tax table"
+                  ],
                   "extraDistractors": [
                         "Slide rule",
                         "Punched cards"
@@ -7230,6 +7251,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Human-powered search engine"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Spider"
+                  ],
                   "extraDistractors": [
                         "Graphical User Interface (GUI)",
                         "TCP/IP protocol suite",
@@ -7429,6 +7453,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Slide rule"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Punched card"
+                  ],
                   "extraDistractors": [
                         "Tables of logarithms",
                         "Income tax tables"
@@ -7521,6 +7548,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Microprocessor"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Vacuum tubes"
+                  ],
                   "extraDistractors": [
                         "Bitmapped display",
                         "Punched cards"
@@ -7836,6 +7866,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Hypertext"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Human-powered search engines"
+                  ],
                   "extraDistractors": [
                         "Graphical User Interface (GUI)",
                         "TCP/IP protocol suite",
