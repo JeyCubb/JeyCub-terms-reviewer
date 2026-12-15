@@ -37,7 +37,7 @@ if (typeof history !== 'undefined' && 'scrollRestoration' in history) {
 let state = {
   currentSubject: 'control_engineering', // 'control_engineering', 'basic_electronics', 'fluid_mechanics', 'deformable_bodies', 'heat_transfer', 'ac_dc_machinery'
   currentMode: 'practice', // 'practice', 'all'
-  practiceFilter: 'all', // 'all', 'weak', 'bookmarked'
+  practiceFilter: 'all', // 'all', 'weak'
   currentIndex: 0,
   randomMode: true,
   randomSequence: [], // Array of question indices in randomized alignment order
@@ -49,16 +49,15 @@ let state = {
   sessionPoolIdentificationInputs: {},
   shuffledOptionsMap: {}, // Cache jumbled options per question key
   userAnswers: {}, // Master answers for All Questions mode
-  sessionPoolAnswers: {}, // Transient answers for Weak / Bookmarked practice sessions
+  sessionPoolAnswers: {}, // Transient answers for Weak practice sessions
   weakSessionResolved: new Set(), // Questions answered correctly in Weak mode (kept during session for arrow nav, removed on refresh)
-  bookmarks: new Set(), // Shared class bookmarks (synced globally in Firebase for all users)
   liveNotes: {}, // { "subject_qId": [{ id, name, text, date, firebaseKey }] }
   groupMistakes: {}, // { "subject_qId": mistakeCount } shared class weak memory (synced globally)
   notesOpen: false,
   narrationActive: false, // Auto-narrate on next/previous
   isSpeaking: false,      // Currently synthesizing speech
   
-  // Firebase Database Handle for notes, shared bookmarks & group mistakes
+  // Firebase Database Handle for notes & group mistakes
   firebaseDb: null,
   activeLiveListenerRef: null,
 
@@ -76,9 +75,7 @@ let state = {
   }
 };
 
-let toastTimeoutId = null;
-
-// Free Public Firebase Config for shared notes, shared bookmarks & group mistakes compilation
+// Free Public Firebase Config for shared notes & group mistakes compilation
 const DEFAULT_FIREBASE_CONFIG = {
   databaseURL: "https://fluid-mechanics-reviewer-default-rtdb.firebaseio.com"
 };
@@ -481,7 +478,7 @@ function getActiveSubjectInfo() {
   return data[state.currentSubject] || { title: 'Basic Electronics', chapter: '' };
 }
 
-/* Returns practice questions filtered by shared class pools (All, Weak, Bookmarked) */
+/* Returns practice questions filtered by shared class pools (All, Weak) */
 function getFilteredPracticeQuestions() {
   const allQs = getActiveQuestions();
   if (state.practiceFilter === 'weak') {
@@ -582,7 +579,7 @@ function changePracticeFilter(filterVal) {
 
   updatePoolButtonTitle();
 
-  // Reset transient pool session answers so Weak and Bookmarked pools present questions fresh & unanswered
+  // Reset transient pool session answers so Weak pool presents questions fresh & unanswered
   if (filterVal === 'weak') {
     state.sessionPoolAnswers = {};
     state.sessionPoolIdentificationInputs = {};
@@ -1597,7 +1594,7 @@ async function resetAllSubjectAnswers() {
 }
 
 /* ==========================================================================
-   Keyboard Shortcuts for PC Navigation, Answers, Hints & Bookmarks
+   Keyboard Shortcuts for PC Navigation, Answers & Hints
    ========================================================================== */
 
 let activePressedKeys = new Set();
@@ -1650,7 +1647,7 @@ function initKeyboardShortcuts() {
       return;
     }
 
-    // Auto-blur select dropdowns if they currently hold focus when pressing arrow keys, Space, or Backslash
+    // Auto-blur select dropdowns if they currently hold focus when pressing shortcuts
     if (activeEl && activeEl.tagName === 'SELECT') {
       activeEl.blur();
     }
@@ -1801,10 +1798,6 @@ function initKeyboardShortcuts() {
     } else if (e.key === 'Delete' || code === 'delete' || e.key === 'Del') {
       e.preventDefault();
       resetAllSubjectAnswers();
-      return;
-    } else if (e.key === '\\' || key === '\\' || code === 'backslash') {
-      e.preventDefault();
-      toggleBookmarkCurrent(true); // Pass true to trigger toast notification!
       return;
     } else if (e.key === 'ArrowRight' || code === 'arrowright') {
       e.preventDefault();
@@ -1974,7 +1967,7 @@ function updateSubjectUI() {
       filterSelect.appendChild(opt);
     });
 
-    // 3. Shared Weak & Bookmarked pools
+    // 3. Shared Weak pool
     const optWeak = document.createElement('option');
     optWeak.value = 'weak';
     optWeak.textContent = '⚠️ Weak Questions';
@@ -2036,7 +2029,7 @@ function switchSubject(subjectKey) {
 }
 
 /* ==========================================================================
-   Firebase Realtime Shared Bookmarks, Notes & Group Mistakes Compilation
+   Firebase Realtime Notes & Group Mistakes Compilation
    ========================================================================== */
 
 function initFirebase() {
@@ -2048,7 +2041,6 @@ function initFirebase() {
       state.firebaseDb = firebase.database();
       subscribeLiveNotesCurrent();
       subscribeGroupMistakes();
-      subscribeSharedBookmarks();
     }
   } catch (e) {
     console.warn('Firebase sync not available, using local storage fallback:', e);
@@ -2075,32 +2067,6 @@ function subscribeGroupMistakes() {
   }
 }
 
-/* Shared class bookmarks synced in Realtime for all users */
-function subscribeSharedBookmarks() {
-  if (!state.firebaseDb) return;
-  try {
-    const ref = state.firebaseDb.ref('shared_bookmarks');
-    ref.on('value', snapshot => {
-      const data = snapshot.val();
-      const newSet = new Set();
-      if (data && typeof data === 'object') {
-        Object.keys(data).forEach(key => {
-          if (data[key]) newSet.add(key);
-        });
-      }
-      state.bookmarks = newSet;
-      saveData('jt_bookmarks', Array.from(state.bookmarks));
-      renderCurrentPracticeQuestion();
-      updateStats();
-      if (state.currentMode === 'all') {
-        filterAllQuestions();
-      }
-    });
-  } catch (e) {
-    console.warn('Shared bookmarks sync exception:', e);
-  }
-}
-
 /* Record a mistake globally to build the shared class weak pool */
 function recordGroupMistake(key) {
   if (!state.groupMistakes[key]) state.groupMistakes[key] = 0;
@@ -2114,70 +2080,6 @@ function recordGroupMistake(key) {
       console.warn("Error recording group mistake in Firebase:", e);
     }
   }
-}
-
-/* Toggle shared class bookmark globally in Realtime */
-function toggleBookmarkCurrent(triggeredViaKeyboard = false) {
-  const questions = getFilteredPracticeQuestions();
-  if (!questions[state.currentIndex]) return;
-  const qId = questions[state.currentIndex].id;
-  const key = `${state.currentSubject}_q${qId}`;
-
-  const wasBookmarked = state.bookmarks.has(key);
-  if (wasBookmarked) {
-    state.bookmarks.delete(key);
-  } else {
-    state.bookmarks.add(key);
-  }
-
-  saveData('jt_bookmarks', Array.from(state.bookmarks));
-
-  // Realtime Firebase sync across all users for shared class bookmarks
-  if (state.firebaseDb) {
-    try {
-      state.firebaseDb.ref(`shared_bookmarks/${key}`).set(wasBookmarked ? null : true);
-    } catch (e) {
-      console.warn("Error setting shared bookmark in Firebase:", e);
-    }
-  }
-
-  // Show tiny toast notification ONLY when triggered via Backslash (\) keyboard shortcut!
-  if (triggeredViaKeyboard) {
-    showBookmarkToast(!wasBookmarked);
-  }
-
-  renderCurrentPracticeQuestion();
-  updateStats();
-  if (state.currentMode === 'all') {
-    filterAllQuestions();
-  }
-}
-
-function showBookmarkToast(isBookmarked) {
-  let toast = document.getElementById('bookmark-toast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'bookmark-toast';
-    toast.className = 'bookmark-toast';
-    document.body.appendChild(toast);
-  }
-
-  if (toastTimeoutId) clearTimeout(toastTimeoutId);
-
-  if (isBookmarked) {
-    toast.innerHTML = `<i class="fa-solid fa-star gold-text"></i> Added to Class Bookmarks!`;
-  } else {
-    toast.innerHTML = `<i class="fa-regular fa-star"></i> Removed from Bookmarks`;
-  }
-
-  // Force browser animation reflow
-  toast.classList.remove('show');
-  void toast.offsetWidth;
-  toast.classList.add('show');
-
-  toastTimeoutId = setTimeout(() => {
-    toast.classList.remove('show');
-  }, 2000);
 }
 
 /* ==========================================================================
@@ -2232,12 +2134,6 @@ function loadStoredData() {
     if (savedAnswers) {
       const parsed = JSON.parse(savedAnswers);
       if (parsed && typeof parsed === 'object') state.userAnswers = parsed;
-    }
-
-    const savedBookmarks = localStorage.getItem('jt_bookmarks');
-    if (savedBookmarks) {
-      const parsed = JSON.parse(savedBookmarks);
-      if (Array.isArray(parsed)) state.bookmarks = new Set(parsed);
     }
 
     const savedLive = localStorage.getItem('jt_live_notes_local');
@@ -3530,17 +3426,21 @@ function confirmPoolReset() {
     narrateCurrentPracticeQuestion();
   }
 
-  let toast = document.getElementById('bookmark-toast');
-  if (toast) {
-    if (toastTimeoutId) clearTimeout(toastTimeoutId);
-    toast.innerHTML = `<i class="fa-solid fa-rotate-right" style="color: var(--accent-primary);"></i> Pool reset! Starting fresh cycle.`;
-    toast.classList.remove('show');
-    void toast.offsetWidth;
-    toast.classList.add('show');
-    toastTimeoutId = setTimeout(() => {
-      toast.classList.remove('show');
-    }, 2000);
+  let toast = document.getElementById('random-mode-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'random-mode-toast';
+    toast.className = 'random-mode-toast';
+    document.body.appendChild(toast);
   }
+  if (_randomToastTimeoutId) clearTimeout(_randomToastTimeoutId);
+  toast.innerHTML = `<i class="fa-solid fa-rotate-right" style="color: var(--accent-primary);"></i> Pool reset! Starting fresh cycle.`;
+  toast.classList.remove('show');
+  void toast.offsetWidth;
+  toast.classList.add('show');
+  _randomToastTimeoutId = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2000);
 }
 
 function dismissPoolResetPrompt() {
@@ -4669,7 +4569,6 @@ function filterAllQuestions() {
 
   questions.forEach(q => {
     const key = `${state.currentSubject}_q${q.id}`;
-    const isBookmarked = state.bookmarks.has(key);
     const userAnswer = state.userAnswers[key];
     const isAnswered = userAnswer !== undefined;
     const isCorrect = isAnswered && userAnswer === q.answer;
@@ -4724,11 +4623,9 @@ function updateStats() {
   const total = questions.length;
   let correct = 0;
   let incorrect = 0;
-  let bookmarksCount = 0;
 
   questions.forEach(q => {
     const key = `${state.currentSubject}_q${q.id}`;
-    if (state.bookmarks.has(key)) bookmarksCount++;
 
     const ans = state.userAnswers[key];
     if (ans !== undefined) {
@@ -4751,9 +4648,6 @@ function updateStats() {
 
   const statAccuracy = document.getElementById('stat-accuracy');
   if (statAccuracy) statAccuracy.textContent = `${accuracy}%`;
-
-  const statBookmarks = document.getElementById('stat-bookmarks');
-  if (statBookmarks) statBookmarks.textContent = bookmarksCount;
 }
 
 function escapeHTML(str) {

@@ -156,62 +156,6 @@ body {
   padding-bottom: 0;
 }
 
-/* Tiny Floating Toast Notification Positioned at Bottom Center */
-
-.bookmark-toast {
-
-  position: fixed;
-
-  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
-
-  left: 50%;
-
-  transform: translateX(-50%) translateY(18px);
-
-  background: #1c1511;
-
-  border: 1.5px solid var(--color-warning);
-
-  color: #ffffff;
-
-  padding: 0.65rem 1.35rem;
-
-  border-radius: var(--radius-full);
-
-  font-size: 0.9rem;
-
-  font-weight: 700;
-
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(245, 158, 11, 0.3);
-
-  z-index: 999999;
-
-  opacity: 0;
-
-  visibility: hidden;
-
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-
-  pointer-events: none;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 0.6rem;
-
-}
-
-.bookmark-toast.show {
-
-  opacity: 1 !important;
-
-  visibility: visible !important;
-
-  transform: translateX(-50%) translateY(0) !important;
-
-}
-
 /* Random Mode Floating Notification Toast */
 .random-mode-toast {
   position: fixed;
@@ -2016,54 +1960,6 @@ button.brand-nav-btn.brand-nav-trigger[aria-expanded="true"] {
   font-size: 0.85rem;
 }
 
-.bookmark-btn {
-
-  background: transparent;
-
-  border: 1px solid var(--border-color);
-
-  color: var(--text-secondary);
-
-  padding: 0.4rem 0.85rem;
-
-  border-radius: var(--radius-full);
-
-  font-size: 0.85rem;
-
-  font-weight: 600;
-
-  cursor: pointer;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 0.4rem;
-
-  transition: var(--transition);
-
-}
-
-.bookmark-btn:hover {
-
-  background: var(--color-warning-bg);
-
-  color: var(--color-warning);
-
-  border-color: var(--color-warning);
-
-}
-
-.bookmark-btn.active {
-
-  background: var(--color-warning-bg);
-
-  color: var(--color-warning);
-
-  border-color: var(--color-warning);
-
-}
-
 /* PC Mouse Hover Tooltips & Keyboard Shortcut Badges */
 
 @media (min-width: 641px) and (hover: hover) and (pointer: fine) {
@@ -2193,66 +2089,6 @@ button.brand-nav-btn.brand-nav-trigger[aria-expanded="true"] {
   }
 
   .notes-toggle-btn:hover::after {
-
-    opacity: 1;
-
-    visibility: visible;
-
-    transform: translateX(-50%) translateY(0);
-
-  }
-
-  /* Bookmark Button Tooltip on Desktop */
-
-  .bookmark-btn {
-
-    position: relative;
-
-  }
-
-  .bookmark-btn::after {
-
-    content: "Key: [\\]";
-
-    opacity: 0;
-
-    visibility: hidden;
-
-    transition: opacity 0.2s ease, transform 0.2s ease;
-
-    position: absolute;
-
-    top: -28px;
-
-    left: 50%;
-
-    transform: translateX(-50%) translateY(4px);
-
-    background: #120e0b;
-
-    border: 1px solid var(--color-warning);
-
-    color: var(--color-warning);
-
-    font-size: 0.72rem;
-
-    padding: 2px 8px;
-
-    border-radius: var(--radius-sm);
-
-    white-space: nowrap;
-
-    pointer-events: none;
-
-    font-weight: 700;
-
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-
-    z-index: 10;
-
-  }
-
-  .bookmark-btn:hover::after {
 
     opacity: 1;
 
