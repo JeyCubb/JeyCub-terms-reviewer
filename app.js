@@ -42,6 +42,9 @@ let state = {
   randomMode: true,
   randomSequence: [], // Array of question indices in randomized alignment order
   randomSequencePos: 0, // Current position in the randomSequence alignment
+  answerHistory: {}, // { subjectKey: [qId1, qId2, ...] } chronological order answered
+  sessionPoolAnswerHistory: [], // Transient chronological order answered in Weak pool
+  returnToUnansweredIndex: null, // Remembered unanswered question when stepping back with Previous/Left Arrow
   narrationDelayChoices: false,
   choicesLockedByNarration: false,
   identificationMode: false,
@@ -571,6 +574,7 @@ function changePracticeFilter(filterVal) {
   state.currentIndex = 0;
   state.randomSequence = [];
   state.randomSequencePos = 0;
+  state.returnToUnansweredIndex = null;
   hideNotesSection();
 
   // Blur select dropdown immediately so arrow keys navigate questions
@@ -583,6 +587,7 @@ function changePracticeFilter(filterVal) {
   if (filterVal === 'weak') {
     state.sessionPoolAnswers = {};
     state.sessionPoolIdentificationInputs = {};
+    state.sessionPoolAnswerHistory = [];
   }
 
   if (state.randomMode) {
@@ -1563,6 +1568,12 @@ async function resetAllSubjectAnswers() {
 
   saveData('jt_user_answers', state.userAnswers);
   saveData('jt_identification_inputs', state.identificationInputs);
+  if (state.answerHistory) {
+    state.answerHistory[state.currentSubject] = [];
+    saveData('jt_answer_history', state.answerHistory);
+  }
+  state.sessionPoolAnswerHistory = [];
+  state.returnToUnansweredIndex = null;
   if (alsoDeleteWeak) {
     saveData('jt_group_mistakes_local', state.groupMistakes);
     if (state.practiceFilter === 'weak') {
@@ -2014,6 +2025,8 @@ function switchSubject(subjectKey) {
   state.randomSequencePos = 0;
   state.sessionPoolAnswers = {};
   state.sessionPoolIdentificationInputs = {};
+  state.sessionPoolAnswerHistory = [];
+  state.returnToUnansweredIndex = null;
   saveCurrentIndex();
   hideNotesSection();
 
@@ -2145,6 +2158,12 @@ function loadStoredData() {
     if (savedAnswers) {
       const parsed = JSON.parse(savedAnswers);
       if (parsed && typeof parsed === 'object') state.userAnswers = parsed;
+    }
+
+    const savedAnswerHistory = localStorage.getItem('jt_answer_history');
+    if (savedAnswerHistory) {
+      const parsed = JSON.parse(savedAnswerHistory);
+      if (parsed && typeof parsed === 'object') state.answerHistory = parsed;
     }
 
     const savedLive = localStorage.getItem('jt_live_notes_local');
@@ -3370,7 +3389,9 @@ function getShuffledOptionsForQuestion(key, q) {
 /* Helper to reset pool answers & reshuffle option positions */
 function resetPoolAnswersAndReshuffle(questions) {
   if (!questions) return;
+  const resetIds = new Set();
   questions.forEach(q => {
+    resetIds.add(q.id);
     const key = `${state.currentSubject}_q${q.id}`;
     delete state.userAnswers[key];
     delete state.sessionPoolAnswers[key];
@@ -3378,6 +3399,14 @@ function resetPoolAnswersAndReshuffle(questions) {
     delete state.sessionPoolIdentificationInputs[key];
     delete state.shuffledOptionsMap[key];
   });
+  if (state.answerHistory && Array.isArray(state.answerHistory[state.currentSubject])) {
+    state.answerHistory[state.currentSubject] = state.answerHistory[state.currentSubject].filter(id => !resetIds.has(id));
+    saveData('jt_answer_history', state.answerHistory);
+  }
+  if (Array.isArray(state.sessionPoolAnswerHistory)) {
+    state.sessionPoolAnswerHistory = state.sessionPoolAnswerHistory.filter(id => !resetIds.has(id));
+  }
+  state.returnToUnansweredIndex = null;
   saveData('jt_user_answers', state.userAnswers);
   saveData('jt_identification_inputs', state.identificationInputs);
 }
@@ -4200,6 +4229,25 @@ function selectPracticeAnswer(key, optionIdx, opts = {}) {
   const q = questions[state.currentIndex];
   const currentQId = q ? q.id : null;
 
+  // Record chronological answer history so Previous / Left Arrow steps back through answered questions
+  if (currentQId !== null) {
+    if (state.practiceFilter === 'weak') {
+      state.sessionPoolAnswerHistory = (state.sessionPoolAnswerHistory || []).filter(id => id !== currentQId);
+      state.sessionPoolAnswerHistory.push(currentQId);
+    } else {
+      if (!state.answerHistory || typeof state.answerHistory !== 'object') state.answerHistory = {};
+      const subjHist = Array.isArray(state.answerHistory[state.currentSubject])
+        ? state.answerHistory[state.currentSubject].filter(id => id !== currentQId)
+        : [];
+      subjHist.push(currentQId);
+      state.answerHistory[state.currentSubject] = subjHist;
+      saveData('jt_answer_history', state.answerHistory);
+    }
+    if (state.returnToUnansweredIndex === state.currentIndex) {
+      state.returnToUnansweredIndex = null;
+    }
+  }
+
   saveData('jt_user_answers', state.userAnswers);
 
   if (q && optionIdx !== q.answer) {
@@ -4245,10 +4293,47 @@ function resetCurrentQuestionState() {
   delete state.identificationInputs[key];
   delete state.sessionPoolIdentificationInputs[key];
   delete state.shuffledOptionsMap[key]; // Clear cached jumbled options to reshuffle on reset
+  if (state.answerHistory && Array.isArray(state.answerHistory[state.currentSubject])) {
+    state.answerHistory[state.currentSubject] = state.answerHistory[state.currentSubject].filter(id => id !== q.id);
+    saveData('jt_answer_history', state.answerHistory);
+  }
+  if (Array.isArray(state.sessionPoolAnswerHistory)) {
+    state.sessionPoolAnswerHistory = state.sessionPoolAnswerHistory.filter(id => id !== q.id);
+  }
   saveData('jt_user_answers', state.userAnswers);
   saveData('jt_identification_inputs', state.identificationInputs);
   renderCurrentPracticeQuestion();
   updateStats();
+}
+
+function getOrderedAnsweredIndices(questions) {
+  if (!questions || questions.length === 0) return [];
+  const idToIdx = new Map();
+  questions.forEach((q, idx) => idToIdx.set(q.id, idx));
+
+  const rawHist = state.practiceFilter === 'weak'
+    ? (state.sessionPoolAnswerHistory || [])
+    : ((state.answerHistory && state.answerHistory[state.currentSubject]) || []);
+
+  const inHistory = [];
+  const seen = new Set();
+  for (const id of rawHist) {
+    const idx = idToIdx.get(id);
+    if (idx !== undefined && !seen.has(idx) && isQuestionAnsweredInPool(questions[idx])) {
+      inHistory.push(idx);
+      seen.add(idx);
+    }
+  }
+
+  // Include any previously answered questions (recorded before history tracking) ahead of newer history
+  const preHistory = [];
+  questions.forEach((q, idx) => {
+    if (!seen.has(idx) && isQuestionAnsweredInPool(q)) {
+      preHistory.push(idx);
+    }
+  });
+
+  return [...preHistory, ...inHistory];
 }
 
 function nextQuestion() {
@@ -4263,40 +4348,64 @@ function nextQuestion() {
       generateRandomSequence(questions);
     }
 
-    const curSeqPos = state.randomSequence.indexOf(state.currentIndex);
-    if (curSeqPos !== -1) {
-      state.randomSequencePos = curSeqPos;
-    }
+    // If user stepped back to review answered questions, jump right back to their unanswered question
+    if (
+      state.returnToUnansweredIndex !== null &&
+      state.returnToUnansweredIndex >= 0 &&
+      state.returnToUnansweredIndex < questions.length &&
+      state.returnToUnansweredIndex !== state.currentIndex &&
+      !isQuestionAnsweredInPool(questions[state.returnToUnansweredIndex])
+    ) {
+      const targetIdx = state.returnToUnansweredIndex;
+      state.returnToUnansweredIndex = null;
+      const targetSeqPos = state.randomSequence.indexOf(targetIdx);
+      if (targetSeqPos !== -1) state.randomSequencePos = targetSeqPos;
+      state.currentIndex = targetIdx;
+    } else {
+      state.returnToUnansweredIndex = null;
 
-    // 1. Search ahead for the next unanswered question
-    let nextPos = -1;
-    for (let i = state.randomSequencePos + 1; i < state.randomSequence.length; i++) {
-      if (!isQuestionAnsweredInPool(questions[state.randomSequence[i]])) {
-        nextPos = i;
-        break;
+      const curSeqPos = state.randomSequence.indexOf(state.currentIndex);
+      if (curSeqPos !== -1) {
+        state.randomSequencePos = curSeqPos;
       }
-    }
 
-    // 2. If none remain ahead, wrap around to find any unanswered question earlier in the sequence
-    if (nextPos === -1) {
-      for (let i = 0; i < state.randomSequencePos; i++) {
+      // 1. Search ahead for the next unanswered question
+      let nextPos = -1;
+      for (let i = state.randomSequencePos + 1; i < state.randomSequence.length; i++) {
         if (!isQuestionAnsweredInPool(questions[state.randomSequence[i]])) {
           nextPos = i;
           break;
         }
       }
-    }
 
-    if (nextPos !== -1) {
-      state.randomSequencePos = nextPos;
-      state.currentIndex = state.randomSequence[state.randomSequencePos];
-    } else if (state.randomSequencePos < state.randomSequence.length - 1) {
-      // All questions in the pool are answered: allow stepping forward to review
-      state.randomSequencePos++;
-      state.currentIndex = state.randomSequence[state.randomSequencePos];
-    } else {
-      // Reached the end of the randomized alignment sequence with all questions answered
-      return;
+      // 2. If none remain ahead, wrap around to find any unanswered question earlier in the sequence
+      if (nextPos === -1) {
+        for (let i = 0; i < state.randomSequencePos; i++) {
+          if (!isQuestionAnsweredInPool(questions[state.randomSequence[i]])) {
+            nextPos = i;
+            break;
+          }
+        }
+      }
+
+      if (nextPos !== -1) {
+        state.randomSequencePos = nextPos;
+        state.currentIndex = state.randomSequence[state.randomSequencePos];
+      } else {
+        // All questions in the pool are answered: step forward cleanly through answered order
+        const answeredIndices = getOrderedAnsweredIndices(questions);
+        const posInAnswered = answeredIndices.indexOf(state.currentIndex);
+        if (posInAnswered !== -1 && posInAnswered < answeredIndices.length - 1) {
+          state.currentIndex = answeredIndices[posInAnswered + 1];
+          const sp = state.randomSequence.indexOf(state.currentIndex);
+          if (sp !== -1) state.randomSequencePos = sp;
+        } else if (state.randomSequencePos < state.randomSequence.length - 1) {
+          state.randomSequencePos++;
+          state.currentIndex = state.randomSequence[state.randomSequencePos];
+        } else {
+          return;
+        }
+      }
     }
   } else if (state.currentIndex < questions.length - 1) {
     state.currentIndex++;
@@ -4326,15 +4435,35 @@ function prevQuestion() {
       generateRandomSequence(questions);
     }
 
-    if (state.randomSequencePos > 0) {
+    const answeredIndices = getOrderedAnsweredIndices(questions);
+    const curIsAnswered = isQuestionAnsweredInPool(questions[state.currentIndex]);
+
+    if (answeredIndices.length > 0) {
+      if (!curIsAnswered) {
+        // Remember this unanswered question so Next brings you right back to it
+        state.returnToUnansweredIndex = state.currentIndex;
+        state.currentIndex = answeredIndices[answeredIndices.length - 1];
+      } else {
+        const posInAnswered = answeredIndices.indexOf(state.currentIndex);
+        if (posInAnswered > 0) {
+          state.currentIndex = answeredIndices[posInAnswered - 1];
+        } else {
+          // Already at the oldest previously answered question
+          return;
+        }
+      }
+      const sp = state.randomSequence.indexOf(state.currentIndex);
+      if (sp !== -1) state.randomSequencePos = sp;
+    } else if (state.randomSequencePos > 0) {
       state.randomSequencePos--;
       state.currentIndex = state.randomSequence[state.randomSequencePos];
     } else {
-      // Already at the start of the randomized alignment sequence
-      state.currentIndex = state.randomSequence[0];
+      return;
     }
   } else if (state.currentIndex > 0) {
     state.currentIndex--;
+  } else {
+    return;
   }
   lastQuestionChangeTime = Date.now();
   stopNarration(false);
