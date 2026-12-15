@@ -7174,6 +7174,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Creation of fiber-optic cables"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Discoveries in electromagnitism"
+                  ],
                   "extraDistractors": [
                         "Standardization of TCP/IP protocols",
                         "Publication of logarithm tables"
