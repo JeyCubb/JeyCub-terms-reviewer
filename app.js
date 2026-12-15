@@ -1705,6 +1705,30 @@ function initKeyboardShortcuts() {
 
     if (state.currentMode !== 'practice') return;
 
+    // If modal dialog is already open, ignore new trigger shortcuts
+    const modal = document.getElementById('app-confirm-modal');
+    if (modal && modal.classList.contains('open')) {
+      return;
+    }
+
+    // In Identification Mode: typing any printable character (or Backspace) auto-focuses the input box
+    // so you can type immediately even when the input isn't selected
+    if (state.identificationMode && !state.isResetPromptActive) {
+      const idInput = document.getElementById('identification-answer-input');
+      if (idInput && !idInput.disabled) {
+        const isPrintableChar = e.key && e.key.length === 1 && e.key !== ' ';
+        const isBackspaceWithText = e.key === 'Backspace' && idInput.value.length > 0;
+        if (isPrintableChar || isBackspaceWithText) {
+          idInput.focus();
+          try {
+            const len = idInput.value.length;
+            idInput.setSelectionRange(len, len);
+          } catch (err) {}
+          return;
+        }
+      }
+    }
+
     // Track active key presses for simultaneous chord detection
     const now = Date.now();
     const key = e.key ? e.key.toLowerCase() : '';
@@ -1713,12 +1737,6 @@ function initKeyboardShortcuts() {
     activePressedKeys.add(code);
     lastKeyTimeMap[key] = now;
     lastKeyTimeMap[code] = now;
-
-    // If modal dialog is already open, ignore new trigger shortcuts
-    const modal = document.getElementById('app-confirm-modal');
-    if (modal && modal.classList.contains('open')) {
-      return;
-    }
 
     function isKeyDownOrRecent(k, threshold = 280) {
       if (activePressedKeys.has(k)) return true;
