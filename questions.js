@@ -6869,6 +6869,11 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "At least 5× faster; South Korea"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Atleast 10× faster; South Korea",
+                        "At least 10× faster, South Korea",
+                        "Atleast 10× faster, South Korea"
+                  ],
                   "extraDistractors": [
                         "At least 20× faster; Great Britain",
                         "At least 100× faster; Germany"
