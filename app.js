@@ -3559,13 +3559,12 @@ const IDENTIFICATION_STOP_WORDS = new Set([
 ]);
 
 function normalizeIdentificationAnswer(text) {
-  // Case-insensitive, whitespace-normalized, and dash-sensitive
+  // Case-sensitive, whitespace-normalized, and dash-sensitive
   // (standardizes Unicode dashes like en-dash/em-dash to ASCII '-' so keyboard '-' matches, while still requiring dashes)
   return String(text || '')
     .replace(/[\u2010-\u2015\u2212]/g, '-')
     .trim()
-    .replace(/\s+/g, ' ')
-    .toLowerCase();
+    .replace(/\s+/g, ' ');
 }
 
 function stripIdentificationTokenPunct(token) {
@@ -3626,7 +3625,7 @@ function evaluateIdentificationAnswer(rawInput, correctText, q) {
     return { isCorrect: false, matchedByKeyword: false };
   }
 
-  // 1. Exact full-answer match (case-insensitive, dash-sensitive; tolerant of optional literal quotes like "Deskilling")
+  // 1. Exact full-answer match (case-sensitive, dash-sensitive; tolerant of optional literal quotes like "Deskilling")
   if (normInput === normCorrect) {
     return { isCorrect: true, matchedByKeyword: false };
   }
@@ -3635,12 +3634,12 @@ function evaluateIdentificationAnswer(rawInput, correctText, q) {
     return { isCorrect: true, matchedByKeyword: false };
   }
 
-  // 2. For non-name sentence answers: accept a single meaningful word from the sentence (dash-sensitive, case-insensitive)
+  // 2. For non-name sentence answers: accept a single meaningful word from the sentence (case-sensitive, dash-sensitive)
   if (isIdentificationSentenceAnswer(correctText, q)) {
     const inputParts = normInput.split(/\s+/).filter(Boolean);
     if (inputParts.length === 1) {
       const candidate = stripIdentificationTokenPunct(inputParts[0]);
-      if (candidate && !IDENTIFICATION_STOP_WORDS.has(candidate) && (candidate.length >= 3 || /\d/.test(candidate))) {
+      if (candidate && !IDENTIFICATION_STOP_WORDS.has(candidate.toLowerCase()) && (candidate.length >= 3 || /\d/.test(candidate))) {
         const answerWords = normCorrect
           .split(/\s+/)
           .map(stripIdentificationTokenPunct)
