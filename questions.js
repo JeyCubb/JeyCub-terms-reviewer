@@ -6129,7 +6129,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "acceptedAnswers": [
                         "Johannes Kepler and John Napier",
                         "John Napier & Johannes Kepler",
-                        "Johannes Kepler & John Napier"
+                        "Johannes Kepler & John Napier",
+                        "John Napier, Johannes Kepler",
+                        "Johannes Kepler, John Napier"
                   ],
                   "extraDistractors": [
                         "Georg and Edvard Scheutz",
@@ -6310,7 +6312,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "John and James Ritty",
                         "James Ritty and John Ritty",
                         "James & John Ritty",
-                        "John & James Ritty"
+                        "John & James Ritty",
+                        "James Ritty, John Ritty",
+                        "John Ritty, James Ritty"
                   ],
                   "extraDistractors": [
                         "Georg and Edvard Scheutz",
@@ -6719,7 +6723,10 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "acceptedAnswers": [
-                        "Christopher Sholes, Carlos Glidden and Samuel Soule"
+                        "Christopher Sholes, Carlos Glidden and Samuel Soule",
+                        "Christopher Sholes, Carlos Glidden, Samuel Soule",
+                        "Christopher Sholes, Carlos Glidden, & Samuel Soule",
+                        "Christopher Sholes, Carlos Glidden & Samuel Soule"
                   ],
                   "extraDistractors": [
                         "George Stibitz",
@@ -7451,7 +7458,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Edvard and Georg Scheutz",
                         "Georg Scheutz and Edvard Scheutz",
                         "Georg & Edvard Scheutz",
-                        "Edvard & Georg Scheutz"
+                        "Edvard & Georg Scheutz",
+                        "Georg Scheutz, Edvard Scheutz",
+                        "Edvard Scheutz, Georg Scheutz"
                   ],
                   "extraDistractors": [
                         "Gottfried Leibniz",
