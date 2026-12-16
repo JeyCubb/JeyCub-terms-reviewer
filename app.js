@@ -1131,7 +1131,7 @@ function promptSubjectSelection() {
 
   const subjects = [
     { key: 'control_engineering', title: 'Control Engineering', icon: '🎛️', count: 49 },
-    { key: 'living_in_it_era', title: 'Living in the IT Era', icon: '💻', count: 93 },
+    { key: 'living_in_it_era', title: 'Living in the IT Era', icon: '💻', count: 92 },
     { key: 'material_science', title: 'Material Science', icon: '🧱', count: 11 },
     { key: 'basic_electronics', title: 'Basic Electronics', icon: '⚡', count: 201 },
     { key: 'deformable_bodies', title: 'Mechanics of Deformable Bodies', icon: '⚓', count: 245 },

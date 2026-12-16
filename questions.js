@@ -7476,22 +7476,6 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "explanation": "• Punched cards: Used with Herman Hollerith's electromechanical tabulating machine to store and summarize data."
             },
             {
-                  "id": 73,
-                  "question": "Which manual calculating aid uses movable logarithmic scales to perform multiplication, division, and other arithmetic without electronic power?",
-                  "options": [
-                        "Slide rule",
-                        "Abacus",
-                        "Tablet",
-                        "Tables of logarithms"
-                  ],
-                  "answer": 0,
-                  "extraDistractors": [
-                        "Income tax tables",
-                        "Punched cards"
-                  ],
-                  "explanation": "• Slide rule: A manual calculating aid based on logarithmic scales for performing multiplication, division, and engineering calculations."
-            },
-            {
                   "id": 74,
                   "question": "At which British university was the Small-Scale Experimental Machine (SSEM)—the first operational stored-program electronic computer—built in 1948?",
                   "options": [
