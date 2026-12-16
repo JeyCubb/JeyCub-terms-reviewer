@@ -6397,6 +6397,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "IBM System/360"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Universal Automatic Computer"
+                  ],
                   "extraDistractors": [
                         "Altair 8800",
                         "Apple II",
@@ -6418,6 +6421,10 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Remington-Rand"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "International Business Machines",
+                        "International Business Machines Corporation"
+                  ],
                   "extraDistractors": [
                         "Bell Labs",
                         "Intel",
@@ -6457,6 +6464,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "BASIC"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Formula Translation"
+                  ],
                   "extraDistractors": [
                         "Time-Sharing Systems",
                         "NLS (oNLine System)",
@@ -6476,6 +6486,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "BASIC"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Common Business-Oriented Language"
+                  ],
                   "extraDistractors": [
                         "Time-Sharing Systems",
                         "NLS (oNLine System)",
@@ -6519,6 +6532,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "COBOL"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Beginner's All-purpose Symbolic Instruction Code"
+                  ],
                   "extraDistractors": [
                         "Time-Sharing Systems",
                         "NLS (oNLine System)",
@@ -7167,6 +7183,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "UNIVAC"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "IBM Personal Computer"
+                  ],
                   "extraDistractors": [
                         "IBM System/360",
                         "Altair 8800",
@@ -7767,7 +7786,8 @@ var SUBJECT_DATA = {  basic_electronics: {
                   "answer": 0,
                   "acceptedAnswers": [
                         "TCP/IP",
-                        "TCP/IP protocol"
+                        "TCP/IP protocol",
+                        "Transmission Control Protocol/Internet Protocol"
                   ],
                   "extraDistractors": [
                         "Crawler-based search engine",
@@ -7824,6 +7844,10 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Dartmouth College"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Xerox Palo Alto Research Center",
+                        "Palo Alto Research Center"
+                  ],
                   "extraDistractors": [
                         "Ferranti Ltd",
                         "Remington-Rand",
