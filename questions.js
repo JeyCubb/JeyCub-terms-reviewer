@@ -6126,6 +6126,11 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Charles Thomas de Colmar"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Johannes Kepler and John Napier",
+                        "John Napier & Johannes Kepler",
+                        "Johannes Kepler & John Napier"
+                  ],
                   "extraDistractors": [
                         "Georg and Edvard Scheutz",
                         "William Burroughs",
@@ -6301,6 +6306,12 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Charles Thomas de Colmar"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "John and James Ritty",
+                        "James Ritty and John Ritty",
+                        "James & John Ritty",
+                        "John & James Ritty"
+                  ],
                   "extraDistractors": [
                         "Georg and Edvard Scheutz",
                         "William Burroughs",
@@ -6337,6 +6348,10 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "IBM System/360"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Small-scale experimental machine",
+                        "Manchester Baby"
+                  ],
                   "extraDistractors": [
                         "Altair 8800",
                         "Apple II",
@@ -6358,6 +6373,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "IBM System/360"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Ferranti Mark I"
+                  ],
                   "extraDistractors": [
                         "Altair 8800",
                         "Apple II",
@@ -6478,7 +6496,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "acceptedAnswers": [
-                        "Time-Sharing System"
+                        "Time-Sharing System",
+                        "Time-sharing systems",
+                        "Time-sharing system"
                   ],
                   "extraDistractors": [
                         "BASIC",
@@ -6538,7 +6558,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                   ],
                   "answer": 0,
                   "acceptedAnswers": [
-                        "Integrated Circuits"
+                        "Integrated Circuits",
+                        "Integrated circuit",
+                        "Integrated circuits"
                   ],
                   "extraDistractors": [
                         "Computer mouse",
@@ -6680,6 +6702,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Philo Farnsworth"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Christopher Sholes, Carlos Glidden and Samuel Soule"
+                  ],
                   "extraDistractors": [
                         "George Stibitz",
                         "Ray Tomlinson",
@@ -6890,6 +6915,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Great Britain in the 1800s"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Great Britain, 1600s"
+                  ],
                   "extraDistractors": [
                         "Germany in the 1500s",
                         "Italy in the 1600s"
@@ -7220,6 +7248,11 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Remington-Rand"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Remington and Sons Company",
+                        "Remington & Sons",
+                        "Remington and Sons"
+                  ],
                   "extraDistractors": [
                         "IBM",
                         "Bell Labs",
@@ -7395,6 +7428,12 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Blaise Pascal"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Edvard and Georg Scheutz",
+                        "Georg Scheutz and Edvard Scheutz",
+                        "Georg & Edvard Scheutz",
+                        "Edvard & Georg Scheutz"
+                  ],
                   "extraDistractors": [
                         "Gottfried Leibniz",
                         "Charles Thomas de Colmar",
@@ -7413,6 +7452,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Arithmometer"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Burroughs adding machine"
+                  ],
                   "extraDistractors": [
                         "Scheutz difference engine",
                         "Cash register",
@@ -7505,6 +7547,11 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Intel"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Ferranti Ltd.",
+                        "Ferranti Limited",
+                        "Ferranti"
+                  ],
                   "extraDistractors": [
                         "University of Manchester",
                         "Bell Labs",
@@ -7718,6 +7765,10 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Graphical User Interface (GUI)"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "TCP/IP",
+                        "TCP/IP protocol"
+                  ],
                   "extraDistractors": [
                         "Crawler-based search engine",
                         "Human-powered search engine",
@@ -7752,6 +7803,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Xerox Alto"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Mouse"
+                  ],
                   "extraDistractors": [
                         "Apple Lisa",
                         "Apple Macintosh",
@@ -7808,6 +7862,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Wide-area packet-switching network"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Graphical user interface"
+                  ],
                   "extraDistractors": [
                         "Crawler-based search engine",
                         "Human-powered search engine",
@@ -7825,6 +7882,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Apple Macintosh"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "NeXT computer"
+                  ],
                   "extraDistractors": [
                         "NLS (oNLine System)",
                         "Microsoft Windows 3.0",
@@ -7843,6 +7903,10 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Xerox PARC"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "University of Illinois at Urbana-Champaign",
+                        "University of Illinois"
+                  ],
                   "extraDistractors": [
                         "Ferranti Ltd",
                         "Remington-Rand",

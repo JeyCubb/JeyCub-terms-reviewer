@@ -588,6 +588,7 @@ function changePracticeFilter(filterVal) {
     state.sessionPoolAnswers = {};
     state.sessionPoolIdentificationInputs = {};
     state.sessionPoolAnswerHistory = [];
+    if (state.weakSessionResolved) state.weakSessionResolved.clear();
   }
 
   if (state.randomMode) {
@@ -3689,6 +3690,37 @@ function matchesCaseSensitiveOrTitleCase(input, target) {
   return true;
 }
 
+function expandIdentificationAcceptableForms(normText) {
+  // Expand slash-separated alternatives ("A / B") and parenthetical acronyms/aliases ("Full Name (ACRONYM)")
+  // without splitting compact tokens like "IBM System/360" or "TCP/IP".
+  const forms = [];
+  const add = (s) => {
+    const t = String(s || '').trim();
+    if (t && !forms.includes(t)) forms.push(t);
+  };
+  add(normText);
+
+  const slashParts = normText.includes(' / ')
+    ? normText.split(/\s+\/\s+/).map(p => p.trim()).filter(Boolean)
+    : [normText];
+
+  for (const part of slashParts) {
+    add(part);
+    const parenMatch = part.match(/^(.+?)\s*\(([^()]+)\)$/);
+    if (parenMatch) {
+      const base = parenMatch[1].trim();
+      const inside = parenMatch[2].trim();
+      if (base) add(base);
+      // Accept inside-parentheses acronym/alias only when it contains at least 2 letters
+      // (allows SSEM, GUI, DCV, oNLine System, Hydraulic Jack; blocks single letters like "M" or years like "1897")
+      if (inside && /[A-Za-z]{2,}/.test(inside)) {
+        add(inside);
+      }
+    }
+  }
+  return forms;
+}
+
 function evaluateIdentificationAnswer(rawInput, correctText, q) {
   const normInput = normalizeIdentificationAnswer(rawInput);
   const normCorrect = normalizeIdentificationAnswer(correctText);
@@ -3696,21 +3728,25 @@ function evaluateIdentificationAnswer(rawInput, correctText, q) {
     return { isCorrect: false, matchedByKeyword: false };
   }
 
-  // 1. Exact full-answer match (case-sensitive + Title Case tolerant, dash-sensitive; tolerant of optional literal quotes like "Deskilling")
-  if (matchesCaseSensitiveOrTitleCase(normInput, normCorrect)) {
-    return { isCorrect: true, matchedByKeyword: false };
-  }
   const stripQuotes = (s) => s.replace(/["“”]/g, '').replace(/\s+/g, ' ').trim();
-  if (matchesCaseSensitiveOrTitleCase(stripQuotes(normInput), stripQuotes(normCorrect))) {
-    return { isCorrect: true, matchedByKeyword: false };
+  const normInputNoQuotes = stripQuotes(normInput);
+
+  // 1. Exact full-answer match (plus slash alternatives & parenthetical base/acronym, case-sensitive + Title Case tolerant, dash-sensitive)
+  for (const targetForm of expandIdentificationAcceptableForms(normCorrect)) {
+    if (matchesCaseSensitiveOrTitleCase(normInput, targetForm) || matchesCaseSensitiveOrTitleCase(normInputNoQuotes, stripQuotes(targetForm))) {
+      return { isCorrect: true, matchedByKeyword: false };
+    }
   }
 
   // 1b. Explicit accepted alternate answers on the question (case-sensitive + Title Case tolerant, dash-sensitive)
   if (q && Array.isArray(q.acceptedAnswers)) {
     for (const alt of q.acceptedAnswers) {
       const normAlt = normalizeIdentificationAnswer(alt);
-      if (normAlt && (matchesCaseSensitiveOrTitleCase(normInput, normAlt) || matchesCaseSensitiveOrTitleCase(stripQuotes(normInput), stripQuotes(normAlt)))) {
-        return { isCorrect: true, matchedByKeyword: false };
+      if (!normAlt) continue;
+      for (const altForm of expandIdentificationAcceptableForms(normAlt)) {
+        if (matchesCaseSensitiveOrTitleCase(normInput, altForm) || matchesCaseSensitiveOrTitleCase(normInputNoQuotes, stripQuotes(altForm))) {
+          return { isCorrect: true, matchedByKeyword: false };
+        }
       }
     }
   }
