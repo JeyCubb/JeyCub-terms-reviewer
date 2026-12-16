@@ -7357,6 +7357,9 @@ var SUBJECT_DATA = {  basic_electronics: {
                         "Scheutz difference engine"
                   ],
                   "answer": 0,
+                  "acceptedAnswers": [
+                        "Step reckoner"
+                  ],
                   "extraDistractors": [
                         "Burroughs Adding Machine",
                         "Cash register",
