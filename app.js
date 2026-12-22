@@ -2226,7 +2226,12 @@ function toggleMode() {
   switchMode(nextMode);
 }
 
+var _hcSavedAllModeScrollY = 0;
+
 function switchMode(mode) {
+  if (state.currentMode === 'all' && mode !== 'all') {
+    _hcSavedAllModeScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  }
   if (mode !== 'practice') {
     stopNarration(true);
   }
@@ -2273,13 +2278,16 @@ function switchMode(mode) {
 
   if (mode === 'all') {
     filterAllQuestions();
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: _hcSavedAllModeScrollY || 0, behavior: 'instant' });
+    });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   if (false && mode === 'formulas') {
     updateFormulasUI();
   }
 
-  // Smoothly scroll to top on mode switch so active view is immediately visible!
-  window.scrollTo({ top: 0, behavior: 'smooth' });
   if (typeof showRibbon === 'function') {
     showRibbon(3500);
   }
@@ -3862,7 +3870,21 @@ function renderCurrentPracticeQuestion() {
         qText.textContent = "No questions found.";
       }
     }
-    if (optionsContainer) optionsContainer.innerHTML = '';
+    if (optionsContainer) {
+      if (state.practiceFilter === 'weak') {
+        optionsContainer.innerHTML = `
+          <div class="hc-empty-state-card" style="grid-column: 1 / -1;">
+            <i class="fa-solid fa-shield-heart"></i>
+            <h3>No Weak Questions Recorded Yet</h3>
+            <p>Missed questions across the class automatically appear here so you can drill them. Switch back to All Questions to keep practicing.</p>
+            <button type="button" class="hc-empty-state-btn" onclick="changePracticeFilter('all')">Switch to All Questions</button>
+          </div>
+        `;
+      } else {
+        optionsContainer.innerHTML = '';
+      }
+    }
+    hcUpdateProgressAndNavHints(0, 0);
     return;
   }
 
@@ -3882,6 +3904,8 @@ function renderCurrentPracticeQuestion() {
 
   const totNum = document.getElementById('q-total-num');
   if (totNum) totNum.textContent = questions.length;
+  const answeredInPool = questions.filter(item => isQuestionAnsweredInPool(item)).length;
+  hcUpdateProgressAndNavHints(answeredInPool, questions.length);
 
 
 
@@ -4826,6 +4850,19 @@ function filterAllQuestions() {
 
     container.appendChild(item);
   });
+
+  if (count === 0) {
+    const hasSearch = Boolean(searchVal && searchVal.trim());
+    const hasFilter = filterStatus && filterStatus !== 'all';
+    container.innerHTML = `
+      <div class="hc-empty-state-card">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <h3>No matching questions found</h3>
+        <p>${hasSearch ? `Nothing matched "${escapeHTML(searchVal.trim())}"${hasFilter ? ' under the current status filter' : ''}. Try fewer words or clear filters below.` : 'No questions match the selected status filter yet.'}</p>
+        ${(hasSearch || hasFilter) ? `<button type="button" class="hc-empty-state-btn" onclick="hcClearAllQuestionsFilters()">Reset Search &amp; Filter</button>` : ''}
+      </div>
+    `;
+  }
 
   const badge = document.getElementById('search-count-badge');
   if (badge) badge.textContent = `Showing ${count} of ${questions.length} problems`;
@@ -6029,6 +6066,42 @@ document.addEventListener('copy', (e) => {
 /* ==========================================================================
    HIGH-CRAFT MICRO-INTERACTIONS & FORGIVING SEARCH ENGINE
    ========================================================================== */
+function hcUpdateProgressAndNavHints(answeredCount, totalCount) {
+  const fill = document.getElementById('quiz-progress-fill');
+  const track = document.getElementById('quiz-progress-track');
+  if (fill && track) {
+    const pct = totalCount > 0 ? Math.min(100, Math.round((answeredCount / totalCount) * 100)) : 0;
+    fill.style.width = `${pct}%`;
+    track.title = totalCount > 0 ? `Progress: ${answeredCount} of ${totalCount} answered (${pct}%)` : '';
+  }
+  const prevBtn = document.getElementById('btn-prev-inline');
+  const nextBtn = document.getElementById('btn-next-inline');
+  const qs = typeof getFilteredPracticeQuestions === 'function' ? getFilteredPracticeQuestions() : [];
+  if (prevBtn) {
+    const atStart = !state.randomMode
+      ? state.currentIndex <= 0
+      : (answeredCount === 0 && (state.randomSequencePos || 0) <= 0);
+    prevBtn.classList.toggle('is-edge-boundary', atStart);
+    prevBtn.title = atStart ? 'Already at the first question' : 'Previous Question [←]';
+  }
+  if (nextBtn) {
+    const atEnd = !state.randomMode && qs.length > 0 && state.currentIndex >= qs.length - 1;
+    nextBtn.classList.toggle('is-edge-boundary', atEnd);
+    nextBtn.title = atEnd ? 'Reached the last question — reset or switch pool to keep practicing' : 'Next Question [→]';
+  }
+}
+
+function hcClearAllQuestionsFilters() {
+  const inp = document.getElementById('search-all-input');
+  const sel = document.getElementById('filter-status-select');
+  if (inp) {
+    inp.value = '';
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  if (sel) sel.value = 'all';
+  filterAllQuestions();
+}
+
 function hcReducedMotion() {
   return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }

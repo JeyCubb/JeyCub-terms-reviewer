@@ -6265,6 +6265,87 @@ input[type="number"],
   opacity: 1;
 }
 
+/* 12. UX Clarity Upgrades: Progress Bar, Readable Line Length, Instructive Empty States & Boundary Hints */
+.quiz-card {
+  position: relative;
+}
+.quiz-progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(148, 163, 184, 0.14);
+  border-radius: var(--radius-lg, 14px) var(--radius-lg, 14px) 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+.quiz-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-primary, #f97316), #fbbf24);
+  transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 0 999px 999px 0;
+}
+.quiz-nav-btn.is-edge-boundary {
+  opacity: 0.48;
+  cursor: default;
+}
+.explanation-text,
+.ambiguous-hint-content {
+  max-width: 66ch;
+  line-height: 1.64;
+}
+.hc-empty-state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 2rem 1.25rem;
+  border-radius: var(--radius-lg, 14px);
+  border: 1px dashed var(--border-color);
+  background: var(--bg-card);
+  margin: 0.5rem auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+.hc-empty-state-card i {
+  font-size: 1.5rem;
+  color: var(--accent-primary);
+  opacity: 0.85;
+}
+.hc-empty-state-card h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.hc-empty-state-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  max-width: 52ch;
+  line-height: 1.58;
+}
+.hc-empty-state-btn {
+  margin-top: 0.35rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent-primary);
+  background: rgba(249, 115, 22, 0.14);
+  color: var(--accent-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.hc-empty-state-btn:hover {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hc-icon-crossfade, .hc-odo-strip, .hc-check-path, .option-btn.hc-just-correct,
   .option-btn.hc-just-wrong, .identification-input.hc-just-wrong, .hc-burst-particle,
