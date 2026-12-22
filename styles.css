@@ -474,7 +474,6 @@ body.hints-open .bottom-panel {
 
 /* When in All Questions mode, hide quiz practice scores and practice controls */
 body[data-mode="all"] .quiz-score-badge,
-body[data-mode="all"] #btn-narration-delay-choices,
 body[data-mode="all"] #btn-toggle-identification,
 body[data-mode="all"] #btn-quiz-reset,
 body[data-mode="all"] #pool-single-wrapper,
@@ -1296,13 +1295,6 @@ button.brand-nav-btn.brand-nav-trigger[aria-expanded="true"] {
 
   gap: clamp(0.35rem, 1vh, 0.75rem);
 
-}
-
-.options-grid.choices-narration-locked {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.22s ease;
 }
 
 /* Identification Mode Input Box */

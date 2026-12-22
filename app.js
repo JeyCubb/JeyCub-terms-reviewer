@@ -45,8 +45,6 @@ let state = {
   answerHistory: {}, // { subjectKey: [qId1, qId2, ...] } chronological order answered
   sessionPoolAnswerHistory: [], // Transient chronological order answered in Weak pool
   returnToUnansweredIndex: null, // Remembered unanswered question when stepping back with Previous/Left Arrow
-  narrationDelayChoices: false,
-  choicesLockedByNarration: false,
   identificationMode: false,
   identificationInputs: {},
   sessionPoolIdentificationInputs: {},
@@ -3928,9 +3926,6 @@ function renderCurrentPracticeQuestion() {
 
     const isAnswered = chosenIndex !== undefined;
 
-    const shouldLockChoices = Boolean(!state.identificationMode && state.narrationActive && state.narrationDelayChoices && !isAnswered);
-    state.choicesLockedByNarration = shouldLockChoices;
-    optionsContainer.classList.toggle('choices-narration-locked', shouldLockChoices);
     optionsContainer.classList.toggle('identification-mode-container', !!state.identificationMode);
 
     if (state.identificationMode) {
@@ -4231,11 +4226,6 @@ function selectPracticeAnswer(key, optionIdx, opts = {}) {
 
   // 1-second buffer after changing questions to prevent accidental instant answers
   if (!opts.skipChangeGuard && Date.now() - lastQuestionChangeTime < 1000) {
-    return;
-  }
-
-  // Block answering while narration is still reading the question
-  if (!state.identificationMode && state.choicesLockedByNarration) {
     return;
   }
 
@@ -5336,37 +5326,11 @@ function stopNarration(disableAuto = false) {
     window.speechSynthesis.cancel();
   }
   state.isSpeaking = false;
-  revealDelayedChoices();
   clearOptionSpeechHighlights();
   updateNarrationUI();
 }
 
 let hasShownIosSilentHint = false;
-
-let questionReadRevealTimer = null;
-
-function revealDelayedChoices() {
-  if (questionReadRevealTimer) {
-    clearTimeout(questionReadRevealTimer);
-    questionReadRevealTimer = null;
-  }
-  state.choicesLockedByNarration = false;
-  const optionsContainer = document.getElementById('q-options-container');
-  if (optionsContainer) {
-    optionsContainer.classList.remove('choices-narration-locked');
-  }
-}
-
-function toggleNarrationDelayChoices() {
-  state.narrationDelayChoices = !state.narrationDelayChoices;
-  try {
-    localStorage.setItem('jt_narration_delay_choices', state.narrationDelayChoices ? 'true' : 'false');
-  } catch (e) {}
-  if (!state.narrationDelayChoices) {
-    revealDelayedChoices();
-  }
-  updateNarrationUI();
-}
 
 function toggleNarration() {
   if (!('speechSynthesis' in window)) {
@@ -5406,7 +5370,6 @@ function narrateCurrentPracticeQuestion() {
   }
   window.speechSynthesis.cancel();
   state.isSpeaking = false;
-  revealDelayedChoices();
   clearOptionSpeechHighlights();
   updateNarrationUI();
 
@@ -5470,32 +5433,22 @@ function narrateCurrentPracticeQuestion() {
       narrationUtterance.onstart = () => {
         state.isSpeaking = true;
         updateNarrationUI();
-        if (state.choicesLockedByNarration) {
-          if (questionReadRevealTimer) clearTimeout(questionReadRevealTimer);
-          const estimatedMs = Math.min(9000, Math.max(1200, cleanQ.length * 62));
-          questionReadRevealTimer = setTimeout(revealDelayedChoices, estimatedMs);
-        }
       };
 
       narrationUtterance.onend = () => {
         state.isSpeaking = false;
-        revealDelayedChoices();
         clearOptionSpeechHighlights();
         updateNarrationUI();
       };
 
       narrationUtterance.onerror = (e) => {
         state.isSpeaking = false;
-        revealDelayedChoices();
         clearOptionSpeechHighlights();
         updateNarrationUI();
       };
 
       narrationUtterance.onboundary = (e) => {
         if (e.name === 'word' && e.charIndex !== undefined) {
-          if (state.choicesLockedByNarration && e.charIndex >= cleanQ.length) {
-            revealDelayedChoices();
-          }
           // Check if speech position has reached one of the options
           let foundLetter = null;
           for (let i = optPositions.length - 1; i >= 0; i--) {
@@ -5547,19 +5500,6 @@ function clearOptionSpeechHighlights() {
 }
 
 function updateNarrationUI() {
-  const delayBtn = document.getElementById('btn-narration-delay-choices');
-  const delayIcon = document.getElementById('narration-delay-icon');
-  if (delayBtn) {
-    delayBtn.style.display = (state.narrationActive && !state.identificationMode) ? 'inline-flex' : 'none';
-    delayBtn.classList.toggle('active', !!state.narrationDelayChoices);
-    delayBtn.title = state.narrationDelayChoices
-      ? 'Reveal choices after reading question: ON (Click to turn OFF)'
-      : 'Reveal choices after reading question: OFF (Click to turn ON)';
-  }
-  if (delayIcon) {
-    delayIcon.className = state.narrationDelayChoices ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
-  }
-
   const btnNarrate = document.getElementById('btn-narrate');
   const narrateIcon = document.getElementById('narrate-icon');
   const narrateLabel = document.getElementById('narrate-btn-label');
@@ -6372,7 +6312,7 @@ function hcShowToast(htmlMessage) {
 
     // Toggle squash on interactive toggle pills/buttons
     document.addEventListener('click', (e) => {
-      const t = e.target.closest('#btn-toggle-random, #btn-toggle-identification, #q-audio-btn, #btn-narration-delay-choices');
+      const t = e.target.closest('#btn-toggle-random, #btn-toggle-identification, #q-audio-btn');
       if (t) hcTriggerSquash(t);
     });
   };
