@@ -6280,6 +6280,11 @@ input[type="number"],
   overflow: hidden;
   pointer-events: none;
   z-index: 3;
+  opacity: 1;
+  transition: opacity 0.28s ease;
+}
+.quiz-card:has(.question-header-bar.ribbon-hidden) .quiz-progress-track {
+  opacity: 0;
 }
 .quiz-progress-fill {
   height: 100%;
