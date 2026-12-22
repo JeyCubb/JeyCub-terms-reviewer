@@ -2246,16 +2246,23 @@ function switchMode(mode) {
   if (toggleBtn) {
     toggleBtn.classList.add('active');
     if (mode === 'all') {
-      if (toggleIcon) toggleIcon.className = 'fa-solid fa-list-check';
+      if (toggleIcon) {
+        toggleIcon.className = 'fa-solid fa-list-check';
+        hcCrossfadeIcon(toggleIcon);
+      }
       if (toggleLabel) toggleLabel.textContent = 'All Questions';
       toggleBtn.setAttribute('title', 'Current Mode: All Questions (Click to Switch to Practice)');
       toggleBtn.setAttribute('aria-label', 'Switch to Practice Mode');
     } else {
-      if (toggleIcon) toggleIcon.className = 'fa-solid fa-graduation-cap';
+      if (toggleIcon) {
+        toggleIcon.className = 'fa-solid fa-graduation-cap';
+        hcCrossfadeIcon(toggleIcon);
+      }
       if (toggleLabel) toggleLabel.textContent = 'Practice';
       toggleBtn.setAttribute('title', 'Current Mode: Practice (Click to Switch to All Questions)');
       toggleBtn.setAttribute('aria-label', 'Switch to All Questions Mode');
     }
+    hcTriggerSquash(toggleBtn);
   }
 
   document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
@@ -3269,12 +3276,16 @@ function toggleTheme() {
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   const currentTheme = document.documentElement.getAttribute('data-theme') || (prefersDark ? 'dark' : 'light');
   const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', newTheme);
-  try {
-    localStorage.setItem('fm_theme', newTheme);
-    localStorage.setItem('fm_theme_explicit', 'true');
-  } catch (e) {}
-  updateThemeIcon(newTheme);
+  const themeBtn = document.querySelector('.theme-toggle');
+  hcRunDarkModeWipe(themeBtn, () => {
+    document.documentElement.setAttribute('data-theme', newTheme);
+    try {
+      localStorage.setItem('fm_theme', newTheme);
+      localStorage.setItem('fm_theme_explicit', 'true');
+    } catch (e) {}
+    updateThemeIcon(newTheme);
+    hcCrossfadeIcon(document.getElementById('theme-icon'));
+  });
 }
 
 function updateThemeIcon(theme) {
@@ -3557,29 +3568,11 @@ function toggleIdentificationMode() {
 
 let _randomToastTimeoutId = null;
 function showIdentificationModeToast(isEnabled) {
-  let toast = document.getElementById('random-mode-toast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'random-mode-toast';
-    toast.className = 'random-mode-toast';
-    document.body.appendChild(toast);
-  }
-
-  if (_randomToastTimeoutId) clearTimeout(_randomToastTimeoutId);
-
   if (isEnabled) {
-    toast.innerHTML = '<i class="fa-solid fa-keyboard" style="color: var(--accent-primary, #ff8c00);"></i> Identification Mode: Enabled';
+    hcShowToast('<i class="fa-solid fa-keyboard" style="color: var(--accent-primary, #ff8c00);"></i> Identification Mode: Enabled');
   } else {
-    toast.innerHTML = '<i class="fa-solid fa-list-ul" style="color: var(--text-muted, #94a3b8);"></i> Identification Mode: Disabled';
+    hcShowToast('<i class="fa-solid fa-list-ul" style="color: var(--text-muted, #94a3b8);"></i> Identification Mode: Disabled');
   }
-
-  toast.classList.remove('show');
-  void toast.offsetWidth;
-  toast.classList.add('show');
-
-  _randomToastTimeoutId = setTimeout(() => {
-    toast.classList.remove('show');
-  }, 2000);
 }
 
 const IDENTIFICATION_STOP_WORDS = new Set([
@@ -3830,29 +3823,11 @@ function toggleRandomMode() {
 }
 
 function showRandomModeToast(isEnabled) {
-  let toast = document.getElementById('random-mode-toast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'random-mode-toast';
-    toast.className = 'random-mode-toast';
-    document.body.appendChild(toast);
-  }
-
-  if (_randomToastTimeoutId) clearTimeout(_randomToastTimeoutId);
-
   if (isEnabled) {
-    toast.innerHTML = '<i class="fa-solid fa-shuffle" style="color: var(--accent-primary, #ff8c00);"></i> Random Mode: Enabled';
+    hcShowToast('<i class="fa-solid fa-shuffle" style="color: var(--accent-primary, #ff8c00);"></i> Random Mode: Enabled');
   } else {
-    toast.innerHTML = '<i class="fa-solid fa-arrow-down-1-9" style="color: var(--text-muted, #94a3b8);"></i> Random Mode: Disabled';
+    hcShowToast('<i class="fa-solid fa-arrow-down-1-9" style="color: var(--text-muted, #94a3b8);"></i> Random Mode: Disabled');
   }
-
-  toast.classList.remove('show');
-  void toast.offsetWidth;
-  toast.classList.add('show');
-
-  _randomToastTimeoutId = setTimeout(() => {
-    toast.classList.remove('show');
-  }, 2000);
 }
 
 function updateRandomButtonUI() {
@@ -3901,11 +3876,10 @@ function renderCurrentPracticeQuestion() {
 
   const curNum = document.getElementById('q-current-num');
   if (curNum) {
-    if (state.randomMode) {
-      curNum.textContent = questions.filter(item => isQuestionAnsweredInPool(item)).length;
-    } else {
-      curNum.textContent = state.currentIndex + 1;
-    }
+    const targetNum = state.randomMode
+      ? questions.filter(item => isQuestionAnsweredInPool(item)).length
+      : (state.currentIndex + 1);
+    hcSetOdometer(curNum, targetNum);
   }
 
   const totNum = document.getElementById('q-total-num');
@@ -4039,13 +4013,24 @@ function renderCurrentPracticeQuestion() {
           btn.setAttribute('title', 'Press again to advance to Next Question');
           if (origIdx === q.answer) {
             btn.classList.add('selected-correct');
+            const isJustAnswered = (window._hcJustAnsweredKey === key);
+            const checkIconHtml = isJustAnswered
+              ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline class="hc-check-path" points="20 6 9 17 4 12"/></svg>`
+              : `<i class="fa-solid fa-check"></i>`;
             btn.innerHTML = `
-              <span class="option-letter"><i class="fa-solid fa-check"></i></span>
+              <span class="option-letter">${checkIconHtml}</span>
               <span class="option-text">${formatMathTypography(escapeHTML(optText))}</span>
               <span class="opt-badge-tag correct-tag"><i class="fa-solid fa-circle-check"></i> Correct</span>
             `;
+            if (isJustAnswered && chosenIndex === q.answer) {
+              btn.classList.add('hc-just-correct');
+              requestAnimationFrame(() => hcSparkleBurst(btn));
+            }
           } else if (origIdx === chosenIndex) {
             btn.classList.add('selected-incorrect');
+            if (window._hcJustAnsweredKey === key) {
+              btn.classList.add('hc-just-wrong');
+            }
             btn.innerHTML = `
               <span class="option-letter"><i class="fa-solid fa-xmark"></i></span>
               <span class="option-text">${formatMathTypography(escapeHTML(optText))}</span>
@@ -4315,7 +4300,9 @@ function selectPracticeAnswer(key, optionIdx, opts = {}) {
     }
   }
 
+  window._hcJustAnsweredKey = key;
   renderCurrentPracticeQuestion();
+  window._hcJustAnsweredKey = null;
   updateStats();
 }
 
@@ -4440,6 +4427,7 @@ function nextQuestion() {
           state.randomSequencePos++;
           state.currentIndex = state.randomSequence[state.randomSequencePos];
         } else {
+          hcTriggerCardRubberBand('left');
           return;
         }
       }
@@ -4447,12 +4435,14 @@ function nextQuestion() {
   } else if (state.currentIndex < questions.length - 1) {
     state.currentIndex++;
   } else {
-    // Reached the end of sequential questions
+    // Reached the end of sequential questions — rubber band past edge
+    hcTriggerCardRubberBand('left');
     return;
   }
   lastQuestionChangeTime = Date.now();
   saveCurrentIndex();
   renderCurrentPracticeQuestion();
+  hcAnimateQuizCardEnter('next');
   scrollToTopInstant();
   if (state.narrationActive) {
     narrateCurrentPracticeQuestion();
@@ -4486,6 +4476,7 @@ function prevQuestion() {
           state.currentIndex = answeredIndices[posInAnswered - 1];
         } else {
           // Already at the oldest previously answered question
+          hcTriggerCardRubberBand('right');
           return;
         }
       }
@@ -4495,17 +4486,20 @@ function prevQuestion() {
       state.randomSequencePos--;
       state.currentIndex = state.randomSequence[state.randomSequencePos];
     } else {
+      hcTriggerCardRubberBand('right');
       return;
     }
   } else if (state.currentIndex > 0) {
     state.currentIndex--;
   } else {
+    hcTriggerCardRubberBand('right');
     return;
   }
   lastQuestionChangeTime = Date.now();
   stopNarration(false);
   saveCurrentIndex();
   renderCurrentPracticeQuestion();
+  hcAnimateQuizCardEnter('prev');
   scrollToTopInstant();
 }
 
@@ -4570,7 +4564,9 @@ function toggleNotesSection(e) {
 
   if (state.notesOpen) {
     document.body.classList.add('hints-open');
-    container.classList.remove('hidden');
+    container.classList.remove('hidden', 'hc-mask-open');
+    void container.offsetWidth;
+    container.classList.add('hc-mask-open');
     if (wrapper) wrapper.classList.add('hidden-toggle');
     subscribeLiveNotesCurrent();
     if (typeof updateScrollLock === 'function') updateScrollLock();
@@ -4810,10 +4806,10 @@ function filterAllQuestions() {
     if (filterStatus === 'incorrect' && !isIncorrect) return;
     if (filterStatus === 'weak' && mistakeCount === 0) return;
 
-    const qTextStr = (q.question || '').toLowerCase();
-    const qMatches = qTextStr.includes(searchVal);
-    const optMatches = (q.options || []).some(o => (o || '').toLowerCase().includes(searchVal));
-    if (searchVal && !qMatches && !optMatches) return;
+    if (searchVal) {
+      const hay = `${q.id} ${q.question || ''} ${(q.options || []).join(' ')} ${q.explanation || ''}`;
+      if (!hcForgivingMatch(hay, searchVal)) return;
+    }
 
     count++;
 
@@ -4872,10 +4868,10 @@ function updateStats() {
   if (statTotal) statTotal.textContent = total;
 
   const statCorrect = document.getElementById('stat-correct');
-  if (statCorrect) statCorrect.textContent = correct;
+  if (statCorrect) hcSetOdometer(statCorrect, correct);
 
   const statIncorrect = document.getElementById('stat-incorrect');
-  if (statIncorrect) statIncorrect.textContent = incorrect;
+  if (statIncorrect) hcSetOdometer(statIncorrect, incorrect);
 
   const statAccuracy = document.getElementById('stat-accuracy');
   if (statAccuracy) statAccuracy.textContent = `${accuracy}%`;
@@ -6089,3 +6085,297 @@ document.addEventListener('copy', (e) => {
     e.clipboardData.setData('text/plain', parts.join('\n\n'));
   }
 });
+
+/* ==========================================================================
+   HIGH-CRAFT MICRO-INTERACTIONS & FORGIVING SEARCH ENGINE
+   ========================================================================== */
+function hcReducedMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function hcRunDarkModeWipe(originEl, applyChange) {
+  if (hcReducedMotion() || typeof document.startViewTransition !== 'function') {
+    applyChange();
+    return;
+  }
+  const rect = originEl ? originEl.getBoundingClientRect() : null;
+  const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 28;
+  const y = rect ? rect.top + rect.height / 2 : window.innerHeight - 28;
+  const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  try {
+    const transition = document.startViewTransition(() => applyChange());
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR}px at ${x}px ${y}px)`] },
+        { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(() => {});
+  } catch (_) {
+    applyChange();
+  }
+}
+
+function hcCrossfadeIcon(iconEl) {
+  if (!iconEl || hcReducedMotion()) return;
+  iconEl.classList.remove('hc-icon-crossfade');
+  void iconEl.offsetWidth;
+  iconEl.classList.add('hc-icon-crossfade');
+}
+
+function hcTriggerSquash(el) {
+  if (!el || hcReducedMotion()) return;
+  el.classList.remove('hc-squash');
+  void el.offsetWidth;
+  el.classList.add('hc-squash');
+  setTimeout(() => el.classList.remove('hc-squash'), 330);
+}
+
+function hcSetOdometer(el, nextVal) {
+  if (!el) return;
+  const str = String(nextVal);
+  if (el.dataset.odoVal === str) return;
+  const hadPrior = el.dataset.odoVal !== undefined;
+  el.dataset.odoVal = str;
+  el.setAttribute('aria-label', str);
+
+  if (hcReducedMotion() || !hadPrior || !/\d/.test(str)) {
+    el.textContent = str;
+    return;
+  }
+
+  const chars = [...str];
+  const existingWrap = el.querySelector(':scope > .hc-odo');
+  const existingNodes = existingWrap ? [...existingWrap.children] : [];
+  const canReuse = existingWrap && existingNodes.length === chars.length &&
+    chars.every((ch, i) => (/\d/.test(ch)) === existingNodes[i].classList.contains('hc-odo-col'));
+
+  if (canReuse) {
+    chars.forEach((ch, i) => {
+      if (/\d/.test(ch)) {
+        const strip = existingNodes[i].firstElementChild;
+        if (strip) strip.style.transform = `translate3d(0, -${Number(ch) * 10}%, 0)`;
+      } else {
+        existingNodes[i].textContent = ch;
+      }
+    });
+    return;
+  }
+
+  const wrap = document.createElement('span');
+  wrap.className = 'hc-odo';
+  wrap.setAttribute('aria-hidden', 'true');
+  const strips = [];
+  chars.forEach((ch) => {
+    if (/\d/.test(ch)) {
+      const col = document.createElement('span');
+      col.className = 'hc-odo-col';
+      const strip = document.createElement('span');
+      strip.className = 'hc-odo-strip';
+      strip.innerHTML = '<span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>';
+      const d = Number(ch);
+      strip.style.transform = `translate3d(0, -${((d + 9) % 10) * 10}%, 0)`;
+      col.appendChild(strip);
+      wrap.appendChild(col);
+      strips.push({ strip, d });
+    } else {
+      const st = document.createElement('span');
+      st.className = 'hc-odo-static';
+      st.textContent = ch;
+      wrap.appendChild(st);
+    }
+  });
+  el.innerHTML = '';
+  el.appendChild(wrap);
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      strips.forEach(({ strip, d }) => {
+        strip.style.transform = `translate3d(0, -${d * 10}%, 0)`;
+      });
+    });
+  });
+}
+
+function hcSparkleBurst(anchorEl) {
+  if (!anchorEl || hcReducedMotion()) return;
+  const r = anchorEl.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const cx = r.left + Math.min(28, r.width * 0.12);
+  const cy = r.top + r.height / 2;
+  const colors = ['#10b981', '#34d399', '#f97316', '#fbbf24', '#38bdf8'];
+  for (let i = 0; i < 8; i++) {
+    const p = document.createElement('span');
+    p.className = 'hc-burst-particle';
+    const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.35;
+    const dist = 22 + Math.random() * 18;
+    p.style.left = `${cx}px`;
+    p.style.top = `${cy}px`;
+    p.style.background = colors[i % colors.length];
+    p.style.setProperty('--bx', `${Math.cos(angle) * dist}px`);
+    p.style.setProperty('--by', `${Math.sin(angle) * dist}px`);
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 550);
+  }
+}
+
+function hcAnimateQuizCardEnter(dir) {
+  if (hcReducedMotion()) return;
+  const card = document.querySelector('#practice-view .quiz-card');
+  if (!card) return;
+  const cls = dir === 'prev' ? 'hc-card-enter-prev' : 'hc-card-enter-next';
+  card.classList.remove('hc-card-enter-next', 'hc-card-enter-prev', 'hc-rubber-left', 'hc-rubber-right');
+  void card.offsetWidth;
+  card.classList.add(cls);
+  setTimeout(() => card.classList.remove(cls), 280);
+}
+
+function hcTriggerCardRubberBand(dir) {
+  if (hcReducedMotion()) return;
+  const card = document.querySelector('#practice-view .quiz-card');
+  if (!card) return;
+  const cls = dir === 'left' ? 'hc-rubber-left' : 'hc-rubber-right';
+  card.classList.remove('hc-rubber-left', 'hc-rubber-right', 'hc-card-enter-next', 'hc-card-enter-prev');
+  void card.offsetWidth;
+  card.classList.add(cls);
+  setTimeout(() => card.classList.remove(cls), 400);
+}
+
+/* Forgiving Search: accent/punctuation-insensitive, multi-word, 1-edit typo tolerant */
+function hcNormalizeSearch(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function hcEditDistAtMost1(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; }
+    else {
+      edits++;
+      if (edits > 1) return false;
+      if (a.length > b.length) i++;
+      else if (b.length > a.length) j++;
+      else { i++; j++; }
+    }
+  }
+  if (i < a.length || j < b.length) edits++;
+  return edits <= 1;
+}
+
+function hcForgivingMatch(haystackRaw, queryRaw) {
+  const normQuery = hcNormalizeSearch(queryRaw);
+  if (!normQuery) return true;
+  const normHay = hcNormalizeSearch(haystackRaw);
+  if (normHay.includes(normQuery)) return true;
+  const tokens = normQuery.split(' ').filter(Boolean);
+  const hayWords = normHay.split(' ');
+  return tokens.every((tok) => {
+    if (normHay.includes(tok)) return true;
+    if (tok.length < 4) return false;
+    return hayWords.some((w) =>
+      w.startsWith(tok.slice(0, -1)) ||
+      (w.length >= 4 && hcEditDistAtMost1(tok, w.slice(0, tok.length + 1))) ||
+      hcEditDistAtMost1(tok, w)
+    );
+  });
+}
+
+/* Depth-Scaled Toast Stack */
+var _hcToastStack = null;
+function hcLayoutToastStack(stack) {
+  const items = [...stack.querySelectorAll('.hc-toast-item:not(.is-leaving)')];
+  const total = items.length;
+  items.forEach((el, idx) => {
+    const depth = total - 1 - idx;
+    el.style.setProperty('--toast-scale', Math.max(0.84, 1 - depth * 0.055));
+    el.style.setProperty('--toast-y', `${-(depth * 10)}px`);
+    el.style.setProperty('--toast-hover-y', `${-(depth * 50)}px`);
+    el.style.setProperty('--toast-opacity', depth > 2 ? 0 : Math.max(0.45, 1 - depth * 0.22));
+    el.style.zIndex = String(100 + idx);
+  });
+}
+
+function hcShowToast(htmlMessage) {
+  if (!_hcToastStack) {
+    _hcToastStack = document.createElement('div');
+    _hcToastStack.className = 'hc-toast-stack';
+    _hcToastStack.setAttribute('aria-live', 'polite');
+    document.body.appendChild(_hcToastStack);
+  }
+  const item = document.createElement('div');
+  item.className = 'hc-toast-item';
+  item.innerHTML = htmlMessage;
+  _hcToastStack.appendChild(item);
+
+  const dismiss = () => {
+    if (item.classList.contains('is-leaving')) return;
+    item.classList.add('is-leaving');
+    item.classList.remove('is-visible');
+    hcLayoutToastStack(_hcToastStack);
+    setTimeout(() => item.remove(), 260);
+  };
+  item.addEventListener('click', dismiss);
+
+  const active = [..._hcToastStack.querySelectorAll('.hc-toast-item:not(.is-leaving)')];
+  if (active.length > 3) active[0].click();
+  hcLayoutToastStack(_hcToastStack);
+  requestAnimationFrame(() => item.classList.add('is-visible'));
+  setTimeout(dismiss, 2200);
+}
+
+/* Init Search Clear Button, Magnetic Desktop Buttons, and Toggle Squash */
+(function initReviewerHighCraft() {
+  const setup = () => {
+    // Clear button inside search bar
+    const searchInput = document.getElementById('search-all-input');
+    const searchWrap = searchInput ? searchInput.closest('.search-input-wrapper') : null;
+    if (searchInput && searchWrap && !searchWrap.querySelector('.hc-search-clear-btn')) {
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'hc-search-clear-btn';
+      clearBtn.title = 'Clear search';
+      clearBtn.setAttribute('aria-label', 'Clear search');
+      clearBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+      searchWrap.appendChild(clearBtn);
+
+      const syncClear = () => clearBtn.classList.toggle('is-visible', searchInput.value.trim().length > 0);
+      searchInput.addEventListener('input', syncClear);
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        syncClear();
+        filterAllQuestions();
+        searchInput.focus();
+      });
+    }
+
+    // Magnetic hover on desktop fine-pointer dock/nav buttons
+    const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (finePointer && !hcReducedMotion()) {
+      document.querySelectorAll('#btn-mode-toggle, #brand-nav-trigger, .control-single-btn').forEach((btn) => {
+        btn.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = btn.getBoundingClientRect();
+          const dx = Math.max(-3.5, Math.min(3.5, ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 3));
+          const dy = Math.max(-3, Math.min(3, ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 2.5));
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        });
+        btn.addEventListener('pointerleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+
+    // Toggle squash on interactive toggle pills/buttons
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('#btn-toggle-random, #btn-toggle-identification, #q-audio-btn, #btn-narration-delay-choices');
+      if (t) hcTriggerSquash(t);
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+  else setup();
+})();

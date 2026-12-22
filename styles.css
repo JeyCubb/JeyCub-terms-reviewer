@@ -5988,3 +5988,298 @@ input[type="number"],
     transform: translateX(-50%) translateY(0) scale(0.85) !important;
   }
 }
+
+/* ==========================================================================
+   HIGH-CRAFT MICRO-INTERACTIONS & TRANSITIONS SUITE
+   ========================================================================== */
+/* 1. Dark Mode Circular Clip-Path Wipe (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
+
+/* 2. Crossfade Icons with Blur */
+@keyframes hcIconCrossfade {
+  0% { opacity: 0; filter: blur(4px); transform: scale(0.68) rotate(-22deg); }
+  100% { opacity: 1; filter: blur(0); transform: scale(1) rotate(0deg); }
+}
+.hc-icon-crossfade {
+  animation: hcIconCrossfade 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 3. Number Odometer */
+.hc-odo {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.hc-odo-col {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  vertical-align: bottom;
+  position: relative;
+}
+.hc-odo-strip {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15em;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.hc-odo-strip > span {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15em;
+  text-align: center;
+}
+.hc-odo-static {
+  display: inline-block;
+  line-height: 1.15em;
+}
+
+/* 4. Checkmark Draw + Celebratory Sparkle Burst */
+@keyframes hcCheckDraw {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+.hc-check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: hcCheckDraw 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
+}
+@keyframes hcConfirmPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.52); }
+  100% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
+}
+.option-btn.hc-just-correct {
+  animation: hcConfirmPulse 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes hcWrongShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-6px); }
+  38% { transform: translateX(6px); }
+  58% { transform: translateX(-4px); }
+  78% { transform: translateX(3px); }
+}
+.option-btn.hc-just-wrong,
+.identification-input.hc-just-wrong {
+  animation: hcWrongShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+.hc-burst-particle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: hcBurstFly 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes hcBurstFly {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(0.2); }
+}
+
+/* 5. Carousel Depth on Question Navigation + Rubber Band Past the Edge */
+@keyframes hcCardNextIn {
+  0% { opacity: 0.35; transform: translate3d(26px, 0, 0) scale(0.985); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes hcCardPrevIn {
+  0% { opacity: 0.35; transform: translate3d(-26px, 0, 0) scale(0.985); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.quiz-card.hc-card-enter-next {
+  animation: hcCardNextIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.quiz-card.hc-card-enter-prev {
+  animation: hcCardPrevIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hcRubberLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  35% { transform: translate3d(-16px, 0, 0) scaleX(0.988); }
+  72% { transform: translate3d(5px, 0, 0) scaleX(1.003); }
+  100% { transform: translate3d(0, 0, 0) scaleX(1); }
+}
+@keyframes hcRubberRight {
+  0% { transform: translate3d(0, 0, 0); }
+  35% { transform: translate3d(16px, 0, 0) scaleX(0.988); }
+  72% { transform: translate3d(-5px, 0, 0) scaleX(1.003); }
+  100% { transform: translate3d(0, 0, 0) scaleX(1); }
+}
+.quiz-card.hc-rubber-left { animation: hcRubberLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.quiz-card.hc-rubber-right { animation: hcRubberRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* 6. Reveal with Masks for Hints / Explanation Drawer */
+@keyframes hcMaskReveal {
+  0% { opacity: 0; clip-path: inset(0 0 100% 0 round 14px); transform: translateY(-8px); }
+  100% { opacity: 1; clip-path: inset(0 0 0% 0 round 14px); transform: translateY(0); }
+}
+.interactive-drawer.hc-mask-open {
+  animation: hcMaskReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 7. Search Expand & Clear Button in All Questions View */
+.search-input-wrapper {
+  position: relative;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+.search-input-wrapper:focus-within {
+  transform: scale(1.012);
+}
+#search-all-input {
+  padding-right: 2.3rem;
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, background-color 0.2s ease;
+}
+.hc-search-clear-btn {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%) scale(0.75);
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(148, 163, 184, 0.2);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease;
+}
+.hc-search-clear-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) scale(1);
+}
+.hc-search-clear-btn:hover {
+  background: rgba(249, 115, 22, 0.22);
+  color: var(--accent-primary);
+}
+
+/* 8. Toggle Squash */
+@keyframes hcToggleSquash {
+  0% { transform: scale(1, 1); }
+  32% { transform: scale(1.10, 0.89); }
+  68% { transform: scale(0.96, 1.04); }
+  100% { transform: scale(1, 1); }
+}
+.hc-squash {
+  animation: hcToggleSquash 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* 9. Origin-Aware Brand Nav Popup + Staggered Icon Fan-Out */
+.brand-nav-popup .brand-nav-btn {
+  opacity: 0;
+  transform: translateY(10px) scale(0.76);
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.18s ease,
+              border-color 0.18s ease,
+              box-shadow 0.18s ease;
+}
+.brand-nav-popup.is-open .brand-nav-btn {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.brand-nav-popup.is-open .brand-nav-btn:nth-last-child(1) { transition-delay: 0.02s; }
+.brand-nav-popup.is-open .brand-nav-btn:nth-last-child(2) { transition-delay: 0.06s; }
+.brand-nav-popup.is-open .brand-nav-btn:nth-last-child(3) { transition-delay: 0.10s; }
+
+/* 10. Hold-to-Confirm Radial Ring on Subject Modal Hold Icon */
+@property --hc-hold-deg {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes hcHoldFill {
+  from { --hc-hold-deg: 0deg; }
+  to { --hc-hold-deg: 360deg; }
+}
+.profile-modal-avatar-icon.subject-visibility-icon-hold {
+  position: relative;
+}
+.profile-modal-avatar-icon.subject-visibility-icon-hold.holding::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: conic-gradient(var(--accent-primary, #f97316) var(--hc-hold-deg), transparent 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: hcHoldFill 0.45s linear forwards;
+  pointer-events: none;
+}
+
+/* 11. Depth-Scaled Toast Stack */
+.hc-toast-stack {
+  position: fixed;
+  bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9500;
+  width: min(360px, calc(100vw - 2rem));
+  height: 0;
+  pointer-events: none;
+}
+.hc-toast-item {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.62rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(24, 19, 16, 0.88);
+  border: 1px solid rgba(249, 115, 22, 0.38);
+  color: var(--text-primary, #f8fafc);
+  font-size: 0.84rem;
+  font-weight: 600;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: bottom center;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.92);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.24s ease;
+}
+[data-theme="light"] .hc-toast-item {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(234, 88, 12, 0.28);
+  color: #1c1917;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+.hc-toast-item.is-visible {
+  opacity: var(--toast-opacity, 1);
+  transform: translate3d(0, var(--toast-y, 0px), 0) scale(var(--toast-scale, 1));
+}
+.hc-toast-stack:hover .hc-toast-item.is-visible {
+  transform: translate3d(0, var(--toast-hover-y, 0px), 0) scale(1);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-icon-crossfade, .hc-odo-strip, .hc-check-path, .option-btn.hc-just-correct,
+  .option-btn.hc-just-wrong, .identification-input.hc-just-wrong, .hc-burst-particle,
+  .quiz-card.hc-card-enter-next, .quiz-card.hc-card-enter-prev,
+  .quiz-card.hc-rubber-left, .quiz-card.hc-rubber-right, .interactive-drawer.hc-mask-open,
+  .hc-squash, .brand-nav-popup .brand-nav-btn, .hc-toast-item {
+    animation: none !important;
+    transition: none !important;
+  }
+}
