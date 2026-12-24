@@ -5794,6 +5794,42 @@ window.addEventListener('orientationchange', () => {
   setTimeout(updateScrollLock, 100);
 });
 
+/* Move .quiz-score-badge into .question-header-bar on mobile (<= 640px) so the bottom ribbon never crowds */
+(function initResponsiveScoreBadge() {
+  let homeParent = null;
+  let homeNextSibling = null;
+
+  function syncScoreBadgePosition() {
+    const badge = document.querySelector('.quiz-score-badge');
+    const qHeader = document.querySelector('.question-header-bar');
+    const problemBadge = document.getElementById('card-problem-badge');
+    if (!badge || !qHeader || !problemBadge) return;
+
+    if (!homeParent) {
+      homeParent = badge.parentNode;
+      homeNextSibling = badge.nextSibling;
+    }
+
+    if (window.innerWidth <= 640) {
+      if (badge.parentNode !== qHeader) {
+        qHeader.insertBefore(badge, problemBadge);
+      }
+    } else {
+      if (homeParent && badge.parentNode !== homeParent) {
+        homeParent.insertBefore(badge, homeNextSibling);
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncScoreBadgePosition);
+  } else {
+    syncScoreBadgePosition();
+  }
+  window.addEventListener('resize', syncScoreBadgePosition);
+  window.addEventListener('orientationchange', () => setTimeout(syncScoreBadgePosition, 100));
+})();
+
 function executeZenMode() {
   if (ribbonAutoHideTimer) {
     clearTimeout(ribbonAutoHideTimer);
