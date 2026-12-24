@@ -2973,46 +2973,51 @@ button.brand-nav-btn.brand-nav-trigger[aria-expanded="true"] {
     justify-self: center !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.18rem !important;
+    gap: 0.14rem !important;
     width: auto !important;
     min-width: 0 !important;
     flex-shrink: 0 !important;
     white-space: nowrap !important;
+  }
+  .quiz-score-badge .score-tag {
+    padding: 0.16rem 0.36rem !important;
+    font-size: 0.7rem !important;
+    gap: 0.18rem !important;
   }
   .header-action-buttons-group {
     grid-area: buttons !important;
     justify-self: end !important;
     display: flex !important;
     align-items: center !important;
-    gap: 0.16rem !important;
+    gap: 0.18rem !important;
     flex-shrink: 0 !important;
     white-space: nowrap !important;
   }
   .control-single-btn {
-    width: 44px !important;
-    height: 44px !important;
-    min-width: 44px !important;
-    min-height: 44px !important;
-    max-width: 44px !important;
-    max-height: 44px !important;
-    font-size: 1.15rem !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    max-width: 34px !important;
+    max-height: 34px !important;
+    font-size: 0.92rem !important;
   }
   .brand-group {
     grid-area: brand !important;
     justify-self: start !important;
     display: flex !important;
     align-items: center !important;
-    gap: 0.24rem !important;
+    gap: 0.2rem !important;
     min-width: 0 !important;
     flex-shrink: 0 !important;
   }
   .brand-nav-btn {
-    width: 42px !important;
-    height: 42px !important;
-    min-width: 42px !important;
-    min-height: 42px !important;
-    max-width: 42px !important;
-    max-height: 42px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    max-width: 34px !important;
+    max-height: 34px !important;
     border-radius: 10px !important;
   }
   .brand-calc-emoji {
